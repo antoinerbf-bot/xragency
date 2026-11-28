@@ -74,8 +74,8 @@ export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "christel",
-    name: "Christelle Thirion",
-    shortName: "Christelle",
+    name: "Christel",
+    shortName: "Christel",
     roleLabel: "Commerciale Full-Cycle",
     roleType: "full_cycle",
     recruitedBy: "martin",
@@ -89,7 +89,7 @@ export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "camille",
-    name: "Camille Bernard",
+    name: "Camille",
     shortName: "Camille",
     roleLabel: "Closeuse B2B",
     roleType: "closer",
@@ -119,7 +119,7 @@ export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "pilar",
-    name: "Pilar de Los Rios",
+    name: "Pilar",
     shortName: "Pilar",
     roleLabel: "Commerciale Full-Cycle",
     roleType: "full_cycle",
@@ -528,7 +528,7 @@ export function computeDealCommissions(lead: Lead, members: TeamMember[]): DealC
     if (closer?.id === "martin") {
       rate = 0.30;
     } else if (closer?.id === "pilar" || closer?.id === "christel" || closer?.roleType === "full_cycle" || closer?.roleType === "closer") {
-      // Règle générale démarcheuse / closer tout-en-un (ex: Pilar, Christelle, Romain, Marilyn, Lucas, Camille) :
+      // Règle générale démarcheuse / closer tout-en-un (ex: Pilar, Christel, Romain, Marilyn, Lucas, Camille) :
       // 20% sur la création de sites web et 10% sur tous les forfaits récurrents mensuels ou annuels
       rate = isWebsite ? 0.20 : 0.10;
     }

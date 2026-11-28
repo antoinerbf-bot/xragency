@@ -528,7 +528,7 @@ export function createInitialSeed(): CrmStore {
       {
         id: "mem-christel",
         email: "christelthirion@msn.com",
-        fullName: "Christel Thirion",
+        fullName: "Christel",
         title: "Closer B2B · Recrue Martin (Sites 20% / Maps·CRM·Mensuel 10%)",
         role: "member",
         portalType: "closer",
@@ -542,7 +542,7 @@ export function createInitialSeed(): CrmStore {
       {
         id: "mem-camille",
         email: "camille.b@outlook.fr",
-        fullName: "Camille Bernard",
+        fullName: "Camille",
         title: "Closer B2B · Recrue Filière Martin",
         role: "member",
         portalType: "closer",

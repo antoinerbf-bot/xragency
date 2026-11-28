@@ -140,7 +140,7 @@ export function DirectorPersonalHub({
         id: "proj-1",
         clientName: "Restaurant Le Gabriel Paris",
         serviceType: "Site Web Haute Couture + Caisse POS",
-        closerName: "Christelle",
+        closerName: "Christel",
         progressPct: 65,
         deadlineDate: new Date(Date.now() + 5 * 24 * 3600 * 1000).toISOString().slice(0, 10),
         status: "in_dev",
@@ -200,7 +200,7 @@ export function DirectorPersonalHub({
   const [showAddProject, setShowAddProject] = useState(false);
   const [newProjClient, setNewProjClient] = useState("");
   const [newProjService, setNewProjService] = useState("Site Web & Branding");
-  const [newProjCloser, setNewProjCloser] = useState("Christelle");
+  const [newProjCloser, setNewProjCloser] = useState("Christel");
   const [newProjDeadline, setNewProjDeadline] = useState(() => new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString().slice(0, 10));
 
   const [showAddLoyalty, setShowAddLoyalty] = useState(false);
@@ -627,7 +627,7 @@ export function DirectorPersonalHub({
               />
               <input
                 type="text"
-                placeholder="Commercial (ex: Christelle)"
+                placeholder="Commercial (ex: Christel)"
                 value={newProjCloser}
                 onChange={(e) => setNewProjCloser(e.target.value)}
                 className={`px-3 py-2 rounded-xl text-xs border ${theme.inputBg}`}
