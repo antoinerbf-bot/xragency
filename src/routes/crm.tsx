@@ -129,8 +129,16 @@ function XrAgencyCrmApp() {
   const [members, setMembers] = useState<TeamMember[]>(() => {
     if (typeof window !== "undefined") {
       try {
-        const saved = localStorage.getItem("xr_crm_members_v9");
-        if (saved) return JSON.parse(saved);
+        const saved = localStorage.getItem("xr_crm_members_v10") || localStorage.getItem("xr_crm_members_v9");
+        if (saved) {
+          const parsed: TeamMember[] = JSON.parse(saved);
+          return parsed.map((m) => {
+            if (m.id === "christel") return { ...m, name: "Christel", shortName: "Christel" };
+            if (m.id === "pilar") return { ...m, name: "Pilar", shortName: "Pilar" };
+            if (m.id === "camille") return { ...m, name: "Camille", shortName: "Camille" };
+            return m;
+          });
+        }
       } catch {
         // ignore
       }
@@ -270,7 +278,7 @@ function XrAgencyCrmApp() {
   }, [leads]);
 
   useEffect(() => {
-    if (typeof window !== "undefined") localStorage.setItem("xr_crm_members_v9", JSON.stringify(members));
+    if (typeof window !== "undefined") localStorage.setItem("xr_crm_members_v10", JSON.stringify(members));
   }, [members]);
 
   useEffect(() => {
