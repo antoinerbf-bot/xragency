@@ -27,5 +27,4 @@ deployment:
     - mkdir -p "$HOME/tmp" "$APPROOT/tmp"
     - touch "$HOME/tmp/restart.txt"
     - touch "$APPROOT/tmp/restart.txt"
-    - rm -rf "$DEPLOYPATH"*
     - /bin/cp -R "$APPROOT/.output/public/." "$DEPLOYPATH"
