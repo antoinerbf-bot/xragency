@@ -132,12 +132,14 @@ function XrAgencyCrmApp() {
         const saved = localStorage.getItem("xr_crm_members_v10") || localStorage.getItem("xr_crm_members_v9");
         if (saved) {
           const parsed: TeamMember[] = JSON.parse(saved);
-          return parsed.map((m) => {
+          const normalized = parsed.map((m) => {
             if (m.id === "christel") return { ...m, name: "Christel", shortName: "Christel" };
             if (m.id === "pilar") return { ...m, name: "Pilar", shortName: "Pilar" };
             if (m.id === "camille") return { ...m, name: "Camille", shortName: "Camille" };
             return m;
           });
+          const hugo = DEFAULT_TEAM_MEMBERS.find((m) => m.id === "hugo");
+          return hugo && !normalized.some((m) => m.id === "hugo") ? [...normalized, hugo] : normalized;
         }
       } catch {
         // ignore
@@ -451,6 +453,23 @@ function XrAgencyCrmApp() {
       (m) => m.roleType !== "studio" && canViewMemberFinances(currentUser, m)
     );
 
+    // Remboursement Hugo : 5 points de chaque vente, plafonnés au solde de 450 €.
+    const hugoRepaymentByLead = new Map<string, number>();
+    let hugoRecovered = 0;
+    leads
+      .filter((deal) => deal.stage === "won" && deal.closerId === "hugo")
+      .sort((a, b) => {
+        const dateA = new Date(a.wonAt || a.createdAt).getTime() || 0;
+        const dateB = new Date(b.wonAt || b.createdAt).getTime() || 0;
+        return dateA - dateB;
+      })
+      .forEach((deal) => {
+        const remaining = Math.max(0, 450 - hugoRecovered);
+        const withheld = Math.min(Math.round(getLeadTotals(deal).commissionBase * 0.05), remaining);
+        hugoRepaymentByLead.set(deal.id, withheld);
+        hugoRecovered += withheld;
+      });
+
     const visibleMemberRows = visibleMembers.map((member) => {
       let ownSalesOneShot = 0;
       let ownSalesMrr = 0;
@@ -464,7 +483,8 @@ function XrAgencyCrmApp() {
           const totals = getLeadTotals(deal);
           let earnedOnDeal = 0;
           if (deal.closerId === member.id) {
-            earnedOnDeal += b.closerAmount;
+            const hugoWithheld = member.id === "hugo" ? (hugoRepaymentByLead.get(deal.id) || 0) : 0;
+            earnedOnDeal += Math.max(0, b.closerAmount - hugoWithheld);
             ownSalesOneShot += totals.oneShotTotal;
             ownSalesMrr += totals.mrrTotal;
           }
