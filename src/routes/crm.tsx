@@ -284,6 +284,11 @@ function XrAgencyCrmApp() {
   }, [members]);
 
   useEffect(() => {
+    const hugo = members.find((member) => member.id === "hugo");
+    if (hugo) void upsertMemberToSupabase(hugo);
+  }, [members]);
+
+  useEffect(() => {
     if (typeof window !== "undefined") {
       if (currentUserId) localStorage.setItem("xr_crm_user_v3", currentUserId);
       else localStorage.removeItem("xr_crm_user_v3");
