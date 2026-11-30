@@ -525,7 +525,9 @@ export function computeDealCommissions(lead: Lead, members: TeamMember[]): DealC
     let rate = closer?.roleType === "direction" ? 0 : (closer?.fullCycleRate ?? 0.2);
 
     // Martin en vente directe autonome : 30 % de commission (Défi 20k€ avant 01/03/2027)
-    if (closer?.id === "martin") {
+    if (closer?.id === "hugo") {
+      rate = 0.35;
+    } else if (closer?.id === "martin") {
       rate = 0.30;
     } else if (closer?.id === "pilar" || closer?.id === "christel" || closer?.roleType === "full_cycle" || closer?.roleType === "closer") {
       // Règle générale démarcheuse / closer tout-en-un (ex: Pilar, Christel, Romain, Marilyn, Lucas, Camille) :
