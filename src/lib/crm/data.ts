@@ -133,6 +133,20 @@ export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
     pin: "8080",
   },
   {
+    id: "hugo",
+    name: "Hugo commercial",
+    shortName: "Hugo",
+    roleLabel: "Commercial Full-Cycle",
+    roleType: "full_cycle",
+    settingRate: 0.35,
+    closingRate: 0.35,
+    fullCycleRate: 0.35,
+    avatarBg: "from-emerald-600 to-teal-800",
+    avatarChar: "H",
+    badge: "Commercial Full-Cycle",
+    pin: "121226",
+  },
+  {
     id: "lucas",
     name: "Lucas Mercier",
     shortName: "Lucas",
@@ -539,7 +553,9 @@ export function computeDealCommissions(lead: Lead, members: TeamMember[]): DealC
     let sRate = setter?.roleType === "direction" ? 0 : (setter?.settingRate ?? 0.1);
     let cRate = closer?.roleType === "direction" ? 0 : (closer?.closingRate ?? 0.15);
 
-    if (closer?.id === "martin") {
+    if (closer?.id === "hugo") {
+      cRate = 0.35;
+    } else if (closer?.id === "martin") {
       cRate = 0.30;
     } else if (closer?.id === "pilar" || closer?.id === "christel" || closer?.roleType === "closer" || closer?.roleType === "full_cycle") {
       cRate = isWebsite ? 0.20 : 0.10;
