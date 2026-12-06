@@ -36,6 +36,7 @@ import {
   Layers,
   Kanban,
   Users,
+  BarChart3,
 } from "lucide-react";
 
 import {
@@ -65,6 +66,7 @@ import { BUSINESS_SECTORS, getSectorServicePlaybook } from "@/lib/crm/schoolScri
 import { SchoolModule } from "@/components/crm/SchoolModule";
 import { DirectorPersonalHub } from "@/components/crm/DirectorPersonalHub";
 import { ManagerFiliereHub } from "@/components/crm/ManagerFiliereHub";
+import { AnalyticsHub } from "@/components/crm/AnalyticsHub";
 import { CrmCalendarView } from "@/components/crm/CrmCalendarView";
 import { QuoteContractConfiguratorModal } from "@/components/crm/QuoteContractConfiguratorModal";
 import { GoogleWorkspaceSyncModal } from "@/components/crm/GoogleWorkspaceSyncModal";
@@ -104,7 +106,7 @@ export function formatWaPhone(rawPhone?: string): string {
   return digits;
 }
 
-type CrmTab = "kanban" | "cockpit" | "calendar" | "school" | "finances" | "studio" | "rh" | "qg";
+type CrmTab = "kanban" | "cockpit" | "calendar" | "school" | "finances" | "studio" | "rh" | "qg" | "analytics";
 
 interface QuickAuditResult {
   score: number;
@@ -1632,6 +1634,7 @@ function XrAgencyCrmApp() {
   // INTERFACE PRINCIPALE CONNECTÉE — LUDIQUE, COLORÉE & RAPIDE
   // ═══════════════════════════════════════════════════════════
   const isDirector = currentUser.roleType === "direction";
+  const isAntoine = currentUser.id === "antoine";
   const isStudio = currentUser.roleType === "studio";
   const isManager = currentUser.roleType === "manager";
 
@@ -1663,6 +1666,9 @@ function XrAgencyCrmApp() {
               { id: "studio" as CrmTab, label: "Studio Production", icon: Palette, count: studioMockupCount + studioWonCount },
               { id: "qg" as CrmTab, label: "Direction Générale", icon: ShieldCheck, count: null },
             ]
+          : []),
+        ...(isAntoine
+          ? [{ id: "analytics" as CrmTab, label: "Analytics & Trafic", icon: BarChart3, count: null }]
           : []),
       ];
 
@@ -2711,6 +2717,14 @@ function XrAgencyCrmApp() {
             theme={theme}
             onSound={() => soundEnabled && playDing()}
             onOpenQuoteModal={(l) => setQuoteModalLead(l)}
+          />
+        )}
+
+        {/* ── VUE 9 : ANALYTICS & PARCOURS CLIENTS (EXCLUSIF ANTOINE) ── */}
+        {activeTab === "analytics" && isAntoine && (
+          <AnalyticsHub
+            theme={theme}
+            onSound={() => soundEnabled && playDing()}
           />
         )}
       </div>

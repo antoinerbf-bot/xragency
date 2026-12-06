@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react";
+import { trackCartAdd, trackCartOpen, trackCartRemove } from "@/lib/analytics/tracker";
 
 export interface CartItem {
   id: string;
@@ -75,23 +76,34 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems((prev) => {
       // Replace if same id or same serviceId already in cart to avoid duplicate plans of the same service
       const exists = prev.findIndex((i) => i.id === item.id || i.serviceId === item.serviceId);
-      if (exists >= 0) {
-        const updated = [...prev];
-        updated[exists] = item;
-        return updated;
-      }
-      return [...prev, item];
+      const next =
+        exists >= 0 ? prev.map((existing, idx) => (idx === exists ? item : existing)) : [...prev, item];
+      trackCartAdd(item.serviceName, item.planName, item.priceEur, next.map((i) => i.serviceName));
+      return next;
     });
     setIsOpen(true);
   }, []);
 
   const removeItem = useCallback((id: string) => {
-    setItems((prev) => prev.filter((i) => i.id !== id));
+    setItems((prev) => {
+      const removed = prev.find((i) => i.id === id);
+      const next = prev.filter((i) => i.id !== id);
+      if (removed) trackCartRemove(removed.serviceName, next.map((i) => i.serviceName));
+      return next;
+    });
   }, []);
 
   const clearCart = useCallback(() => setItems([]), []);
-  const toggle = useCallback(() => setIsOpen((v) => !v), []);
-  const open = useCallback(() => setIsOpen(true), []);
+  const toggle = useCallback(() => {
+    setIsOpen((v) => {
+      if (!v) trackCartOpen(items.length);
+      return !v;
+    });
+  }, [items.length]);
+  const open = useCallback(() => {
+    trackCartOpen(items.length);
+    setIsOpen(true);
+  }, [items.length]);
   const close = useCallback(() => setIsOpen(false), []);
 
   const total = items.reduce((sum, item) => sum + (item.period === "once" ? item.priceEur : 0), 0);

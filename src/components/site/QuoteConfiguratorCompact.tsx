@@ -32,6 +32,7 @@ import {
 import { useLang, type L, type Lang } from "@/lib/i18n";
 import { useOptionalFunnel } from "@/lib/funnel";
 import { useCart } from "@/hooks/useCart";
+import { trackDiagnosticPdf, trackDiagnosticStep } from "@/lib/analytics/tracker";
 import { CONTACT } from "@/lib/content";
 import { SOCIAL_MEDIA_PLANS, getCommitmentLabel, getPeriodShortLabel } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
@@ -1674,6 +1675,7 @@ export function QuoteConfiguratorCompact() {
     }
     setStepError("");
     setStep(target);
+    trackDiagnosticStep(target, `Étape ${target}`, { selectedServicesCount: selectedServices.length });
     sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
 
@@ -1899,6 +1901,10 @@ export function QuoteConfiguratorCompact() {
       }
 
       doc.save(`XR-Agency-Devis-${result.quoteId || quoteRef}.pdf`);
+      trackDiagnosticPdf(
+        { name: client.name, email: client.email, company: client.company },
+        selectedServices,
+      );
       setSubmitOk(result.quoteId || quoteRef);
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : ui.errorFallback);

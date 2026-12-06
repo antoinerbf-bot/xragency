@@ -47,6 +47,8 @@ import { Route as ServicesCrmRouteImport } from './routes/services/crm'
 import { Route as ServicesRobotiqueRouteImport } from './routes/services/robotique'
 import { Route as ServicesSeoRouteImport } from './routes/services/seo'
 import { Route as ServicesWebcareRouteImport } from './routes/services/webcare'
+import { Route as ApiAnalyticsCollectRouteImport } from './routes/api/analytics/collect'
+import { Route as ApiAnalyticsDashboardRouteImport } from './routes/api/analytics/dashboard'
 import { Route as DashboardAuditsAuditIdRouteImport } from './routes/dashboard/audits.$auditId'
 import { Route as DashboardProspectsProspectIdRouteImport } from './routes/dashboard/prospects.$prospectId'
 
@@ -241,6 +243,16 @@ const ServicesWebcareRoute = ServicesWebcareRouteImport.update({
   path: '/services/webcare',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAnalyticsCollectRoute = ApiAnalyticsCollectRouteImport.update({
+  id: '/api/analytics/collect',
+  path: '/api/analytics/collect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAnalyticsDashboardRoute = ApiAnalyticsDashboardRouteImport.update({
+  id: '/api/analytics/dashboard',
+  path: '/api/analytics/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardAuditsAuditIdRoute = DashboardAuditsAuditIdRouteImport.update({
   id: '/$auditId',
   path: '/$auditId',
@@ -292,6 +304,8 @@ export interface FileRoutesByFullPath {
   '/services/webcare': typeof ServicesWebcareRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/api/analytics/collect': typeof ApiAnalyticsCollectRoute
+  '/api/analytics/dashboard': typeof ApiAnalyticsDashboardRoute
   '/dashboard/audits/$auditId': typeof DashboardAuditsAuditIdRoute
   '/dashboard/prospects/$prospectId': typeof DashboardProspectsProspectIdRoute
 }
@@ -333,6 +347,8 @@ export interface FileRoutesByTo {
   '/services/webcare': typeof ServicesWebcareRoute
   '/dashboard': typeof DashboardIndexRoute
   '/services': typeof ServicesIndexRoute
+  '/api/analytics/collect': typeof ApiAnalyticsCollectRoute
+  '/api/analytics/dashboard': typeof ApiAnalyticsDashboardRoute
   '/dashboard/audits/$auditId': typeof DashboardAuditsAuditIdRoute
   '/dashboard/prospects/$prospectId': typeof DashboardProspectsProspectIdRoute
 }
@@ -376,6 +392,8 @@ export interface FileRoutesById {
   '/services/webcare': typeof ServicesWebcareRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/api/analytics/collect': typeof ApiAnalyticsCollectRoute
+  '/api/analytics/dashboard': typeof ApiAnalyticsDashboardRoute
   '/dashboard/audits/$auditId': typeof DashboardAuditsAuditIdRoute
   '/dashboard/prospects/$prospectId': typeof DashboardProspectsProspectIdRoute
 }
@@ -420,6 +438,8 @@ export interface FileRouteTypes {
     | '/services/webcare'
     | '/dashboard/'
     | '/services/'
+    | '/api/analytics/collect'
+    | '/api/analytics/dashboard'
     | '/dashboard/audits/$auditId'
     | '/dashboard/prospects/$prospectId'
   fileRoutesByTo: FileRoutesByTo
@@ -461,6 +481,8 @@ export interface FileRouteTypes {
     | '/services/webcare'
     | '/dashboard'
     | '/services'
+    | '/api/analytics/collect'
+    | '/api/analytics/dashboard'
     | '/dashboard/audits/$auditId'
     | '/dashboard/prospects/$prospectId'
   id:
@@ -503,6 +525,8 @@ export interface FileRouteTypes {
     | '/services/webcare'
     | '/dashboard/'
     | '/services/'
+    | '/api/analytics/collect'
+    | '/api/analytics/dashboard'
     | '/dashboard/audits/$auditId'
     | '/dashboard/prospects/$prospectId'
   fileRoutesById: FileRoutesById
@@ -541,6 +565,8 @@ export interface RootRouteChildren {
   ServicesSeoRoute: typeof ServicesSeoRoute
   ServicesWebcareRoute: typeof ServicesWebcareRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  ApiAnalyticsCollectRoute: typeof ApiAnalyticsCollectRoute
+  ApiAnalyticsDashboardRoute: typeof ApiAnalyticsDashboardRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -811,6 +837,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesWebcareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/analytics/collect': {
+      id: '/api/analytics/collect'
+      path: '/api/analytics/collect'
+      fullPath: '/api/analytics/collect'
+      preLoaderRoute: typeof ApiAnalyticsCollectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/analytics/dashboard': {
+      id: '/api/analytics/dashboard'
+      path: '/api/analytics/dashboard'
+      fullPath: '/api/analytics/dashboard'
+      preLoaderRoute: typeof ApiAnalyticsDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard/audits/$auditId': {
       id: '/dashboard/audits/$auditId'
       path: '/$auditId'
@@ -905,6 +945,8 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesSeoRoute: ServicesSeoRoute,
   ServicesWebcareRoute: ServicesWebcareRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  ApiAnalyticsCollectRoute: ApiAnalyticsCollectRoute,
+  ApiAnalyticsDashboardRoute: ApiAnalyticsDashboardRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

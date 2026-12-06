@@ -14,6 +14,7 @@ import { CartProvider } from "../hooks/useCart";
 import { Cart } from "../components/site/Cart";
 import { WhatsAppWidget } from "../components/site/WhatsAppWidget";
 import { CursorGlow } from "../components/site/CursorGlow";
+import { SiteAnalyticsTracker } from "../components/site/SiteAnalyticsTracker";
 import { ThemeProvider } from "../components/theme/ThemeProvider";
 import appCss from "../styles.css?url";
 
@@ -251,6 +252,7 @@ function RootComponent() {
               type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
             />
+            <SiteAnalyticsTracker />
             <CursorGlow />
             <Cart />
             <Outlet />
