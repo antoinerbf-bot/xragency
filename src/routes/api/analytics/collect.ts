@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { getSupabaseServer } from "@/lib/saas/supabase";
+import { getLocalSession, saveLocalAnalyticsBatch, type StoredSession } from "@/lib/analytics/localStore";
 
 const BOT_UA_REGEX =
   /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|lighthouse|headlesschrome|puppeteer|playwright|curl|wget|python-requests|go-http-client|uptime/i;
@@ -200,7 +201,6 @@ export const Route = createFileRoute("/api/analytics/collect")({
         }
 
         try {
-          const supabase = getSupabaseServer();
           const { device_type, browser, os } = parseUserAgent(ua);
           const referrerDomain = extractDomain(data.referrer);
           const trafficSource = classifyTrafficSource({
@@ -211,19 +211,40 @@ export const Route = createFileRoute("/api/analytics/collect")({
             fbclid: data.fbclid,
           });
 
-          const country = request.headers.get("x-vercel-ip-country") || null;
+          const country = request.headers.get("x-vercel-ip-country") || request.headers.get("cf-ipcountry") || null;
           const rawCity = request.headers.get("x-vercel-ip-city");
           const city = rawCity ? decodeURIComponent(rawCity) : null;
           const region = request.headers.get("x-vercel-ip-country-region") || null;
 
-          // Fetch existing session if any to merge aggregates accurately
-          const { data: existingSession } = await supabase
-            .from("analytics_sessions")
-            .select(
-              "id, entry_path, page_count, max_scroll_depth, duration_sec, converted, conversion_type, max_diagnostic_step, cart_services, rage_clicks, is_bounce, lead_name, lead_email, lead_company",
-            )
-            .eq("id", data.session_id)
-            .maybeSingle();
+          let supabase: ReturnType<typeof getSupabaseServer> | null = null;
+          try {
+            supabase = getSupabaseServer();
+          } catch {
+            supabase = null;
+          }
+
+          let existingSession: Partial<StoredSession> | null = null;
+          let useLocal = !supabase;
+
+          if (supabase) {
+            const { data: sbExisting, error: sbErr } = await supabase
+              .from("analytics_sessions")
+              .select(
+                "id, started_at, entry_path, page_count, max_scroll_depth, duration_sec, converted, conversion_type, max_diagnostic_step, cart_services, rage_clicks, is_bounce, lead_name, lead_email, lead_company",
+              )
+              .eq("id", data.session_id)
+              .maybeSingle();
+
+            if (sbErr) {
+              useLocal = true;
+            } else {
+              existingSession = sbExisting as Partial<StoredSession> | null;
+            }
+          }
+
+          if (useLocal) {
+            existingSession = getLocalSession(data.session_id);
+          }
 
           const lastEvent = publicEvents[publicEvents.length - 1];
           const firstEvent = publicEvents[0];
@@ -279,40 +300,37 @@ export const Route = createFileRoute("/api/analytics/collect")({
               ? existingSession.cart_services
               : [];
 
-          const sessionRow = {
+          const nowIso = new Date().toISOString();
+          const fullSession: StoredSession = {
             id: data.session_id,
             visitor_id: data.visitor_id,
-            last_seen_at: new Date().toISOString(),
+            started_at: existingSession?.started_at || nowIso,
+            last_seen_at: nowIso,
             duration_sec: newDuration,
             page_count: newPageCount,
             max_scroll_depth: newMaxScroll,
             entry_path: existingSession?.entry_path || firstEvent.path || "/",
             exit_path: lastEvent.path || existingSession?.entry_path || "/",
-            ...(existingSession
-              ? {}
-              : {
-                  started_at: new Date().toISOString(),
-                  referrer: data.referrer || null,
-                  referrer_domain: referrerDomain,
-                  traffic_source: trafficSource,
-                  utm_source: data.utm_source || null,
-                  utm_medium: data.utm_medium || null,
-                  utm_campaign: data.utm_campaign || null,
-                  utm_content: data.utm_content || null,
-                  utm_term: data.utm_term || null,
-                  gclid: data.gclid || null,
-                  fbclid: data.fbclid || null,
-                  device_type,
-                  browser,
-                  os,
-                  screen_width: data.screen_width || null,
-                  screen_height: data.screen_height || null,
-                  language: data.language || null,
-                  country,
-                  city,
-                  region,
-                  is_returning: Boolean(data.is_returning),
-                }),
+            referrer: existingSession?.referrer ?? data.referrer ?? null,
+            referrer_domain: existingSession?.referrer_domain ?? referrerDomain,
+            traffic_source: existingSession?.traffic_source || trafficSource,
+            utm_source: existingSession?.utm_source ?? data.utm_source ?? null,
+            utm_medium: existingSession?.utm_medium ?? data.utm_medium ?? null,
+            utm_campaign: existingSession?.utm_campaign ?? data.utm_campaign ?? null,
+            utm_content: existingSession?.utm_content ?? data.utm_content ?? null,
+            utm_term: existingSession?.utm_term ?? data.utm_term ?? null,
+            gclid: existingSession?.gclid ?? data.gclid ?? null,
+            fbclid: existingSession?.fbclid ?? data.fbclid ?? null,
+            device_type: existingSession?.device_type || device_type,
+            browser: existingSession?.browser ?? browser,
+            os: existingSession?.os ?? os,
+            screen_width: existingSession?.screen_width ?? data.screen_width ?? null,
+            screen_height: existingSession?.screen_height ?? data.screen_height ?? null,
+            language: existingSession?.language ?? data.language ?? null,
+            country: existingSession?.country ?? country,
+            city: existingSession?.city ?? city,
+            region: existingSession?.region ?? region,
+            is_returning: existingSession?.is_returning ?? Boolean(data.is_returning),
             is_bounce: !hasEngagement,
             converted,
             conversion_type: conversionType,
@@ -323,15 +341,6 @@ export const Route = createFileRoute("/api/analytics/collect")({
             lead_email: data.lead?.email || existingSession?.lead_email || null,
             lead_company: data.lead?.company || existingSession?.lead_company || null,
           };
-
-          const { error: sessionError } = await supabase
-            .from("analytics_sessions")
-            .upsert(sessionRow, { onConflict: "id" });
-
-          if (sessionError) {
-            // Silently fail if table isn't migrated yet so the public site is never impacted
-            return Response.json({ ok: false, error: "storage_unavailable" }, { status: 202 });
-          }
 
           const eventRows = publicEvents.map((ev) => ({
             session_id: data.session_id,
@@ -344,12 +353,23 @@ export const Route = createFileRoute("/api/analytics/collect")({
             metadata: ev.metadata || {},
             scroll_depth: ev.scroll_depth ?? null,
             time_on_page_sec: ev.time_on_page_sec ?? null,
-            created_at: ev.timestamp || new Date().toISOString(),
+            created_at: ev.timestamp || nowIso,
           }));
 
-          await supabase.from("analytics_events").insert(eventRows);
+          if (!useLocal && supabase) {
+            const { error: sessionError } = await supabase
+              .from("analytics_sessions")
+              .upsert(fullSession, { onConflict: "id" });
 
-          return Response.json({ ok: true, count: eventRows.length });
+            if (!sessionError) {
+              await supabase.from("analytics_events").insert(eventRows);
+              return Response.json({ ok: true, storage: "supabase", count: eventRows.length });
+            }
+          }
+
+          // Zero-config persistent server-disk storage (o2switch / Node.js)
+          saveLocalAnalyticsBatch(fullSession, eventRows);
+          return Response.json({ ok: true, storage: "server_disk", count: eventRows.length });
         } catch {
           return Response.json({ ok: false, error: "internal_error" }, { status: 202 });
         }

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { isAntoineSession } from "@/lib/crm/session";
 import { getSupabaseServer } from "@/lib/saas/supabase";
+import { queryLocalAnalytics } from "@/lib/analytics/localStore";
 
 interface SessionRow {
   id: string;
@@ -91,58 +92,81 @@ export const Route = createFileRoute("/api/analytics/dashboard")({
         const { from, prevFrom, prevTo, days } = getRangeBounds(range);
 
         try {
-          const supabase = getSupabaseServer();
-
-          // 1. Fetch current period sessions
-          let sessionsQuery = supabase
-            .from("analytics_sessions")
-            .select("*")
-            .gte("started_at", from.toISOString())
-            .order("started_at", { ascending: false })
-            .limit(3000);
-
-          if (sourceFilter !== "all") {
-            sessionsQuery = sessionsQuery.eq("traffic_source", sourceFilter);
-          }
-          if (deviceFilter !== "all") {
-            sessionsQuery = sessionsQuery.eq("device_type", deviceFilter);
-          }
-
-          const { data: sessionsData, error: sessionsErr } = await sessionsQuery;
-
-          if (sessionsErr) {
-            const msg = sessionsErr.message || "";
-            if (msg.includes("does not exist") || msg.includes("relation") || sessionsErr.code === "42P01") {
-              return Response.json({ ok: true, setupRequired: true });
-            }
-            return Response.json({ ok: false, error: msg }, { status: 500 });
-          }
-
-          const sessions = (sessionsData || []) as SessionRow[];
-
-          // 2. Fetch previous period lightweight summary for deltas
-          const { data: prevSessionsData } = await supabase
-            .from("analytics_sessions")
-            .select("id, visitor_id, is_bounce, duration_sec, converted, page_count")
-            .gte("started_at", prevFrom.toISOString())
-            .lt("started_at", prevTo.toISOString())
-            .limit(3000);
-
-          const prevSessions = (prevSessionsData || []) as Pick<
+          let sessions: SessionRow[] = [];
+          let prevSessions: Pick<
             SessionRow,
             "id" | "visitor_id" | "is_bounce" | "duration_sec" | "converted" | "page_count"
-          >[];
+          >[] = [];
+          let events: EventRow[] = [];
+          let usedLocalStore = false;
 
-          // 3. Fetch events for current period
-          const { data: eventsData } = await supabase
-            .from("analytics_events")
-            .select("*")
-            .gte("created_at", from.toISOString())
-            .order("created_at", { ascending: true })
-            .limit(10000);
+          let supabase: ReturnType<typeof getSupabaseServer> | null = null;
+          try {
+            supabase = getSupabaseServer();
+          } catch {
+            supabase = null;
+          }
 
-          const sessionIdSet = new Set(sessions.map((s) => s.id));
-          const events = ((eventsData || []) as EventRow[]).filter((e) => sessionIdSet.has(e.session_id));
+          if (supabase) {
+            let sessionsQuery = supabase
+              .from("analytics_sessions")
+              .select("*")
+              .gte("started_at", from.toISOString())
+              .order("started_at", { ascending: false })
+              .limit(3000);
+
+            if (sourceFilter !== "all") {
+              sessionsQuery = sessionsQuery.eq("traffic_source", sourceFilter);
+            }
+            if (deviceFilter !== "all") {
+              sessionsQuery = sessionsQuery.eq("device_type", deviceFilter);
+            }
+
+            const { data: sessionsData, error: sessionsErr } = await sessionsQuery;
+
+            if (sessionsErr) {
+              usedLocalStore = true;
+            } else {
+              sessions = (sessionsData || []) as SessionRow[];
+
+              const { data: prevSessionsData } = await supabase
+                .from("analytics_sessions")
+                .select("id, visitor_id, is_bounce, duration_sec, converted, page_count")
+                .gte("started_at", prevFrom.toISOString())
+                .lt("started_at", prevTo.toISOString())
+                .limit(3000);
+
+              prevSessions = (prevSessionsData || []) as Pick<
+                SessionRow,
+                "id" | "visitor_id" | "is_bounce" | "duration_sec" | "converted" | "page_count"
+              >[];
+
+              const { data: eventsData } = await supabase
+                .from("analytics_events")
+                .select("*")
+                .gte("created_at", from.toISOString())
+                .order("created_at", { ascending: true })
+                .limit(10000);
+
+              const sessionIdSet = new Set(sessions.map((s) => s.id));
+              events = ((eventsData || []) as EventRow[]).filter((e) => sessionIdSet.has(e.session_id));
+            }
+          } else {
+            usedLocalStore = true;
+          }
+
+          if (usedLocalStore) {
+            const local = queryLocalAnalytics({
+              fromIso: from.toISOString(),
+              prevFromIso: prevFrom.toISOString(),
+              prevToIso: prevTo.toISOString(),
+              sourceFilter,
+              deviceFilter,
+            });
+            sessions = local.sessions;
+            prevSessions = local.prevSessions;
+            events = local.events;
+          }
 
           // ── LIVE PULSE (active in last 5 minutes) ──
           const fiveMinAgo = Date.now() - 5 * 60 * 1000;
