@@ -2,7 +2,8 @@
 deployment:
   tasks:
     - set -e
-    - echo "[XRAGENCY] production redeploy"
+    - for p in "$HOME"/nodevenv/*/*/bin "$HOME"/nodevenv/*/bin /opt/alt/alt-nodejs22/root/usr/bin /opt/alt/alt-nodejs20/root/usr/bin /opt/alt/alt-nodejs18/root/usr/bin "$HOME"/.nvm/versions/node/*/bin /usr/local/bin; do [ -x "$p/npm" ] && export PATH="$p:$PATH" && break; done
+    - echo "[XRAGENCY] production redeploy (node=$(command -v node || echo missing), npm=$(command -v npm || echo missing))"
     - export DEPLOYPATH=/home/puzo3938/public_html/
     - export APPROOT="$HOME/repositories/xragency"
     - cd "$APPROOT"
