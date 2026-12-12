@@ -23,47 +23,54 @@ process.env.NODE_ENV ||= "production";
 const rawPort = process.env.PORT;
 const isPassengerSocket = rawPort && (isNaN(Number(rawPort)) || rawPort.includes("/") || rawPort.includes("\\"));
 
-if (isPassengerSocket) {
-  // Passenger provided a unix socket or named pipe
-  // Configure Nitro to listen on an internal TCP port
-  const internalPort = 3000;
-  process.env.NITRO_PORT = String(internalPort);
-  process.env.NITRO_HOST = "127.0.0.1";
-  delete process.env.PORT;
+async function start() {
+  if (isPassengerSocket) {
+    // Passenger provided a unix socket or named pipe
+    // Configure Nitro to listen on an internal TCP port
+    const internalPort = 3000;
+    process.env.NITRO_PORT = String(internalPort);
+    process.env.NITRO_HOST = "127.0.0.1";
+    delete process.env.PORT;
 
-  console.log(`[XRAGENCY] Passenger socket detected (${rawPort}). Starting Nitro on 127.0.0.1:${internalPort}...`);
-  await import(pathToFileURL(entry).href);
+    console.log(`[XRAGENCY] Passenger socket detected (${rawPort}). Starting Nitro on 127.0.0.1:${internalPort}...`);
+    await import(pathToFileURL(entry).href);
 
-  // Create proxy on the Passenger socket
-  const proxy = http.createServer((req, res) => {
-    const proxyReq = http.request(
-      {
-        hostname: "127.0.0.1",
-        port: internalPort,
-        path: req.url,
-        method: req.method,
-        headers: req.headers,
-      },
-      (proxyRes) => {
-        res.writeHead(proxyRes.statusCode || 200, proxyRes.headers);
-        proxyRes.pipe(res);
-      }
-    );
-    proxyReq.on("error", (err) => {
-      console.error("[XRAGENCY] Proxy error:", err.message);
-      if (!res.headersSent) {
-        res.writeHead(502, { "Content-Type": "text/plain" });
-        res.end("Bad Gateway");
-      }
+    // Create proxy on the Passenger socket
+    const proxy = http.createServer((req, res) => {
+      const proxyReq = http.request(
+        {
+          hostname: "127.0.0.1",
+          port: internalPort,
+          path: req.url,
+          method: req.method,
+          headers: req.headers,
+        },
+        (proxyRes) => {
+          res.writeHead(proxyRes.statusCode || 200, proxyRes.headers);
+          proxyRes.pipe(res);
+        }
+      );
+      proxyReq.on("error", (err) => {
+        console.error("[XRAGENCY] Proxy error:", err.message);
+        if (!res.headersSent) {
+          res.writeHead(502, { "Content-Type": "text/plain" });
+          res.end("Bad Gateway");
+        }
+      });
+      req.pipe(proxyReq);
     });
-    req.pipe(proxyReq);
-  });
 
-  proxy.listen(rawPort, () => {
-    console.log(`[XRAGENCY] Passenger bridge listening on ${rawPort}`);
-  });
-} else {
-  // Direct execution or standard TCP port
-  console.log("[XRAGENCY] Starting Nitro directly:", entry);
-  await import(pathToFileURL(entry).href);
+    proxy.listen(rawPort, () => {
+      console.log(`[XRAGENCY] Passenger bridge listening on ${rawPort}`);
+    });
+  } else {
+    // Direct execution or standard TCP port
+    console.log("[XRAGENCY] Starting Nitro directly:", entry);
+    await import(pathToFileURL(entry).href);
+  }
 }
+
+start().catch((err) => {
+  console.error("[XRAGENCY] Fatal startup error:", err);
+  process.exit(1);
+});
