@@ -32,6 +32,9 @@ export interface StoredSession {
   country: string | null;
   city: string | null;
   region: string | null;
+  postal?: string | null;
+  isp?: string | null;
+  timezone?: string | null;
   is_returning: boolean;
   is_bounce: boolean;
   converted: boolean;

@@ -111,6 +111,15 @@ interface AnalyticsData {
   conversionChannels: { channel: string; count: number }[];
   popularServices: { service: string; count: number }[];
   sectionReach: { section: string; sessions: number; reachRate: number }[];
+  sectionDwell?: { section: string; avgSec: number; totalSec: number; uniqueSessions: number }[];
+  hesitations?: {
+    totalHoverHesitations: number;
+    totalScrollBacks: number;
+    totalFormAbandons: number;
+    totalExitIntents: number;
+    totalRageClicks: number;
+    spots: { type: string; label: string; section: string | null; count: number; avgSec: number }[];
+  };
   audience: {
     devices: { name: string; sessions: number; conversions: number; share: number }[];
     countries: { name: string; sessions: number; conversions: number; share: number }[];
@@ -134,6 +143,10 @@ interface AnalyticsData {
     os: string | null;
     country: string | null;
     city: string | null;
+    region?: string | null;
+    postal?: string | null;
+    isp?: string | null;
+    timezone?: string | null;
     language: string | null;
     isReturning: boolean;
     isBounce: boolean;
@@ -145,6 +158,9 @@ interface AnalyticsData {
     maxDiagnosticStep: number;
     cartServices: string[];
     rageClicks: number;
+    intentLevel?: "hot" | "hesitating" | "curious";
+    topSections?: { section: string; sec: number }[];
+    hesitationSummary?: string[];
     events: {
       type: string;
       name: string;
@@ -1254,6 +1270,97 @@ export function AnalyticsHub({
                 </div>
               </div>
 
+              {/* Synthèse Comportementale : Où ils restent longtemps & Où ils hésitent */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div className={`rounded-3xl border p-5 space-y-3 ${theme.card}`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className={`text-sm font-black flex items-center gap-2 ${theme.textMain}`}>
+                      <Clock className="w-4 h-4 text-indigo-500" />
+                      Où les visiteurs restent le plus longtemps
+                    </h3>
+                    <span className={`text-[10px] font-bold ${theme.textSoft}`}>Temps moyen / section</span>
+                  </div>
+                  {!activeData.sectionDwell || activeData.sectionDwell.length === 0 ? (
+                    <p className={`text-xs ${theme.textMuted}`}>
+                      Mesure active : les temps exacts par section apparaîtront dès les prochaines visites.
+                    </p>
+                  ) : (
+                    <div className="space-y-2">
+                      {activeData.sectionDwell.slice(0, 6).map((sd) => {
+                        const maxAvg = Math.max(1, activeData.sectionDwell?.[0]?.avgSec || 1);
+                        const pct = Math.max(8, Math.round((sd.avgSec / maxAvg) * 100));
+                        return (
+                          <div key={sd.section} className="space-y-1">
+                            <div className="flex items-center justify-between text-xs">
+                              <span className={`font-bold ${theme.textMain}`}>#{sd.section}</span>
+                              <span className="font-black text-indigo-500">
+                                {sd.avgSec}s moy. · {sd.uniqueSessions} vis.
+                              </span>
+                            </div>
+                            <div className="h-2 rounded-full bg-slate-200/60 dark:bg-white/10 overflow-hidden">
+                              <div className="h-full rounded-full bg-indigo-500" style={{ width: `${pct}%` }} />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                <div className={`rounded-3xl border p-5 space-y-3 ${theme.card}`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className={`text-sm font-black flex items-center gap-2 ${theme.textMain}`}>
+                      <AlertTriangle className="w-4 h-4 text-amber-500" />
+                      Où les visiteurs hésitent
+                    </h3>
+                    <div className="flex flex-wrap gap-1.5 text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300">
+                        Survols {activeData.hesitations?.totalHoverHesitations ?? 0}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-300">
+                        Relectures {activeData.hesitations?.totalScrollBacks ?? 0}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500">
+                        Abandons {activeData.hesitations?.totalFormAbandons ?? 0}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-600 dark:text-slate-300">
+                        Exit {activeData.hesitations?.totalExitIntents ?? 0}
+                      </span>
+                    </div>
+                  </div>
+                  {!activeData.hesitations || activeData.hesitations.spots.length === 0 ? (
+                    <p className={`text-xs ${theme.textMuted}`}>
+                      Détecteur actif : survols sans clic (&gt;2,5s), retours arrière, abandons de champs et intentions de départ s&apos;afficheront ici.
+                    </p>
+                  ) : (
+                    <div className="space-y-1.5 max-h-[190px] overflow-y-auto pr-1">
+                      {activeData.hesitations.spots.slice(0, 6).map((sp, i) => (
+                        <div key={i} className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs ${theme.subCard}`}>
+                          <div className="min-w-0">
+                            <p className={`font-bold truncate ${theme.textMain}`}>{sp.label}</p>
+                            <p className={`text-[10px] ${theme.textMuted}`}>
+                              {sp.type === "hover_hesitation"
+                                ? `Survol sans clic${sp.avgSec ? ` (~${sp.avgSec}s)` : ""}`
+                                : sp.type === "scroll_back"
+                                  ? "Retour arrière / relecture"
+                                  : sp.type === "form_abandon"
+                                    ? "Abandon de champ formulaire"
+                                    : sp.type === "exit_intent"
+                                      ? "Intention de quitter l'onglet"
+                                      : "Rage click"}
+                              {sp.section ? ` · #${sp.section}` : ""}
+                            </p>
+                          </div>
+                          <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 font-black shrink-0">
+                            {sp.count}×
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
               {filteredJourneys.length === 0 ? (
                 <div className={`rounded-3xl border p-10 text-center ${theme.card}`}>
                   <p className={`text-sm font-bold ${theme.textMain}`}>Aucun parcours ne correspond à ce filtre.</p>
@@ -1289,9 +1396,17 @@ export function AnalyticsHub({
                               <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 shrink-0">
                                 ✅ Converti
                               </span>
+                            ) : j.intentLevel === "hot" ? (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-600 dark:text-amber-300 shrink-0">
+                                🔥 Chaud
+                              </span>
+                            ) : j.intentLevel === "hesitating" ? (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-orange-500/15 text-orange-600 dark:text-orange-300 shrink-0">
+                                ⚠️ Hésitant
+                              </span>
                             ) : (
                               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/15 text-slate-500 dark:text-slate-300 shrink-0">
-                                Sorti
+                                👀 Curieux
                               </span>
                             )}
                           </div>
@@ -1300,6 +1415,7 @@ export function AnalyticsHub({
                             <span>· {formatDuration(j.durationSec)}</span>
                             <span>· {j.pageCount} p.</span>
                             <span>· Scroll {j.maxScrollDepth}%</span>
+                            {(j.city || j.country) && <span>· 📍 {j.city || j.country}</span>}
                           </div>
                           <p className={`text-[10px] font-mono truncate ${theme.textSoft}`}>
                             {j.entryPath} → {j.exitPath}
@@ -1314,12 +1430,22 @@ export function AnalyticsHub({
                     <div className={`lg:col-span-7 rounded-3xl border p-5 space-y-4 ${theme.card}`}>
                       <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-dashed border-slate-300/40 dark:border-white/10">
                         <div className="space-y-1">
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <h3 className={`text-base font-black ${theme.textMain}`}>
                               {selectedJourney.leadName
                                 ? `${selectedJourney.leadName}${selectedJourney.leadCompany ? ` (${selectedJourney.leadCompany})` : ""}`
                                 : `Visiteur ${selectedJourney.visitorId.slice(0, 10)}`}
                             </h3>
+                            {selectedJourney.intentLevel === "hot" && (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-600 dark:text-amber-300">
+                                🔥 Intention forte
+                              </span>
+                            )}
+                            {selectedJourney.intentLevel === "hesitating" && (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-orange-500/15 text-orange-600 dark:text-orange-300">
+                                ⚠️ A hésité
+                              </span>
+                            )}
                             {selectedJourney.isReturning && (
                               <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-500/15 text-indigo-500">
                                 🔄 Récurrent
@@ -1331,7 +1457,13 @@ export function AnalyticsHub({
                           )}
                           <div className={`flex flex-wrap items-center gap-2 text-[11px] ${theme.textMuted}`}>
                             <span>🌍 {selectedJourney.source}{selectedJourney.utmCampaign ? ` (${selectedJourney.utmCampaign})` : ""}</span>
-                            <span>· 📍 {selectedJourney.city || selectedJourney.country || "Localisation non détectée"}</span>
+                            <span>
+                              · 📍{" "}
+                              {[selectedJourney.city, selectedJourney.postal, selectedJourney.region, selectedJourney.country]
+                                .filter(Boolean)
+                                .join(", ") || "Localisation en cours"}
+                            </span>
+                            {selectedJourney.isp && <span>· 🏢 {selectedJourney.isp}</span>}
                             <span>· 💻 {selectedJourney.device} ({selectedJourney.os} / {selectedJourney.browser})</span>
                           </div>
                         </div>
@@ -1344,6 +1476,42 @@ export function AnalyticsHub({
                           </span>
                         </div>
                       </div>
+
+                      {/* Sections les plus regardées + Points d'hésitation de CE visiteur */}
+                      {((selectedJourney.topSections && selectedJourney.topSections.length > 0) ||
+                        (selectedJourney.hesitationSummary && selectedJourney.hesitationSummary.length > 0)) && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          {selectedJourney.topSections && selectedJourney.topSections.length > 0 && (
+                            <div className={`rounded-2xl border p-3 space-y-1.5 ${theme.subCard}`}>
+                              <p className="text-[10px] font-black uppercase tracking-wider text-indigo-500 flex items-center gap-1">
+                                <Clock className="w-3 h-3" /> Où il est resté longtemps
+                              </p>
+                              <div className="flex flex-wrap gap-1.5">
+                                {selectedJourney.topSections.map((ts, i) => (
+                                  <span
+                                    key={i}
+                                    className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300"
+                                  >
+                                    #{ts.section} · {ts.sec}s
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                          {selectedJourney.hesitationSummary && selectedJourney.hesitationSummary.length > 0 && (
+                            <div className={`rounded-2xl border border-amber-500/30 bg-amber-500/5 p-3 space-y-1.5`}>
+                              <p className="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-300 flex items-center gap-1">
+                                <AlertTriangle className="w-3 h-3" /> Zones d&apos;hésitation
+                              </p>
+                              <ul className="space-y-1 text-[10px] font-semibold text-amber-700 dark:text-amber-200">
+                                {selectedJourney.hesitationSummary.map((h, i) => (
+                                  <li key={i} className="truncate">• {h}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      )}
 
                       {selectedJourney.cartServices.length > 0 && (
                         <div className={`rounded-2xl border p-3 flex flex-wrap items-center gap-2 ${theme.subCard}`}>
@@ -1366,6 +1534,8 @@ export function AnalyticsHub({
                         {selectedJourney.events.map((ev, idx) => {
                           const isConv = ["whatsapp_click", "cart_whatsapp", "form_submit", "phone_click", "diagnostic_pdf"].includes(ev.type);
                           const isRage = ev.type === "rage_click";
+                          const isHesitation = ["hover_hesitation", "scroll_back", "form_abandon", "exit_intent"].includes(ev.type);
+                          const isDwell = ev.type === "section_dwell";
                           return (
                             <div
                               key={idx}
@@ -1374,7 +1544,11 @@ export function AnalyticsHub({
                                   ? "border-emerald-500/40 bg-emerald-500/10"
                                   : isRage
                                     ? "border-rose-500/40 bg-rose-500/10"
-                                    : theme.subCard
+                                    : isHesitation
+                                      ? "border-amber-500/40 bg-amber-500/10"
+                                      : isDwell
+                                        ? "border-indigo-500/30 bg-indigo-500/5"
+                                        : theme.subCard
                               }`}
                             >
                               <span className={`font-mono text-[10px] shrink-0 mt-0.5 ${theme.textSoft}`}>
@@ -1382,7 +1556,7 @@ export function AnalyticsHub({
                               </span>
                               <div className="min-w-0 flex-1">
                                 <p className={`font-bold ${theme.textMain}`}>
-                                  {isConv ? "🎯 " : isRage ? "💢 " : ev.type === "pageview" ? "👁️ " : "• "}
+                                  {isConv ? "🎯 " : isRage ? "💢 " : isHesitation ? "⚠️ " : isDwell ? "⏱️ " : ev.type === "pageview" ? "👁️ " : "• "}
                                   {ev.name}
                                 </p>
                                 <div className={`flex flex-wrap items-center gap-2 text-[10px] mt-0.5 ${theme.textMuted}`}>

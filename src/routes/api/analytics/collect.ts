@@ -155,6 +155,83 @@ const CONVERSION_MAP: Record<string, string> = {
   email_click: "email",
 };
 
+interface IpGeoInfo {
+  country: string | null;
+  city: string | null;
+  region: string | null;
+  postal: string | null;
+  isp: string | null;
+  timezone: string | null;
+  cachedAt: number;
+}
+
+async function resolveIpGeo(ip: string): Promise<Omit<IpGeoInfo, "cachedAt"> | null> {
+  if (
+    !ip ||
+    ip === "unknown" ||
+    ip === "127.0.0.1" ||
+    ip === "::1" ||
+    ip.startsWith("10.") ||
+    ip.startsWith("192.168.") ||
+    ip.startsWith("172.16.")
+  ) {
+    return null;
+  }
+  const cacheMap =
+    ((globalThis as Record<string, unknown>).__xrIpGeoCache as Record<string, IpGeoInfo> | undefined) ||
+    ((globalThis as Record<string, unknown>).__xrIpGeoCache = {} as Record<string, IpGeoInfo>);
+
+  const cached = cacheMap[ip];
+  if (cached && Date.now() - cached.cachedAt < 24 * 3600_000) {
+    return {
+      country: cached.country,
+      city: cached.city,
+      region: cached.region,
+      postal: cached.postal,
+      isp: cached.isp,
+      timezone: cached.timezone,
+    };
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    const res = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}`, {
+      signal: controller.signal,
+      headers: { Accept: "application/json" },
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const j = (await res.json()) as Record<string, any>;
+    if (j.success === false) return null;
+    const info: IpGeoInfo = {
+      country: typeof j.country === "string" ? j.country : typeof j.country_code === "string" ? j.country_code : null,
+      city: typeof j.city === "string" ? j.city : null,
+      region: typeof j.region === "string" ? j.region : null,
+      postal: typeof j.postal === "string" && j.postal ? j.postal : null,
+      isp:
+        typeof j.connection?.org === "string" && j.connection.org
+          ? j.connection.org
+          : typeof j.connection?.isp === "string" && j.connection.isp
+            ? j.connection.isp
+            : null,
+      timezone: typeof j.timezone?.id === "string" ? j.timezone.id : null,
+      cachedAt: Date.now(),
+    };
+    cacheMap[ip] = info;
+    return {
+      country: info.country,
+      city: info.city,
+      region: info.region,
+      postal: info.postal,
+      isp: info.isp,
+      timezone: info.timezone,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export const Route = createFileRoute("/api/analytics/collect")({
   server: {
     handlers: {
@@ -211,10 +288,13 @@ export const Route = createFileRoute("/api/analytics/collect")({
             fbclid: data.fbclid,
           });
 
-          const country = request.headers.get("x-vercel-ip-country") || request.headers.get("cf-ipcountry") || null;
+          let country = request.headers.get("x-vercel-ip-country") || request.headers.get("cf-ipcountry") || null;
           const rawCity = request.headers.get("x-vercel-ip-city");
-          const city = rawCity ? decodeURIComponent(rawCity) : null;
-          const region = request.headers.get("x-vercel-ip-country-region") || null;
+          let city = rawCity ? decodeURIComponent(rawCity) : null;
+          let region = request.headers.get("x-vercel-ip-country-region") || null;
+          let postal: string | null = null;
+          let isp: string | null = null;
+          let timezone: string | null = null;
 
           let supabase: ReturnType<typeof getSupabaseServer> | null = null;
           try {
@@ -300,6 +380,18 @@ export const Route = createFileRoute("/api/analytics/collect")({
               ? existingSession.cart_services
               : [];
 
+          if (!existingSession?.city && !city) {
+            const geo = await resolveIpGeo(ip);
+            if (geo) {
+              country = country || geo.country;
+              city = city || geo.city;
+              region = region || geo.region;
+              postal = geo.postal;
+              isp = geo.isp;
+              timezone = geo.timezone;
+            }
+          }
+
           const nowIso = new Date().toISOString();
           const fullSession: StoredSession = {
             id: data.session_id,
@@ -330,6 +422,9 @@ export const Route = createFileRoute("/api/analytics/collect")({
             country: existingSession?.country ?? country,
             city: existingSession?.city ?? city,
             region: existingSession?.region ?? region,
+            postal: existingSession?.postal ?? postal,
+            isp: existingSession?.isp ?? isp,
+            timezone: existingSession?.timezone ?? timezone,
             is_returning: existingSession?.is_returning ?? Boolean(data.is_returning),
             is_bounce: !hasEngagement,
             converted,

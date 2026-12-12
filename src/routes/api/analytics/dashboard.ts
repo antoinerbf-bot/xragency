@@ -25,6 +25,10 @@ interface SessionRow {
   language: string | null;
   country: string | null;
   city: string | null;
+  region?: string | null;
+  postal?: string | null;
+  isp?: string | null;
+  timezone?: string | null;
   is_returning: boolean;
   is_bounce: boolean;
   converted: boolean;
@@ -581,9 +585,89 @@ export const Route = createFileRoute("/api/analytics/dashboard")({
           const languages = countBy((s) => (s.language || "fr").slice(0, 2).toUpperCase()).slice(0, 8);
           const browsers = countBy((s) => s.browser || "Autre").slice(0, 8);
 
+          // ── SECTION DWELL TIME & HESITATION SIGNALS ──
+          const dwellAcc = new Map<string, { section: string; totalSec: number; views: number; sessions: Set<string> }>();
+          const hesitationAcc = new Map<
+            string,
+            { key: string; type: string; label: string; section: string | null; count: number; totalSec: number }
+          >();
+          let totalHoverHesitations = 0;
+          let totalScrollBacks = 0;
+          let totalFormAbandons = 0;
+          let totalExitIntents = 0;
+
+          for (const ev of events) {
+            if (ev.event_type === "section_dwell") {
+              const sec = ev.section || ev.event_name.replace(/^Temps\s+#?/i, "").trim() || "page";
+              const dwellSec = Number(ev.metadata?.dwell_sec ?? ev.time_on_page_sec ?? 0);
+              if (dwellSec > 0 && dwellSec < 3600) {
+                const cur = dwellAcc.get(sec) || { section: sec, totalSec: 0, views: 0, sessions: new Set<string>() };
+                cur.totalSec += dwellSec;
+                cur.views += 1;
+                cur.sessions.add(ev.session_id);
+                dwellAcc.set(sec, cur);
+              }
+            } else if (
+              ev.event_type === "hover_hesitation" ||
+              ev.event_type === "scroll_back" ||
+              ev.event_type === "form_abandon" ||
+              ev.event_type === "exit_intent" ||
+              ev.event_type === "rage_click"
+            ) {
+              if (ev.event_type === "hover_hesitation") totalHoverHesitations += 1;
+              if (ev.event_type === "scroll_back") totalScrollBacks += 1;
+              if (ev.event_type === "form_abandon") totalFormAbandons += 1;
+              if (ev.event_type === "exit_intent") totalExitIntents += 1;
+              const label = (ev.element_text || ev.event_name || ev.section || ev.path).slice(0, 90);
+              const key = `${ev.event_type}::${label}`;
+              const cur = hesitationAcc.get(key) || {
+                key,
+                type: ev.event_type,
+                label,
+                section: ev.section || ev.path,
+                count: 0,
+                totalSec: 0,
+              };
+              cur.count += 1;
+              cur.totalSec += Number(ev.metadata?.hover_sec ?? ev.time_on_page_sec ?? 0);
+              hesitationAcc.set(key, cur);
+            }
+          }
+
+          const sectionDwell = Array.from(dwellAcc.values())
+            .map((d) => ({
+              section: d.section,
+              avgSec: d.views > 0 ? Math.round(d.totalSec / d.views) : 0,
+              totalSec: Math.round(d.totalSec),
+              uniqueSessions: d.sessions.size,
+            }))
+            .sort((a, b) => b.avgSec - a.avgSec)
+            .slice(0, 12);
+
+          const hesitationSpots = Array.from(hesitationAcc.values())
+            .map((h) => ({
+              type: h.type,
+              label: h.label,
+              section: h.section,
+              count: h.count,
+              avgSec: h.count > 0 ? Math.round(h.totalSec / h.count) : 0,
+            }))
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 14);
+
+          const hesitations = {
+            totalHoverHesitations,
+            totalScrollBacks,
+            totalFormAbandons,
+            totalExitIntents,
+            totalRageClicks,
+            spots: hesitationSpots,
+          };
+
           // ── RECENT SESSIONS JOURNEYS EXPLORER (last 50) ──
           const recentJourneys = sessions.slice(0, 50).map((s) => {
-            const evs = (eventsBySession.get(s.id) || []).slice(0, 40).map((e) => ({
+            const rawSessionEvents = eventsBySession.get(s.id) || [];
+            const evs = rawSessionEvents.slice(0, 45).map((e) => ({
               type: e.event_type,
               name: e.event_name,
               path: e.path,
@@ -593,6 +677,37 @@ export const Route = createFileRoute("/api/analytics/dashboard")({
               timeOnPageSec: e.time_on_page_sec,
               at: e.created_at,
             }));
+
+            const sessionSectionTime = new Map<string, number>();
+            const sessionHesitations: string[] = [];
+            for (const e of rawSessionEvents) {
+              if (e.event_type === "section_dwell") {
+                const sec = e.section || e.event_name;
+                const secVal = Number(e.metadata?.dwell_sec ?? e.time_on_page_sec ?? 0);
+                if (secVal > 0) sessionSectionTime.set(sec, (sessionSectionTime.get(sec) || 0) + secVal);
+              } else if (
+                e.event_type === "hover_hesitation" ||
+                e.event_type === "scroll_back" ||
+                e.event_type === "form_abandon" ||
+                e.event_type === "exit_intent" ||
+                e.event_type === "rage_click"
+              ) {
+                sessionHesitations.push(e.event_name);
+              }
+            }
+
+            const topSections = Array.from(sessionSectionTime.entries())
+              .map(([section, sec]) => ({ section, sec: Math.round(sec) }))
+              .sort((a, b) => b.sec - a.sec)
+              .slice(0, 4);
+
+            const intentLevel: "hot" | "hesitating" | "curious" =
+              s.converted || s.max_diagnostic_step >= 3 || (Array.isArray(s.cart_services) && s.cart_services.length > 0)
+                ? "hot"
+                : sessionHesitations.length > 0 || s.duration_sec >= 45 || s.max_scroll_depth >= 60
+                  ? "hesitating"
+                  : "curious";
+
             return {
               id: s.id,
               visitorId: s.visitor_id,
@@ -609,6 +724,10 @@ export const Route = createFileRoute("/api/analytics/dashboard")({
               os: s.os,
               country: s.country,
               city: s.city,
+              region: s.region ?? null,
+              postal: s.postal ?? null,
+              isp: s.isp ?? null,
+              timezone: s.timezone ?? null,
               language: s.language,
               isReturning: s.is_returning,
               isBounce: s.is_bounce,
@@ -620,6 +739,9 @@ export const Route = createFileRoute("/api/analytics/dashboard")({
               maxDiagnosticStep: s.max_diagnostic_step,
               cartServices: Array.isArray(s.cart_services) ? s.cart_services : [],
               rageClicks: s.rage_clicks,
+              intentLevel,
+              topSections,
+              hesitationSummary: sessionHesitations.slice(0, 5),
               events: evs,
             };
           });
@@ -780,6 +902,8 @@ export const Route = createFileRoute("/api/analytics/dashboard")({
             conversionChannels,
             popularServices,
             sectionReach,
+            sectionDwell,
+            hesitations,
             audience: {
               devices,
               countries,

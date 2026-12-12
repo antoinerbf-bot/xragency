@@ -11,6 +11,27 @@ export function SiteAnalyticsTracker() {
   const scrollMilestonesHitRef = useRef<Set<number>>(new Set());
   const maxPageScrollRef = useRef<number>(0);
   const sectionsSeenRef = useRef<Set<string>>(new Set());
+  const activeSectionsRef = useRef<Map<string, number>>(new Map());
+  const currentSectionRef = useRef<string | null>(null);
+  const lastFocusedFieldRef = useRef<{ label: string; section: string | null } | null>(null);
+  const formSubmittedRef = useRef<boolean>(false);
+  const exitIntentSentRef = useRef<boolean>(false);
+
+  const flushActiveSectionDwells = () => {
+    const now = Date.now();
+    for (const [id, enteredAt] of activeSectionsRef.current.entries()) {
+      const dwellSec = Math.round((now - enteredAt) / 1000);
+      if (dwellSec >= 2 && dwellSec <= 1800) {
+        trackEvent("section_dwell", `Temps #${id} (${dwellSec}s)`, {
+          section: id,
+          timeOnPageSec: dwellSec,
+          scrollDepth: maxPageScrollRef.current,
+          metadata: { dwell_sec: dwellSec },
+        });
+      }
+    }
+    activeSectionsRef.current.clear();
+  };
 
   // Optional Microsoft Clarity (video replays & heatmaps) if VITE_CLARITY_PROJECT_ID is configured
   useEffect(() => {
@@ -24,12 +45,13 @@ export function SiteAnalyticsTracker() {
     document.head.appendChild(script);
   }, []);
 
-  // Track route changes + time on previous page
+  // Track route changes + time on previous page + per-section dwell time
   useEffect(() => {
     const nextPath = location.pathname || "/";
     if (nextPath.startsWith("/crm") || nextPath.startsWith("/dashboard")) return;
 
     if (pathRef.current && pathRef.current !== nextPath) {
+      flushActiveSectionDwells();
       const timeSpent = Math.max(1, Math.round((Date.now() - pageEnteredAtRef.current) / 1000));
       trackEvent("page_exit", `Sortie ${pathRef.current}`, {
         scrollDepth: maxPageScrollRef.current,
@@ -42,26 +64,51 @@ export function SiteAnalyticsTracker() {
     scrollMilestonesHitRef.current = new Set();
     maxPageScrollRef.current = 0;
     sectionsSeenRef.current = new Set();
+    activeSectionsRef.current = new Map();
+    currentSectionRef.current = null;
+    lastFocusedFieldRef.current = null;
+    formSubmittedRef.current = false;
+    exitIntentSentRef.current = false;
 
     trackPageView(nextPath);
 
-    // Observe major sections with id="..." for section visibility drop-off
+    let observer: IntersectionObserver | null = null;
     const timer = setTimeout(() => {
       if (typeof IntersectionObserver === "undefined") return;
-      const sections = Array.from(document.querySelectorAll("section[id]"));
+      const sections = Array.from(document.querySelectorAll("section[id], div[id][data-section]"));
       if (sections.length === 0) return;
 
-      const observer = new IntersectionObserver(
+      observer = new IntersectionObserver(
         (entries) => {
+          const now = Date.now();
           for (const entry of entries) {
+            const id = entry.target.getAttribute("id");
+            if (!id) continue;
             if (entry.isIntersecting) {
-              const id = entry.target.getAttribute("id");
-              if (id && !sectionsSeenRef.current.has(id)) {
+              currentSectionRef.current = id;
+              if (!activeSectionsRef.current.has(id)) {
+                activeSectionsRef.current.set(id, now);
+              }
+              if (!sectionsSeenRef.current.has(id)) {
                 sectionsSeenRef.current.add(id);
                 trackEvent("section_view", `Section #${id}`, {
                   section: id,
                   scrollDepth: maxPageScrollRef.current,
                 });
+              }
+            } else {
+              const enteredAt = activeSectionsRef.current.get(id);
+              if (enteredAt) {
+                activeSectionsRef.current.delete(id);
+                const dwellSec = Math.round((now - enteredAt) / 1000);
+                if (dwellSec >= 2 && dwellSec <= 1800) {
+                  trackEvent("section_dwell", `Temps #${id} (${dwellSec}s)`, {
+                    section: id,
+                    timeOnPageSec: dwellSec,
+                    scrollDepth: maxPageScrollRef.current,
+                    metadata: { dwell_sec: dwellSec },
+                  });
+                }
               }
             }
           }
@@ -69,21 +116,40 @@ export function SiteAnalyticsTracker() {
         { threshold: 0.25 },
       );
 
-      sections.forEach((el) => observer.observe(el));
-      return () => observer.disconnect();
+      sections.forEach((el) => observer?.observe(el));
     }, 600);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      observer?.disconnect();
+    };
   }, [location.pathname]);
 
-  // Global scroll depth, CTA/WhatsApp/Tel/Email clicks, Rage clicks & pagehide beacon
+  // Global scroll depth, scroll-back, hover hesitation, form abandon, exit intent, CTA/WhatsApp/Tel/Email clicks & rage clicks
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    let maxScrollY = 0;
+    let lastScrollBackAt = 0;
+
     const handleScroll = () => {
+      const y = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight <= 0) return;
-      const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100)));
+
+      if (y > maxScrollY) {
+        maxScrollY = y;
+      } else if (maxScrollY - y >= 450 && Date.now() - lastScrollBackAt > 12_000) {
+        lastScrollBackAt = Date.now();
+        const sec = currentSectionRef.current || pathRef.current || "/";
+        trackEvent("scroll_back", `Relecture / retour arrière (#${sec})`, {
+          section: currentSectionRef.current,
+          elementText: `Retour vers #${sec}`,
+          scrollDepth: maxPageScrollRef.current,
+        });
+      }
+
+      const pct = Math.min(100, Math.max(0, Math.round((y / docHeight) * 100)));
       if (pct > maxPageScrollRef.current) {
         maxPageScrollRef.current = pct;
       }
@@ -95,10 +161,92 @@ export function SiteAnalyticsTracker() {
       }
     };
 
+    // Hover hesitation detection (hovering a CTA/button >= 2.5s without clicking)
+    let hoverTimer: number | null = null;
+    let hoveredEl: HTMLElement | null = null;
+    let hoverStartedAt = 0;
+    const hoverSentSet = new WeakSet<HTMLElement>();
+
+    const clearHover = () => {
+      if (hoverTimer !== null) {
+        window.clearTimeout(hoverTimer);
+        hoverTimer = null;
+      }
+      hoveredEl = null;
+    };
+
+    const handleMouseOver = (e: MouseEvent) => {
+      const target = (e.target as Element | null)?.closest("a, button") as HTMLElement | null;
+      if (!target || target === hoveredEl || hoverSentSet.has(target)) return;
+      clearHover();
+      const text = (target.textContent || target.getAttribute("aria-label") || "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 80);
+      if (!text || text.length < 3) return;
+      hoveredEl = target;
+      hoverStartedAt = Date.now();
+      hoverTimer = window.setTimeout(() => {
+        if (hoveredEl !== target) return;
+        hoverSentSet.add(target);
+        const sec = target.closest("section[id]")?.getAttribute("id") || currentSectionRef.current;
+        const hoverSec = Math.max(3, Math.round((Date.now() - hoverStartedAt) / 1000));
+        trackEvent("hover_hesitation", `Hésitation sur « ${text} » (${hoverSec}s sans clic)`, {
+          section: sec,
+          elementText: text,
+          scrollDepth: maxPageScrollRef.current,
+          metadata: { hover_sec: hoverSec },
+        });
+      }, 2500);
+    };
+
+    const handleMouseOut = (e: MouseEvent) => {
+      if (!hoveredEl) return;
+      const related = e.relatedTarget as Node | null;
+      if (!related || !hoveredEl.contains(related)) {
+        clearHover();
+      }
+    };
+
+    // Track form field focus & submission to detect form abandonment
+    const handleFocusIn = (e: FocusEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (!el || !["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName)) return;
+      const label =
+        el.getAttribute("placeholder") ||
+        el.getAttribute("aria-label") ||
+        el.getAttribute("name") ||
+        el.tagName;
+      const sec = el.closest("section[id]")?.getAttribute("id") || currentSectionRef.current;
+      lastFocusedFieldRef.current = { label: label.slice(0, 60), section: sec };
+    };
+
+    const handleSubmit = () => {
+      formSubmittedRef.current = true;
+      lastFocusedFieldRef.current = null;
+    };
+
+    // Desktop exit intent (cursor moving above top edge to close tab)
+    const handleMouseLeaveDoc = (e: MouseEvent) => {
+      if (exitIntentSentRef.current) return;
+      if (e.clientY > 8) return;
+      const timeSpent = Math.round((Date.now() - pageEnteredAtRef.current) / 1000);
+      if (timeSpent < 5) return;
+      exitIntentSentRef.current = true;
+      const sec = currentSectionRef.current || pathRef.current || "/";
+      trackEvent("exit_intent", `Intention de départ sur #${sec}`, {
+        section: currentSectionRef.current,
+        elementText: `Exit intent (#${sec})`,
+        scrollDepth: maxPageScrollRef.current,
+        timeOnPageSec: timeSpent,
+      });
+    };
+
     let lastClickTarget: Element | null = null;
     let clickTimes: number[] = [];
 
     const handleClick = (e: MouseEvent) => {
+      clearHover();
       const target = e.target as Element | null;
       if (!target) return;
 
@@ -174,6 +322,15 @@ export function SiteAnalyticsTracker() {
 
     const handleVisibilityOrExit = () => {
       if (document.visibilityState === "hidden") {
+        flushActiveSectionDwells();
+        if (lastFocusedFieldRef.current && !formSubmittedRef.current) {
+          trackEvent("form_abandon", `Abandon champ « ${lastFocusedFieldRef.current.label} »`, {
+            section: lastFocusedFieldRef.current.section,
+            elementText: lastFocusedFieldRef.current.label,
+            scrollDepth: maxPageScrollRef.current,
+          });
+          lastFocusedFieldRef.current = null;
+        }
         const timeSpent = Math.max(1, Math.round((Date.now() - pageEnteredAtRef.current) / 1000));
         trackEvent("page_exit", `Fermeture ${pathRef.current || "/"}`, {
           scrollDepth: maxPageScrollRef.current,
@@ -184,12 +341,23 @@ export function SiteAnalyticsTracker() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("focusin", handleFocusIn, true);
+    document.addEventListener("submit", handleSubmit, true);
+    document.addEventListener("mouseleave", handleMouseLeaveDoc);
     document.addEventListener("click", handleClick, true);
     document.addEventListener("visibilitychange", handleVisibilityOrExit);
     window.addEventListener("pagehide", handleVisibilityOrExit);
 
     return () => {
+      clearHover();
       window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("mouseover", handleMouseOver, true);
+      document.removeEventListener("mouseout", handleMouseOut, true);
+      document.removeEventListener("focusin", handleFocusIn, true);
+      document.removeEventListener("submit", handleSubmit, true);
+      document.removeEventListener("mouseleave", handleMouseLeaveDoc);
       document.removeEventListener("click", handleClick, true);
       document.removeEventListener("visibilitychange", handleVisibilityOrExit);
       window.removeEventListener("pagehide", handleVisibilityOrExit);
