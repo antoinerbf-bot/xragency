@@ -328,9 +328,9 @@ export function WebsitesStudioPage() {
   ];
 
   return (
-    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-[#FAF9F5] text-[#12110E]">
+    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen overflow-x-hidden bg-[#FAF9F5] text-[#12110E]">
       <Nav />
-      <main>
+      <main className="overflow-x-hidden pb-20 md:pb-0">
         {/* Editorial Hero — Lumineux, Élégant, Zéro Jaune */}
         <section className="relative overflow-hidden bg-white pb-16 pt-24 border-b border-[#E8E6E0] sm:pb-24 sm:pt-32">
           {/* Soft ambient lighting — warm and natural, ZERO square grid */}
@@ -1876,9 +1876,9 @@ export function MapsDominationStudioPage() {
       : "Grande métropole (200 000+ hab.)";
 
   return (
-    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-[#FAF9F5] text-[#12110E]">
+    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen overflow-x-hidden bg-[#FAF9F5] text-[#12110E]">
       <Nav />
-      <main>
+      <main className="overflow-x-hidden pb-20 md:pb-0">
         {/* ════════════════════════════════════════════════════════════════════
             1. HERO LUMINEUX : PUR, ÉLÉGANT, SANS MOTIF ARTIFICIEL
            ════════════════════════════════════════════════════════════════════ */}
@@ -3257,9 +3257,9 @@ export function BrandingStudioPage() {
   const activePalette = palettes[selectedPalette];
 
   return (
-    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-[#FAF9F5] text-[#12110E]">
+    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen overflow-x-hidden bg-[#FAF9F5] text-[#12110E]">
       <Nav />
-      <main>
+      <main className="overflow-x-hidden pb-20 md:pb-0">
         {/* Editorial Hero — Lumineux & Haute Couture */}
         <section className="relative overflow-hidden bg-white pb-16 pt-24 border-b border-[#E8E6E0] sm:pb-24 sm:pt-32">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(18,17,14,0.04),transparent_65%)]" />
@@ -3643,9 +3643,9 @@ export function AiAndCustomSoftwareStudioPage() {
   const annualHoursSaved = hoursSavedPerWeek * teamSize * 48;
 
   return (
-    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-[#FAF9F5] text-[#12110E]">
+    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen overflow-x-hidden bg-[#FAF9F5] text-[#12110E]">
       <Nav />
-      <main>
+      <main className="overflow-x-hidden pb-20 md:pb-0">
         <section className="relative overflow-hidden bg-white pb-16 pt-24 border-b border-[#E8E6E0] sm:pb-24 sm:pt-32">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(18,17,14,0.04),transparent_65%)]" />
 

@@ -88,10 +88,17 @@ export function WhatsAppWidget() {
   const waPrefill = encodeURIComponent(WA_MESSAGES[currentLang] ?? WA_MESSAGES.fr);
   const waUrl = `${CONTACT.whatsapp}?text=${waPrefill}`;
 
+  const isServiceLanding =
+    location.pathname.startsWith("/services/websites") ||
+    location.pathname.startsWith("/services/maps") ||
+    location.pathname.startsWith("/services/social");
+
   return (
     <aside
       aria-label="WhatsApp XR Agency"
-      className="fixed bottom-4 right-4 z-40 flex items-center gap-1.5 transition-all duration-300 ease-out rtl:right-auto rtl:left-4"
+      className={`fixed bottom-4 right-4 z-40 items-center gap-1.5 transition-all duration-300 ease-out rtl:right-auto rtl:left-4 ${
+        isServiceLanding ? "hidden md:flex" : "flex"
+      }`}
     >
       <a
         href={waUrl}

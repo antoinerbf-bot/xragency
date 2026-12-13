@@ -242,10 +242,10 @@ export function SocialSalesPage() {
   ];
 
   return (
-    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-[#FAF9F5] text-[#12110E]">
+    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen overflow-x-hidden bg-[#FAF9F5] text-[#12110E]">
       <Nav />
 
-      <main className="pt-20 sm:pt-24">
+      <main className="overflow-x-hidden pt-20 sm:pt-24 pb-20 md:pb-0">
         {/* ════════════════════════════════════════════════════════════════════
             01. HERO IMMERSIF AVEC PHOTOGRAPHIE STUDIO COHÉRENTE & LÉCHÉE
            ════════════════════════════════════════════════════════════════════ */}
