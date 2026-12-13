@@ -33,16 +33,31 @@ export function SiteAnalyticsTracker() {
     activeSectionsRef.current.clear();
   };
 
-  // Optional Microsoft Clarity (video replays & heatmaps) if VITE_CLARITY_PROJECT_ID is configured
+  // Microsoft Clarity (video replays & heatmaps) — auto-loaded from env OR Antoine's CRM Analytics settings
   useEffect(() => {
-    const clarityId = import.meta.env.VITE_CLARITY_PROJECT_ID as string | undefined;
-    if (!clarityId || typeof window === "undefined") return;
-    if (document.getElementById("xr-clarity-script")) return;
-    const script = document.createElement("script");
-    script.id = "xr-clarity-script";
-    script.async = true;
-    script.textContent = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${clarityId}");`;
-    document.head.appendChild(script);
+    if (typeof window === "undefined") return;
+    const injectClarity = (id: string) => {
+      if (!id || !/^[a-zA-Z0-9]{4,24}$/.test(id)) return;
+      if (document.getElementById("xr-clarity-script")) return;
+      const script = document.createElement("script");
+      script.id = "xr-clarity-script";
+      script.async = true;
+      script.textContent = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${id}");`;
+      document.head.appendChild(script);
+    };
+
+    const envClarityId = import.meta.env.VITE_CLARITY_PROJECT_ID as string | undefined;
+    if (envClarityId) {
+      injectClarity(envClarityId);
+      return;
+    }
+
+    fetch("/api/analytics/clarity-config")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { clarityId?: string | null } | null) => {
+        if (d?.clarityId) injectClarity(d.clarityId);
+      })
+      .catch(() => {});
   }, []);
 
   // Track route changes + time on previous page + per-section dwell time

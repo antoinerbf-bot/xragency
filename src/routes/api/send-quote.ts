@@ -1,17 +1,70 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Resend } from "resend";
+import { recordLeadFromWebsite } from "@/lib/crm-store";
+import { pushWebsiteLeadToCrm } from "./crm-sync";
 
 export const Route = createFileRoute("/api/send-quote")({
   server: {
     handlers: {
       POST: async ({ request }) => {
         try {
-          const body = await request.json() as { email?: string; name?: string; pdfBase64?: string; quoteNumber?: string; whatsapp?: string; company?: string; website?: string };
+          const body = (await request.json()) as {
+            email?: string;
+            name?: string;
+            pdfBase64?: string;
+            quoteNumber?: string;
+            whatsapp?: string;
+            company?: string;
+            website?: string;
+            totalEur?: number;
+            servicesSummary?: string;
+          };
           const email = body.email?.trim();
           const pdfBase64 = body.pdfBase64?.trim();
-          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !pdfBase64) return Response.json({ error: "Email et PDF requis." }, { status: 400 });
-          if (pdfBase64.length > 12000000) return Response.json({ error: "PDF trop volumineux." }, { status: 413 });
-          if (!process.env.RESEND_API_KEY) return Response.json({ error: "RESEND_API_KEY manquante." }, { status: 503 });
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !pdfBase64) {
+            return Response.json({ error: "Email et PDF requis." }, { status: 400 });
+          }
+          if (pdfBase64.length > 12000000) {
+            return Response.json({ error: "PDF trop volumineux." }, { status: 413 });
+          }
+
+          const leadName = body.name?.trim() || body.company?.trim() || email.split("@")[0];
+          const company = body.company?.trim() || "";
+          const phone = body.whatsapp?.trim() || "";
+          const website = body.website?.trim() || "";
+          const quoteRef = body.quoteNumber?.trim() || "Devis XR";
+          const summary = body.servicesSummary?.trim() || `Devis PDF généré (${quoteRef})`;
+
+          // 1. Enregistrement systématique du prospect dans le CRM (/crm)
+          recordLeadFromWebsite({
+            name: leadName,
+            email,
+            phone,
+            company,
+            website,
+            need: summary,
+            message: `Devis PDF généré depuis le configurateur (${quoteRef}).`,
+            source: "Devis PDF Site Web",
+          });
+
+          await pushWebsiteLeadToCrm({
+            name: leadName,
+            email,
+            phone,
+            company,
+            website,
+            need: summary,
+            message: `Devis PDF généré (${quoteRef}) · Site: ${website || "non renseigné"} · WhatsApp: ${phone || "non renseigné"}`,
+            source: "Devis PDF Configurateur",
+            serviceId: "websites",
+            valueEur: typeof body.totalEur === "number" && body.totalEur > 0 ? body.totalEur : 990,
+          }).catch(() => {});
+
+          // 2. Envoi email via Resend si configuré (ne bloque jamais l'enregistrement CRM)
+          if (!process.env.RESEND_API_KEY) {
+            return Response.json({ ok: true, crmSaved: true, emailSent: false });
+          }
+
           const resend = new Resend(process.env.RESEND_API_KEY);
           const from = process.env.RESEND_FROM_EMAIL || "XR Agency <onboarding@resend.dev>";
           const { data, error } = await resend.emails.send({
@@ -22,10 +75,15 @@ export const Route = createFileRoute("/api/send-quote")({
             html: `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#111"><h2>Votre devis XR Agency</h2><p>Bonjour ${body.name || ""},</p><p>Votre devis définitif XRAGENCY est joint à cet e-mail.</p><p><strong>Entreprise :</strong> ${body.company || "—"}<br/><strong>Site :</strong> ${body.website || "—"}</p><p>Contact : ${body.whatsapp || "non renseigné"}</p><p>Merci pour votre confiance.<br/>XR Agency</p></div>`,
             attachments: [{ content: pdfBase64, filename: `${body.quoteNumber || "devis-xragency"}.pdf` }],
           });
-          if (error) return Response.json({ error: error.message }, { status: 502 });
-          return Response.json({ ok: true, id: data?.id });
+          if (error) {
+            return Response.json({ ok: true, crmSaved: true, emailSent: false, warning: error.message });
+          }
+          return Response.json({ ok: true, crmSaved: true, emailSent: true, id: data?.id });
         } catch (error) {
-          return Response.json({ error: error instanceof Error ? error.message : "Erreur lors de l'envoi." }, { status: 500 });
+          return Response.json(
+            { error: error instanceof Error ? error.message : "Erreur lors de l'envoi." },
+            { status: 500 },
+          );
         }
       },
     },

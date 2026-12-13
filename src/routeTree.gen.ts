@@ -47,6 +47,7 @@ import { Route as ServicesCrmRouteImport } from './routes/services/crm'
 import { Route as ServicesRobotiqueRouteImport } from './routes/services/robotique'
 import { Route as ServicesSeoRouteImport } from './routes/services/seo'
 import { Route as ServicesWebcareRouteImport } from './routes/services/webcare'
+import { Route as ApiAnalyticsClarityConfigRouteImport } from './routes/api/analytics/clarity-config'
 import { Route as ApiAnalyticsCollectRouteImport } from './routes/api/analytics/collect'
 import { Route as ApiAnalyticsDashboardRouteImport } from './routes/api/analytics/dashboard'
 import { Route as DashboardAuditsAuditIdRouteImport } from './routes/dashboard/audits.$auditId'
@@ -243,6 +244,12 @@ const ServicesWebcareRoute = ServicesWebcareRouteImport.update({
   path: '/services/webcare',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAnalyticsClarityConfigRoute =
+  ApiAnalyticsClarityConfigRouteImport.update({
+    id: '/api/analytics/clarity-config',
+    path: '/api/analytics/clarity-config',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiAnalyticsCollectRoute = ApiAnalyticsCollectRouteImport.update({
   id: '/api/analytics/collect',
   path: '/api/analytics/collect',
@@ -304,6 +311,7 @@ export interface FileRoutesByFullPath {
   '/services/webcare': typeof ServicesWebcareRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/api/analytics/clarity-config': typeof ApiAnalyticsClarityConfigRoute
   '/api/analytics/collect': typeof ApiAnalyticsCollectRoute
   '/api/analytics/dashboard': typeof ApiAnalyticsDashboardRoute
   '/dashboard/audits/$auditId': typeof DashboardAuditsAuditIdRoute
@@ -347,6 +355,7 @@ export interface FileRoutesByTo {
   '/services/webcare': typeof ServicesWebcareRoute
   '/dashboard': typeof DashboardIndexRoute
   '/services': typeof ServicesIndexRoute
+  '/api/analytics/clarity-config': typeof ApiAnalyticsClarityConfigRoute
   '/api/analytics/collect': typeof ApiAnalyticsCollectRoute
   '/api/analytics/dashboard': typeof ApiAnalyticsDashboardRoute
   '/dashboard/audits/$auditId': typeof DashboardAuditsAuditIdRoute
@@ -392,6 +401,7 @@ export interface FileRoutesById {
   '/services/webcare': typeof ServicesWebcareRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/api/analytics/clarity-config': typeof ApiAnalyticsClarityConfigRoute
   '/api/analytics/collect': typeof ApiAnalyticsCollectRoute
   '/api/analytics/dashboard': typeof ApiAnalyticsDashboardRoute
   '/dashboard/audits/$auditId': typeof DashboardAuditsAuditIdRoute
@@ -438,6 +448,7 @@ export interface FileRouteTypes {
     | '/services/webcare'
     | '/dashboard/'
     | '/services/'
+    | '/api/analytics/clarity-config'
     | '/api/analytics/collect'
     | '/api/analytics/dashboard'
     | '/dashboard/audits/$auditId'
@@ -481,6 +492,7 @@ export interface FileRouteTypes {
     | '/services/webcare'
     | '/dashboard'
     | '/services'
+    | '/api/analytics/clarity-config'
     | '/api/analytics/collect'
     | '/api/analytics/dashboard'
     | '/dashboard/audits/$auditId'
@@ -525,6 +537,7 @@ export interface FileRouteTypes {
     | '/services/webcare'
     | '/dashboard/'
     | '/services/'
+    | '/api/analytics/clarity-config'
     | '/api/analytics/collect'
     | '/api/analytics/dashboard'
     | '/dashboard/audits/$auditId'
@@ -565,6 +578,7 @@ export interface RootRouteChildren {
   ServicesSeoRoute: typeof ServicesSeoRoute
   ServicesWebcareRoute: typeof ServicesWebcareRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  ApiAnalyticsClarityConfigRoute: typeof ApiAnalyticsClarityConfigRoute
   ApiAnalyticsCollectRoute: typeof ApiAnalyticsCollectRoute
   ApiAnalyticsDashboardRoute: typeof ApiAnalyticsDashboardRoute
 }
@@ -837,6 +851,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesWebcareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/analytics/clarity-config': {
+      id: '/api/analytics/clarity-config'
+      path: '/api/analytics/clarity-config'
+      fullPath: '/api/analytics/clarity-config'
+      preLoaderRoute: typeof ApiAnalyticsClarityConfigRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/analytics/collect': {
       id: '/api/analytics/collect'
       path: '/api/analytics/collect'
@@ -945,6 +966,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesSeoRoute: ServicesSeoRoute,
   ServicesWebcareRoute: ServicesWebcareRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  ApiAnalyticsClarityConfigRoute: ApiAnalyticsClarityConfigRoute,
   ApiAnalyticsCollectRoute: ApiAnalyticsCollectRoute,
   ApiAnalyticsDashboardRoute: ApiAnalyticsDashboardRoute,
 }

@@ -506,6 +506,47 @@ export function AnalyticsHub({
   const [journeySearch, setJourneySearch] = useState("");
   const [selectedJourneyId, setSelectedJourneyId] = useState<string | null>(null);
 
+  // 1-click Microsoft Clarity state
+  const [clarityId, setClarityId] = useState("");
+  const [claritySavedId, setClaritySavedId] = useState<string | null>(null);
+  const [claritySaving, setClaritySaving] = useState(false);
+  const [clarityMsg, setClarityMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/analytics/clarity-config")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { clarityId?: string | null } | null) => {
+        if (j?.clarityId) {
+          setClarityId(j.clarityId);
+          setClaritySavedId(j.clarityId);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const saveClarityId = async () => {
+    setClaritySaving(true);
+    setClarityMsg(null);
+    try {
+      const res = await fetch("/api/analytics/clarity-config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ clarityId: clarityId.trim() }),
+      });
+      const j = (await res.json()) as { ok?: boolean; clarityId?: string | null; error?: string };
+      if (!res.ok || !j.ok) {
+        setClarityMsg(j.error || "Erreur d'enregistrement");
+      } else {
+        setClaritySavedId(j.clarityId || null);
+        setClarityMsg(j.clarityId ? "Actif en direct sur xragencyai.com !" : "Clarity désactivé.");
+      }
+    } catch {
+      setClarityMsg("Erreur réseau");
+    } finally {
+      setClaritySaving(false);
+    }
+  };
+
   const fetchAnalytics = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -1775,6 +1816,48 @@ export function AnalyticsHub({
                       </div>
                     ))}
                   </div>
+                </div>
+              </div>
+              {/* Activation 1-clic Microsoft Clarity (Replays Vidéo & Heatmaps) */}
+              <div className={`rounded-3xl border p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 ${theme.card}`}>
+                <div className="space-y-1">
+                  <h3 className={`text-sm font-black flex items-center gap-2 ${theme.textMain}`}>
+                    🎥 Replays Vidéo &amp; Heatmaps (Microsoft Clarity · Gratuit)
+                    {claritySavedId && (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
+                        ✅ Actif ({claritySavedId})
+                      </span>
+                    )}
+                  </h3>
+                  <p className={`text-[11px] ${theme.textMuted}`}>
+                    Colle ton ID projet depuis{" "}
+                    <a
+                      href="https://clarity.microsoft.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-bold text-indigo-500"
+                    >
+                      clarity.microsoft.com
+                    </a>{" "}
+                    pour activer les replays vidéo de souris et cartes de chaleur sans redéployer.
+                  </p>
+                  {clarityMsg && <p className="text-[11px] font-bold text-emerald-500">{clarityMsg}</p>}
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <input
+                    value={clarityId}
+                    onChange={(e) => setClarityId(e.target.value)}
+                    placeholder="Ex. p9x7k2m4q1"
+                    className={`px-3 py-2 rounded-xl border text-xs font-mono outline-none w-44 ${theme.inputBg}`}
+                  />
+                  <button
+                    type="button"
+                    onClick={saveClarityId}
+                    disabled={claritySaving}
+                    className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-black hover:bg-indigo-500 transition disabled:opacity-50 cursor-pointer"
+                  >
+                    {claritySaving ? "..." : claritySavedId ? "Mettre à jour" : "Activer"}
+                  </button>
                 </div>
               </div>
             </div>
