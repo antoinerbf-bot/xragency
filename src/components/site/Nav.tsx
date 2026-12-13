@@ -342,8 +342,8 @@ export function Nav() {
               </span>
             </Link>
 
-            {/* Direct Navigation Buttons Beside Logo */}
-            <div className="flex items-center gap-1 sm:gap-1.5">
+            {/* Direct Navigation Buttons Beside Logo (desktop only — mobile uses drawer) */}
+            <div className="hidden lg:flex items-center gap-1.5">
               {/* 1. Nos services */}
               <div
                 ref={servicesRef}

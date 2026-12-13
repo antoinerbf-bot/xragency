@@ -1985,16 +1985,16 @@ export function MapsDominationStudioPage() {
                ════════════════════════════════════════════════════════════════ */}
             <div id="offres" className="mt-14 max-w-3xl mx-auto">
               <div className="relative overflow-hidden rounded-3xl border-2 border-[#12110E] bg-white p-7 shadow-xl sm:p-9 transition hover:shadow-2xl">
-                {/* Top Corner Ribbon */}
-                <div className="absolute -right-12 top-7 rotate-45 bg-[#12110E] px-12 py-1 text-center font-mono text-[10px] font-bold uppercase tracking-widest text-[#A67C40] shadow-sm">
-                  PHASE 01
-                </div>
-
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EBEBE6] pb-4">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A67C40]/10 border border-[#A67C40]/30 px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#A67C40]">
-                    <Compass className="h-3.5 w-3.5 text-[#A67C40]" />
-                    {t(l("CONQUÊTE INITIALE DU TOP 3 · CONTRAT D'ENGAGEMENT", "INITIAL TOP 3 CONQUEST · FORMAL CONTRACT", "GÓI KHỞI ĐỘNG CHINH PHỤC TOP 3 · CAM KẾT HỢP ĐỒNG", "غزو الصدارة الأولي · عقد رسمي ملزم", "ПЕРВИЧНЫЙ ВЫВОД В ТОП-3 · ДОГОВОР С ОБЯЗАТЕЛЬСТВАМИ"))}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-[#12110E] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#A67C40]">
+                      PHASE 01
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A67C40]/10 border border-[#A67C40]/30 px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#A67C40]">
+                      <Compass className="h-3.5 w-3.5 text-[#A67C40]" />
+                      {t(l("CONQUÊTE INITIALE DU TOP 3 · CONTRAT D'ENGAGEMENT", "INITIAL TOP 3 CONQUEST · FORMAL CONTRACT", "GÓI KHỞI ĐỘNG CHINH PHỤC TOP 3 · CAM KẾT HỢP ĐỒNG", "غزو الصدارة الأولي · عقد رسمي ملزم", "ПЕРВИЧНЫЙ ВЫВОД В ТОП-3 · ДОГОВОР С ОБЯЗАТЕЛЬСТВАМИ"))}
+                    </span>
+                  </div>
                   <span className="font-mono text-[11px] font-semibold text-[#16A34A]">
                     ✓ {t(l("1 Seul Paiement Unique · 100% Garanti ou Remboursé", "Single One-Time Payment · 100% Money-Back Guaranteed", "Thanh toán 1 lần duy nhất · Hoàn tiền 100%", "دفعة واحدة فقط · ضمان استرجاع 100%", "Один платёж · 100% возврат средств"))}
                   </span>
@@ -2082,27 +2082,41 @@ export function MapsDominationStudioPage() {
                   ))}
                 </ul>
 
-                <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
-                  <a
-                    href={`${WA_BASE}${encodeURIComponent(
-                      "Bonjour XRAGENCY, je souhaite lancer mon audit & restructuration initiale Google Maps Top 3 à 999 € (Devis, Contrat officiel, Sceau Date d'Anniversaire 1 an tranquille, 100% Garanti ou Remboursé).",
-                    )}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex w-full sm:flex-1 items-center justify-center gap-2 rounded-full bg-[#12110E] py-3.5 text-xs font-semibold text-white transition hover:bg-[#2B2925] hover:scale-[1.01]"
-                  >
-                    <Sparkles className="h-4 w-4 text-[#A67C40]" />
-                    <span>{t(l("Lancer ma conquête Top 3 (999 €)", "Launch my Top 3 conquest (€999)", "Khởi động chiếm lĩnh Top 3 (999 €)", "ابدأ غزو الصدارة (999 €)", "Запустить вывод в топ-3 (999 €)"))}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
+                <div className="mt-8 space-y-3">
+                  <AddToCartBtn
+                    popular
+                    item={{
+                      id: "maps-conquete-top3",
+                      serviceId: "maps",
+                      serviceName: "Google Maps Top 3",
+                      planName: "Conquête Initiale Top 3 (Garanti)",
+                      priceEur: 999,
+                      period: "once",
+                      periodLabel: "paiement unique",
+                    }}
+                  />
+                  <div className="flex flex-col sm:flex-row items-center gap-3">
+                    <a
+                      href={`${WA_BASE}${encodeURIComponent(
+                        "Bonjour XRAGENCY, je souhaite lancer mon audit & restructuration initiale Google Maps Top 3 à 999 € (Devis, Contrat officiel, Sceau Date d'Anniversaire 1 an tranquille, 100% Garanti ou Remboursé).",
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex w-full sm:flex-1 items-center justify-center gap-2 rounded-full bg-[#12110E] py-3.5 text-xs font-semibold text-white transition hover:bg-[#2B2925] hover:scale-[1.01]"
+                    >
+                      <Sparkles className="h-4 w-4 text-[#A67C40]" />
+                      <span>{t(l("Lancer ma conquête Top 3 (999 €)", "Launch my Top 3 conquest (€999)", "Khởi động chiếm lĩnh Top 3 (999 €)", "ابدأ غزو الصدارة (999 €)", "Запустить вывод в топ-3 (999 €)"))}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </a>
 
-                  <a
-                    href="#formules-mensuelles"
-                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#D5D5CF] bg-[#FAF9F5] px-6 py-3.5 text-xs font-semibold text-[#12110E] transition hover:border-[#12110E] hover:bg-white"
-                  >
-                    <span>{t(l("Voir les 2 formules mensuelles", "View 2 monthly plans", "Xem 2 gói hằng tháng", "عرض الباقتين الشهرية", "2 ежемесячных тарифа"))}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </a>
+                    <a
+                      href="#formules-mensuelles"
+                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#D5D5CF] bg-[#FAF9F5] px-6 py-3.5 text-xs font-semibold text-[#12110E] transition hover:border-[#12110E] hover:bg-white"
+                    >
+                      <span>{t(l("Voir les 2 formules mensuelles", "View 2 monthly plans", "Xem 2 gói hằng tháng", "عرض الباقتين الشهرية", "2 ежемесячных тарифа"))}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2179,7 +2193,18 @@ export function MapsDominationStudioPage() {
                     </ul>
                   </div>
 
-                  <div className="mt-8">
+                  <div className="mt-8 space-y-2.5">
+                    <AddToCartBtn
+                      item={{
+                        id: "maps-essentielle-99",
+                        serviceId: "maps",
+                        serviceName: "Google Maps Mensuel",
+                        planName: "Formule Essentielle",
+                        priceEur: 99,
+                        period: "month",
+                        periodLabel: "/ mois",
+                      }}
+                    />
                     <a
                       href={`${WA_BASE}${encodeURIComponent(
                         "Bonjour XRAGENCY, je souhaite souscrire à la formule Essentielle Google Maps à 99 € / mois (engagement 6 mois).",
@@ -2255,7 +2280,19 @@ export function MapsDominationStudioPage() {
                     </ul>
                   </div>
 
-                  <div className="mt-8">
+                  <div className="mt-8 space-y-2.5">
+                    <AddToCartBtn
+                      popular
+                      item={{
+                        id: "maps-domination-199",
+                        serviceId: "maps",
+                        serviceName: "Google Maps Mensuel",
+                        planName: "Domination Offensive & Avis 5★",
+                        priceEur: 199,
+                        period: "month",
+                        periodLabel: "/ mois",
+                      }}
+                    />
                     <a
                       href={`${WA_BASE}${encodeURIComponent(
                         "Bonjour XRAGENCY, je souhaite souscrire à la formule Domination Offensive Google Maps Top 3 à 199 € / mois (engagement 6 mois).",

@@ -47,6 +47,7 @@ import sectorRestaurant from "@/assets/sector-restaurant.jpg";
 import sectorHospitality from "@/assets/sector-hospitality.jpg";
 import sectorRealestate from "@/assets/sector-realestate.jpg";
 import sectorHealth from "@/assets/sector-health.jpg";
+import storyRestaurantOwner from "@/assets/story-restaurant-owner.jpg";
 
 const l = (fr: string, en: string, vi: string, ar: string, ru: string): L => ({
   fr,
@@ -85,7 +86,7 @@ export function SocialSalesPage() {
       label: l("Restaurant & Gastronomie", "Restaurant & Dining", "Nhà hàng & Ẩm thực", "مطعم وضيافة", "Ресторан и гастрономия"),
       brand: "L'Atelier des Saveurs · Paris 8e",
       imageAfter: sectorRestaurant,
-      imageBefore: "/src/assets/story-restaurant-owner.jpg",
+      imageBefore: storyRestaurantOwner,
       hookAfter: "« Le secret de notre feuilletage croustillant révélé en 15 secondes... »",
       hookBefore: "« Menu du jour dispo ce midi venez nombreux svp »",
       viewsAfter: "94 200 vues qualifiées",
@@ -277,18 +278,18 @@ export function SocialSalesPage() {
               </div>
             </div>
 
-            <div className="mt-12 grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="mt-12 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
               {/* Colonne Gauche : Vision, Accroche & Call to Actions */}
-              <div className="space-y-6 lg:col-span-7">
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-[#C5A880]/30 bg-[#C5A880]/10 px-4 py-1.5 backdrop-blur-md">
-                  <span className="h-2 w-2 rounded-full bg-[#C5A880] animate-ping" />
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#C5A880]">
+              <div className="min-w-0 space-y-6 lg:col-span-7">
+                <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#C5A880]/30 bg-[#C5A880]/10 px-3.5 py-1.5 backdrop-blur-md">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#C5A880] animate-ping" />
+                  <span className="truncate font-mono text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#A67C40]">
                     {t(l("PRODUCTION VIDÉO 4K & DIRECTION ÉDITORIALE", "4K VIDEO PRODUCTION & EDITORIAL DIRECTION", "SẢN XUẤT 4K & NỘI DUNG CAO CẤP", "إنتاج فيديو 4K وإخراج تحريري", "ПРОДАКШН 4K И ВЕДЕНИЕ"))}
                   </span>
                 </div>
 
                 <Parallax speed={-0.03}>
-                  <h1 className="font-serif text-[clamp(2.4rem,5vw,4.5rem)] font-normal leading-[1.04] tracking-[-0.03em] text-[#12110E]">
+                  <h1 className="font-serif text-[clamp(1.95rem,5vw,4.5rem)] font-normal leading-[1.06] tracking-[-0.03em] text-[#12110E] break-words">
                     {t(l("Des vidéos qui captivent,", "Content that captivates,", "Nội dung cuốn hút,", "محتوى يأسر القلوب،", "Контент, который увлекает,"))}{" "}
                     <em className="font-serif italic font-normal text-[#12110E] underline decoration-[#C5A880]/60 underline-offset-8">
                       {t(l("des clients qui réservent", "clients who convert", "khách hàng đến thật", "وزبائن يقصدونك فعلياً", "и приводит клиентов"))}
@@ -349,14 +350,14 @@ export function SocialSalesPage() {
               </div>
 
               {/* Colonne Droite : Showcase de Production Studio (Vraie image d'agence cohérente) */}
-              <div className="lg:col-span-5">
-                <div className="relative mx-auto overflow-hidden rounded-3xl border border-[#E5E5E0] bg-white p-4 shadow-xl">
+              <div className="min-w-0 lg:col-span-5">
+                <div className="relative mx-auto overflow-hidden rounded-3xl border border-[#E5E5E0] bg-white p-3 sm:p-4 shadow-xl">
                   {/* Sélecteur de volet de production */}
-                  <div className="flex items-center justify-between gap-1.5 rounded-2xl border border-[#E8E6E0] bg-[#FAF9F5] p-1.5">
+                  <div className="grid grid-cols-3 gap-1 rounded-2xl border border-[#E8E6E0] bg-[#FAF9F5] p-1">
                     {[
-                      { id: "tournage", label: "Tournage & Rushs 4K", icon: Video },
-                      { id: "direction", label: "Grille & Direction DA", icon: Layers },
-                      { id: "acquisition", label: "Conversion Clients", icon: Target },
+                      { id: "tournage", label: "Rushs 4K", icon: Video },
+                      { id: "direction", label: "Direction DA", icon: Layers },
+                      { id: "acquisition", label: "Conversion", icon: Target },
                     ].map((mode) => {
                       const isActive = heroMode === mode.id;
                       const Icon = mode.icon;
@@ -365,13 +366,13 @@ export function SocialSalesPage() {
                           key={mode.id}
                           type="button"
                           onClick={() => setHeroMode(mode.id as typeof heroMode)}
-                          className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 font-mono text-[9px] font-bold uppercase tracking-wider transition ${
+                          className={`flex min-w-0 items-center justify-center gap-1 rounded-xl px-1.5 py-2 font-mono text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wider transition ${
                             isActive
                               ? "bg-[#12110E] text-white shadow-sm"
                               : "text-[#52504A] hover:text-[#12110E] hover:bg-white"
                           }`}
                         >
-                          <Icon className="h-3.5 w-3.5" />
+                          <Icon className="h-3 w-3 shrink-0" />
                           <span className="truncate">{mode.label}</span>
                         </button>
                       );
@@ -394,10 +395,10 @@ export function SocialSalesPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
                     {/* Tag Supérieur */}
-                    <div className="absolute inset-x-3 top-3 z-20 flex items-center justify-between text-white">
-                      <div className="flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-                        <span className="font-mono text-[9px] uppercase tracking-wider font-semibold text-white/90">
+                    <div className="absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2 text-white">
+                      <div className="flex min-w-0 items-center gap-2 rounded-full bg-black/65 px-2.5 py-1 backdrop-blur-md">
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-red-500 animate-pulse" />
+                        <span className="truncate font-mono text-[8.5px] sm:text-[9px] uppercase tracking-wider font-semibold text-white">
                           {heroMode === "tournage" && "CAPTURE 4K 60FPS · SONY FX3 & GIMBAL"}
                           {heroMode === "direction" && "CHARTE ÉDITORIALE FIGMA · HARMONIE"}
                           {heroMode === "acquisition" && "VIRALITÉ ALGORITHMIQUE & LEADS"}

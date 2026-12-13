@@ -96,11 +96,64 @@ export const Route = createFileRoute("/services/$serviceId")({
   component: ServiceDetailPage,
 });
 
+function MobileServiceStickyBar({ serviceTitle, plansHref }: { serviceTitle: string; plansHref: string }) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 360);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  if (!visible) return null;
+  const waHref = `${CONTACT.whatsapp}?text=${encodeURIComponent(
+    `Bonjour XR Agency, je suis intéressé par votre offre ${serviceTitle}. Pouvons-nous en discuter ?`,
+  )}`;
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5DDD0] bg-[#FAF8F5]/95 px-3 py-2.5 shadow-[0_-8px_24px_rgba(18,17,14,0.1)] backdrop-blur-xl md:hidden">
+      <div className="mx-auto flex max-w-md items-center gap-2">
+        <a
+          href={plansHref}
+          className="flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-[#12110E] bg-white px-3 text-[11px] font-bold uppercase tracking-wider text-[#12110E]"
+        >
+          Voir les formules
+        </a>
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#12110E] px-3 text-[11px] font-bold uppercase tracking-wider text-white"
+        >
+          <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
+          WhatsApp direct
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function ServiceDetailPage() {
   const { service } = Route.useLoaderData();
-  if (service.id === "social") return <SocialSalesPage />;
-  if (service.id === "websites") return <WebsitesStudioPage />;
-  if (service.id === "maps") return <MapsDominationStudioPage />;
+  if (service.id === "social")
+    return (
+      <>
+        <SocialSalesPage />
+        <MobileServiceStickyBar serviceTitle={service.title.fr} plansHref="#offres-directes" />
+      </>
+    );
+  if (service.id === "websites")
+    return (
+      <>
+        <WebsitesStudioPage />
+        <MobileServiceStickyBar serviceTitle={service.title.fr} plansHref="#offres" />
+      </>
+    );
+  if (service.id === "maps")
+    return (
+      <>
+        <MapsDominationStudioPage />
+        <MobileServiceStickyBar serviceTitle={service.title.fr} plansHref="#offres" />
+      </>
+    );
   if (service.id === "branding") return <BrandingStudioPage />;
   if (service.id === "crm") return <CustomCrmShowcase />;
   if (service.id === "ai" || service.id === "strategy") return <AiAndCustomSoftwareStudioPage />;
