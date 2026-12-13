@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Resend } from "resend";
 import { recordLeadFromWebsite } from "@/lib/crm-store";
 import { pushWebsiteLeadToCrm } from "./crm-sync";
+import { isSmtpConfigured, sendSmtpMail } from "@/lib/mail/smtpMailer";
 
 export const Route = createFileRoute("/api/send-quote")({
   server: {
@@ -60,7 +61,25 @@ export const Route = createFileRoute("/api/send-quote")({
             valueEur: typeof body.totalEur === "number" && body.totalEur > 0 ? body.totalEur : 990,
           }).catch(() => {});
 
-          // 2. Envoi email via Resend si configuré (ne bloque jamais l'enregistrement CRM)
+          // 2. Envoi email : 100 % o2switch SMTP prioritaire, fallback Resend si configuré
+          const subject = `Votre devis définitif XRAGENCY${body.quoteNumber ? ` · ${body.quoteNumber}` : ""}`;
+          const html = `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#111"><h2>Votre devis XR Agency</h2><p>Bonjour ${body.name || ""},</p><p>Votre devis définitif XRAGENCY est joint à cet e-mail.</p><p><strong>Entreprise :</strong> ${body.company || "—"}<br/><strong>Site :</strong> ${body.website || "—"}</p><p>Contact : ${body.whatsapp || "non renseigné"}</p><p>Merci pour votre confiance.<br/>XR Agency</p></div>`;
+          const pdfFilename = `${body.quoteNumber || "devis-xragency"}.pdf`;
+
+          if (isSmtpConfigured()) {
+            const smtpRes = await sendSmtpMail({
+              to: [email],
+              bcc: ["contact.xragency@gmail.com"],
+              subject,
+              html,
+              attachments: [{ filename: pdfFilename, contentBase64: pdfBase64, contentType: "application/pdf" }],
+            });
+            if (smtpRes.ok) {
+              return Response.json({ ok: true, crmSaved: true, emailSent: true, provider: "o2switch_smtp", id: smtpRes.messageId });
+            }
+            return Response.json({ ok: true, crmSaved: true, emailSent: false, provider: "o2switch_smtp", warning: smtpRes.error });
+          }
+
           if (!process.env.RESEND_API_KEY) {
             return Response.json({ ok: true, crmSaved: true, emailSent: false });
           }
@@ -71,14 +90,14 @@ export const Route = createFileRoute("/api/send-quote")({
             from,
             to: [email],
             bcc: ["contact.xragency@gmail.com"],
-            subject: `Votre devis définitif XRAGENCY${body.quoteNumber ? ` · ${body.quoteNumber}` : ""}`,
-            html: `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#111"><h2>Votre devis XR Agency</h2><p>Bonjour ${body.name || ""},</p><p>Votre devis définitif XRAGENCY est joint à cet e-mail.</p><p><strong>Entreprise :</strong> ${body.company || "—"}<br/><strong>Site :</strong> ${body.website || "—"}</p><p>Contact : ${body.whatsapp || "non renseigné"}</p><p>Merci pour votre confiance.<br/>XR Agency</p></div>`,
-            attachments: [{ content: pdfBase64, filename: `${body.quoteNumber || "devis-xragency"}.pdf` }],
+            subject,
+            html,
+            attachments: [{ content: pdfBase64, filename: pdfFilename }],
           });
           if (error) {
             return Response.json({ ok: true, crmSaved: true, emailSent: false, warning: error.message });
           }
-          return Response.json({ ok: true, crmSaved: true, emailSent: true, id: data?.id });
+          return Response.json({ ok: true, crmSaved: true, emailSent: true, provider: "resend", id: data?.id });
         } catch (error) {
           return Response.json(
             { error: error instanceof Error ? error.message : "Erreur lors de l'envoi." },

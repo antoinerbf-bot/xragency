@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Resend } from "resend";
 import { recordLeadFromWebsite } from "@/lib/crm-store";
 import { pushWebsiteLeadToCrm } from "./crm-sync";
+import { isSmtpConfigured, sendSmtpMail } from "@/lib/mail/smtpMailer";
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => {
@@ -100,31 +101,22 @@ export const Route = createFileRoute("/api/contact")({
             valueEur: detectedServiceId === "crm" ? 2000 : detectedServiceId === "maps" ? 999 : 799,
           }).catch(() => {});
 
-          // Tentative d'envoi par e-mail via Resend si configuré
-          const apiKey = process.env.RESEND_API_KEY;
-          if (apiKey) {
-            try {
-              const resend = new Resend(apiKey);
-              const from = process.env.RESEND_FROM_EMAIL || "XR Agency <onboarding@resend.dev>";
+          // Envoi par e-mail : 100 % o2switch SMTP prioritaire, fallback Resend si configuré
+          const isHrOrRecruitment =
+            need.toLowerCase().includes("candidature") ||
+            need.toLowerCase().includes("recrutement") ||
+            need.toLowerCase().includes("rh") ||
+            need.toLowerCase().includes("closer");
 
-              const isHrOrRecruitment =
-                need.toLowerCase().includes("candidature") ||
-                need.toLowerCase().includes("recrutement") ||
-                need.toLowerCase().includes("rh") ||
-                need.toLowerCase().includes("closer");
+          const recipients = isHrOrRecruitment
+            ? ["contact.xragency@gmail.com", "martin.leclipteur@gmail.com"]
+            : ["contact.xragency@gmail.com"];
 
-              const recipients = isHrOrRecruitment
-                ? ["contact.xragency@gmail.com", "martin.leclipteur@gmail.com"]
-                : ["contact.xragency@gmail.com"];
+          const subject = isHrOrRecruitment
+            ? `[Candidature RH · Martin] ${name.replace(/[\r\n]+/g, " ")}${company ? ` (${company.replace(/[\r\n]+/g, " ")})` : ""}`
+            : `[Nouveau Contact] ${name.replace(/[\r\n]+/g, " ")}${company ? ` (${company.replace(/[\r\n]+/g, " ")})` : ""}`;
 
-              await resend.emails.send({
-                from,
-                to: recipients,
-                replyTo: email,
-                subject: isHrOrRecruitment
-                  ? `[Candidature RH · Martin] ${name.replace(/[\r\n]+/g, " ")}${company ? ` (${company.replace(/[\r\n]+/g, " ")})` : ""}`
-                  : `[Nouveau Contact] ${name.replace(/[\r\n]+/g, " ")}${company ? ` (${company.replace(/[\r\n]+/g, " ")})` : ""}`,
-                html: `
+          const htmlBody = `
                   <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111;">
                     <h2 style="border-bottom: 2px solid #111; padding-bottom: 8px;">Nouvelle demande de contact — XR Agency</h2>
                     <p><strong>Nom :</strong> ${escapeHtml(name)}</p>
@@ -137,7 +129,32 @@ export const Route = createFileRoute("/api/contact")({
                     <p><strong>Message :</strong></p>
                     <p style="background: #f9f9f9; padding: 15px; border-radius: 8px; white-space: pre-wrap;">${escapeHtml(message)}</p>
                   </div>
-                `,
+                `;
+
+          if (isSmtpConfigured()) {
+            try {
+              const smtpRes = await sendSmtpMail({
+                to: recipients,
+                replyTo: email,
+                subject,
+                html: htmlBody,
+              });
+              if (!smtpRes.ok) {
+                console.warn("Notification SMTP o2switch non envoyée :", smtpRes.error);
+              }
+            } catch (mailErr) {
+              console.warn("Erreur SMTP o2switch :", mailErr);
+            }
+          } else if (process.env.RESEND_API_KEY) {
+            try {
+              const resend = new Resend(process.env.RESEND_API_KEY);
+              const from = process.env.RESEND_FROM_EMAIL || "XR Agency <onboarding@resend.dev>";
+              await resend.emails.send({
+                from,
+                to: recipients,
+                replyTo: email,
+                subject,
+                html: htmlBody,
               });
             } catch (mailErr) {
               console.warn("Notification email non envoyée (CRM à jour) :", mailErr);

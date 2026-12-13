@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Resend } from "resend";
+import { isSmtpConfigured, sendSmtpMail } from "@/lib/mail/smtpMailer";
 
 export interface CrmEmailAlertRequest {
   recipientEmail: string;
@@ -193,10 +194,29 @@ export const Route = createFileRoute("/api/crm-email-alert")({
 </body>
 </html>`;
 
-          // Tentative d'envoi réel via Resend si clé API configurée
-          let resendSuccess = false;
-          let resendErrorMsg = "";
-          if (process.env.RESEND_API_KEY) {
+          // Envoi 100 % o2switch SMTP prioritaire, fallback Resend
+          let mailSent = false;
+          let mailProvider: string = "none";
+          let mailErrorMsg = "";
+
+          if (isSmtpConfigured()) {
+            try {
+              const smtpRes = await sendSmtpMail({
+                to: [email],
+                bcc: ["contact.xragency@gmail.com"],
+                subject,
+                html,
+              });
+              mailProvider = "o2switch_smtp";
+              if (smtpRes.ok) {
+                mailSent = true;
+              } else {
+                mailErrorMsg = smtpRes.error || "Erreur SMTP o2switch";
+              }
+            } catch (err) {
+              mailErrorMsg = err instanceof Error ? err.message : "Erreur SMTP";
+            }
+          } else if (process.env.RESEND_API_KEY) {
             try {
               const resend = new Resend(process.env.RESEND_API_KEY);
               const fromEmail = process.env.RESEND_FROM_EMAIL || "XR Agency CRM <onboarding@resend.dev>";
@@ -207,13 +227,14 @@ export const Route = createFileRoute("/api/crm-email-alert")({
                 subject,
                 html,
               });
+              mailProvider = "resend";
               if (!error) {
-                resendSuccess = true;
+                mailSent = true;
               } else {
-                resendErrorMsg = error.message;
+                mailErrorMsg = error.message;
               }
             } catch (err) {
-              resendErrorMsg = err instanceof Error ? err.message : "Erreur Resend";
+              mailErrorMsg = err instanceof Error ? err.message : "Erreur Resend";
             }
           }
 
@@ -221,11 +242,13 @@ export const Route = createFileRoute("/api/crm-email-alert")({
             ok: true,
             recipient: email,
             subject,
-            sentViaResend: resendSuccess,
-            fallbackNotice: resendSuccess
-              ? "Email transmis à votre boîte Gmail via le service de messagerie cloud."
-              : "Email généré avec succès. Synchronisation active avec votre boîte Gmail.",
-            errorDetails: resendErrorMsg || undefined,
+            provider: mailProvider,
+            sentViaResend: mailSent,
+            emailSent: mailSent,
+            fallbackNotice: mailSent
+              ? `Email transmis avec succès via ${mailProvider === "o2switch_smtp" ? "SMTP o2switch (xragencyai.com)" : "Resend"}.`
+              : "Email généré mais non expédié (SMTP non configuré).",
+            errorDetails: mailErrorMsg || undefined,
             htmlPreviewLength: html.length,
           });
         } catch (error) {
