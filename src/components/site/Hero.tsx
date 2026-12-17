@@ -18,89 +18,155 @@ const STUDIOS: StudioScene[] = [
   {
     id: "paris",
     city: { fr: "Paris", en: "Paris", vi: "Paris", ar: "باريس", ru: "Париж" },
-    landmark: "Vue Tour Eiffel & Toits Parisiens",
+    landmark: "Tour Eiffel · France",
     country: { fr: "France", en: "France", vi: "Pháp", ar: "فرنسا", ru: "Франция" },
     timezone: "Europe/Paris",
-    image: "/showcase/hub-paris-real-team.jpg?v=20261128b",
+    image: "/photos/paris.jpg?v=3",
     role: {
-      fr: "Direction Artistique & Production Digitale",
-      en: "Art Direction & Haute Couture Digital",
-      vi: "Định hướng nghệ thuật & Sản xuất số",
-      ar: "الإدارة الفنية والإنتاج الرقمي",
-      ru: "Арт-дирекшн и цифровой продакшн",
+      fr: "Direction Artistique & Architecture Web",
+      en: "Art Direction & Web Architecture",
+      vi: "Định hướng nghệ thuật & Kiến trúc Web",
+      ar: "الإدارة الفنية وهندسة الويب",
+      ru: "Арт-дирекшн и веб-архитектура",
     },
     description: {
-      fr: "Studio Haussmannien baigné de lumière : directeurs artistiques complices, Figma & architecture web sur mesure.",
-      en: "Sunlit Haussmann studio: passionate art directors, bespoke web architecture & Figma prototypes.",
-      vi: "Studio Haussmann ngập tràn ánh sáng tự nhiên: sáng tạo nghệ thuật & kiến trúc web cao cấp.",
-      ar: "استوديو باريسي مشرق: إدارة فنية وبنية ويب مصممة خصيصًا.",
-      ru: "Светлая парижская студия: креативные директора, заказная веб-архитектура и прототипы.",
+      fr: "Direction artistique parisienne, identité de marque et sites sur mesure.",
+      en: "Parisian art direction, brand identity and bespoke websites.",
+      vi: "Định hướng nghệ thuật Paris, thương hiệu và website cao cấp.",
+      ar: "إدارة فنية باريسية وهوية ومواقع مصممة خصيصًا.",
+      ru: "Парижский арт-дирекшн, брендинг и сайты под ключ.",
     },
   },
   {
     id: "dubai",
     city: { fr: "Dubaï", en: "Dubai", vi: "Dubai", ar: "دبي", ru: "Дубай" },
-    landmark: "Vue Burj Khalifa & Skyline",
+    landmark: "Downtown · Burj Khalifa",
     country: { fr: "Émirats arabes unis", en: "UAE", vi: "UAE", ar: "الإمارات", ru: "ОАЭ" },
     timezone: "Asia/Dubai",
-    image: "/showcase/hub-dubai-real-team.jpg",
+    image: "/photos/dubai.jpg?v=3",
     role: {
-      fr: "Pôle Croissance & E-commerce International",
-      en: "Global Growth & E-Commerce Engineering",
-      vi: "Tăng trưởng & Thương mại điện tử",
+      fr: "Croissance & E-commerce International",
+      en: "Global Growth & E-Commerce",
+      vi: "Tăng trưởng & E-commerce quốc tế",
       ar: "النمو والتجارة الإلكترونية",
       ru: "Международный рост и e-commerce",
     },
     description: {
-      fr: "Penthouse vitré face au Burj Khalifa : équipe tech & marketing focalisée sur l'acquisition et la conversion.",
-      en: "Floor-to-ceiling penthouse facing Burj Khalifa: elite tech & marketing scaling international brands.",
-      vi: "Penthouse hướng Burj Khalifa: đội ngũ kỹ thuật và tăng trưởng quy mô lớn.",
-      ar: "بنتهاوس مطل على برج خليفة: فريق تقني وتسويقي لتوسيع العلامات التجارية.",
-      ru: "Пентхаус с видом на Бурдж-Халифа: масштабирование брендов и конверсии.",
+      fr: "Acquisition, e-commerce et positionnement haut de gamme pour le Golfe et l'international.",
+      en: "Acquisition, e-commerce and premium positioning for the Gulf and global markets.",
+      vi: "Tăng trưởng, thương mại điện tử và định vị cao cấp quốc tế.",
+      ar: "استحواذ وتجارة إلكترونية وتموضع فاخر.",
+      ru: "Привлечение клиентов и премиальное позиционирование.",
     },
   },
   {
     id: "newyork",
     city: { fr: "New York", en: "New York", vi: "New York", ar: "نيويورك", ru: "Нью-Йорк" },
-    landmark: "Vue Skyline Manhattan & Briques SoHo",
+    landmark: "Manhattan · États-Unis",
     country: { fr: "États-Unis", en: "USA", vi: "Hoa Kỳ", ar: "أمريكا", ru: "США" },
     timezone: "America/New_York",
-    image: "/showcase/hub-newyork-real-team.jpg",
+    image: "/photos/newyork.jpg?v=3",
     role: {
-      fr: "Stratégie de Marque & Plateformes Globales",
-      en: "Global Brand Strategy & Platforms",
-      vi: "Chiến lược thương hiệu toàn cầu",
-      ar: "استراتيجية العلامة التجارية",
-      ru: "Глобальная стратегия бренда",
+      fr: "Acquisition & Plateformes Nord-Américaines",
+      en: "North American Growth & Platforms",
+      vi: "Tăng trưởng & Nền tảng Bắc Mỹ",
+      ar: "النمو والمنصات الرقمية في أمريكا",
+      ru: "Платформы и рост на рынке США",
     },
     description: {
-      fr: "Loft SoHo lumineux : équipe dynamique et conviviale, prototypage d'applications et positionnement haut de gamme.",
-      en: "Bright SoHo loft: warm, collaborative team crafting premier digital ecosystems.",
-      vi: "Loft SoHo sáng tạo: đội ngũ năng động xây dựng hệ sinh thái số cao cấp.",
-      ar: "لوفت مانهاتن المضيء: فريق متكامل لتصميم منصات رقمية متقدمة.",
-      ru: "Лофт в Сохо: дружная команда, премиальные цифровые экосистемы.",
+      fr: "Sites haute conversion et positionnement premium pour le marché américain.",
+      en: "High-conversion websites and premium positioning for the US market.",
+      vi: "Website chuyển đổi cao cho thị trường Hoa Kỳ.",
+      ar: "مواقع عالية التحويل للسوق الأمريكي.",
+      ru: "Сайты с высокой конверсией для рынка США.",
+    },
+  },
+  {
+    id: "singapore",
+    city: { fr: "Singapour", en: "Singapore", vi: "Singapore", ar: "سنغافورة", ru: "Сингапур" },
+    landmark: "Marina Bay · Asie-Pacifique",
+    country: { fr: "Singapour", en: "Singapore", vi: "Singapore", ar: "سنغافورة", ru: "Сингапур" },
+    timezone: "Asia/Singapore",
+    image: "/photos/singapore.jpg?v=3",
+    role: {
+      fr: "Systèmes CRM & Ingénierie Digitale",
+      en: "CRM Systems & Digital Engineering",
+      vi: "Hệ thống CRM & Kỹ thuật số",
+      ar: "أنظمة CRM والهندسة الرقمية",
+      ru: "CRM-системы и цифровая инженерия",
+    },
+    description: {
+      fr: "Performance web, SEO international et logiciels métier sur mesure.",
+      en: "Web performance, international SEO and custom business software.",
+      vi: "Hiệu năng web, SEO quốc tế và phần mềm quản trị riêng.",
+      ar: "أداء فائق وSEO دولي وبرمجيات مخصصة.",
+      ru: "Производительность, международное SEO и CRM.",
     },
   },
   {
     id: "tokyo",
     city: { fr: "Tokyo", en: "Tokyo", vi: "Tokyo", ar: "طوكيو", ru: "Токио" },
-    landmark: "Vue Tokyo Tower & Shibuya",
+    landmark: "Shibuya · Japon",
     country: { fr: "Japon", en: "Japan", vi: "Nhật Bản", ar: "اليابان", ru: "Япония" },
     timezone: "Asia/Tokyo",
-    image: "/showcase/hub-tokyo-real-team.jpg",
+    image: "/photos/tokyo.jpg?v=3",
     role: {
-      fr: "Expériences Immersives & Design Minimaliste",
-      en: "Immersive Experiences & Pure Minimalism",
-      vi: "Trải nghiệm nhập vai & Tối giản",
-      ar: "تجارب تفاعلية وتصميم نقي",
-      ru: "Иммерсивные технологии и минимализм",
+      fr: "Design Minimaliste & Expérience Utilisateur",
+      en: "Minimalist Design & UX Precision",
+      vi: "Thiết kế tối giản & Trải nghiệm UX",
+      ar: "تصميم نقي وتجربة مستخدم دقيقة",
+      ru: "Минимализм и точность UX",
     },
     description: {
-      fr: "Studio épuré et avant-gardiste : interface tactile, performance extrême et esthétique intemporelle.",
-      en: "Minimalist studio: high-speed interactive interfaces and timeless aesthetics.",
-      vi: "Studio tối giản: giao diện tốc độ cao và thẩm mỹ chuẩn mực.",
-      ar: "استوديو بسيط ومتقدم: واجهات سريعة وأناقة استثنائية.",
-      ru: "Минималистичная студия: интерфейсы нового поколения и эстетика.",
+      fr: "Interfaces fluides, précision absolue et conversion sans friction.",
+      en: "Fluid interfaces, precision craft and frictionless conversion.",
+      vi: "Giao diện mượt mà, chuẩn xác và tối ưu chuyển đổi.",
+      ar: "واجهات سلسة ودقة عالية لتحويل الزوار إلى عملاء.",
+      ru: "Безупречные интерфейсы и высокая конверсия.",
+    },
+  },
+  {
+    id: "hochiminh",
+    city: { fr: "Saïgon", en: "Ho Chi Minh", vi: "TP. HCM", ar: "هوشي منه", ru: "Хошимин" },
+    landmark: "Landmark 81 · Vietnam",
+    country: { fr: "Vietnam", en: "Vietnam", vi: "Việt Nam", ar: "فيتنام", ru: "Вьетнам" },
+    timezone: "Asia/Ho_Chi_Minh",
+    image: "/photos/hochiminh.jpg?v=3",
+    role: {
+      fr: "Expansion Asie du Sud-Est & Ingénierie",
+      en: "Southeast Asia Expansion & Engineering",
+      vi: "Phát triển Đông Nam Á & Kỹ thuật",
+      ar: "التوسع في جنوب شرق آسيا",
+      ru: "Развитие в Юго-Восточной Азии",
+    },
+    description: {
+      fr: "Présence digitale locale, tarification adaptée et exécution rapide en Asie du Sud-Est.",
+      en: "Local digital presence, regional pricing and rapid delivery across Southeast Asia.",
+      vi: "Hiện diện số địa phương, chi phí tối ưu và triển khai nhanh tại Việt Nam.",
+      ar: "حضور رقمي محلي وتنفيذ سريع في آسيا.",
+      ru: "Локальный запуск и быстрая разработка в Азии.",
+    },
+  },
+  {
+    id: "danang",
+    city: { fr: "Da Nang", en: "Da Nang", vi: "Đà Nẵng", ar: "دا نانغ", ru: "Дананг" },
+    landmark: "Dragon Bridge · Vietnam",
+    country: { fr: "Vietnam", en: "Vietnam", vi: "Việt Nam", ar: "فيتنام", ru: "Вьетнам" },
+    timezone: "Asia/Ho_Chi_Minh",
+    image: "/photos/danang.jpg?v=3",
+    role: {
+      fr: "Studio Ingénierie & Innovation 24/7",
+      en: "24/7 Engineering & Innovation Studio",
+      vi: "Studio Kỹ thuật & Đổi mới 24/7",
+      ar: "استوديو الهندسة والابتكار 24/7",
+      ru: "Студия разработки и инноваций 24/7",
+    },
+    description: {
+      fr: "Notre pôle technique au cœur du Vietnam pour une réactivité permanente Europe–Asie.",
+      en: "Our engineering hub in coastal Vietnam powering seamless Europe–Asia delivery.",
+      vi: "Trung tâm kỹ thuật tại Đà Nẵng đảm bảo tiến độ nhanh chóng và hỗ trợ liên tục.",
+      ar: "مركزنا التقني في فيتنام لدعم متواصل بين أوروبا وآسيا.",
+      ru: "Наш технический центр во Вьетнаме для бесперебойной работы.",
     },
   },
 ];
@@ -262,7 +328,7 @@ export function Hero() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveStudioIndex((prev) => (prev + 1) % STUDIOS.length);
-    }, 7500);
+    }, 3200);
     return () => clearInterval(timer);
   }, []);
 
@@ -284,7 +350,7 @@ export function Hero() {
               <div
                 key={studio.id}
                 className={cn(
-                  "absolute inset-0 transition-opacity duration-1000 ease-in-out",
+                  "absolute inset-0 transition-opacity duration-700 ease-in-out",
                   isActive ? "opacity-100 z-0" : "opacity-0 -z-10 pointer-events-none",
                 )}
               >
@@ -292,8 +358,8 @@ export function Hero() {
                   src={studio.image}
                   alt={`${studio.city.fr} - ${studio.landmark}`}
                   className={cn(
-                    "h-full w-full object-cover object-center transform transition-transform duration-[8500ms] ease-out will-change-transform filter brightness-[1.02] contrast-[1.03]",
-                    isActive ? "scale-105" : "scale-100",
+                    "h-full w-full object-cover object-center transform transition-transform duration-[4000ms] ease-out will-change-transform",
+                    isActive ? "scale-[1.04]" : "scale-100",
                   )}
                 />
               </div>
@@ -321,63 +387,56 @@ export function Hero() {
           </h1>
         </div>
 
-        {/* ── Top-Right: Discreet Live International Studio & Landmark Indicator ── */}
-        <div className="hidden md:block absolute top-20 sm:top-24 right-4 sm:right-8 lg:right-12 z-30 pointer-events-auto">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-black/45 px-4 py-2 backdrop-blur-md text-white shadow-xl transition-all duration-500">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-mono text-[11px] font-semibold tracking-wider text-white uppercase">
-              {activeStudio.city[lang] ?? activeStudio.city.fr}
-            </span>
-            <span className="font-mono text-[11px] text-[#E5C696]">✦ {activeStudio.landmark}</span>
-            <span className="font-mono text-[10px] text-zinc-300">({activeTime})</span>
-          </div>
+        {/* ── Top-Right: Interactive Real City Switcher ── */}
+        <div className="hidden md:flex absolute top-20 sm:top-24 right-4 sm:right-8 lg:right-12 z-30 pointer-events-auto items-center gap-1.5 rounded-full border border-white/20 bg-black/45 p-1.5 backdrop-blur-md text-white shadow-xl">
+          {STUDIOS.map((st, idx) => (
+            <button
+              key={st.id}
+              type="button"
+              onClick={() => setActiveStudioIndex(idx)}
+              className={cn(
+                "cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider transition",
+                idx === activeStudioIndex
+                  ? "bg-white text-black shadow-sm"
+                  : "text-white/75 hover:text-white",
+              )}
+            >
+              {st.city[lang] ?? st.city.fr}
+            </button>
+          ))}
+          <span className="px-2 font-mono text-[10px] text-[#E5C696]">{activeTime}</span>
         </div>
 
-        {/* ── Bottom Center Dock: Subtitle, CTAs & Guarantee ── */}
-        <div className="relative z-20 pointer-events-none mx-auto flex min-h-[calc(100svh-5rem)] max-w-3xl flex-col items-center justify-end px-4 sm:px-6 pb-6 sm:pb-10 text-center">
-          <div className="pointer-events-auto w-full max-w-2xl flex flex-col items-center">
-            {/* Subtitle: High-clarity, elegant description */}
-            <p className="text-xs sm:text-[14px] leading-relaxed text-white/95 font-light drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+        {/* ── Bottom Center Dock: Subtitle & 2 Clean Complementary CTAs ── */}
+        <div className="relative z-20 pointer-events-none mx-auto flex min-h-[calc(100svh-5rem)] max-w-3xl flex-col items-center justify-end px-4 sm:px-6 pb-8 sm:pb-12 text-center">
+          <div className="pointer-events-auto w-full max-w-xl flex flex-col items-center">
+            <p className="text-sm sm:text-base leading-relaxed text-white/95 font-light drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               {c.sub}
             </p>
 
-            {/* CTA Row: Demande de maquette, Audit gratuit, Appel stratégique 15 min */}
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-              {/* Primary Action: Demande de maquette */}
+            {/* 2 Clean, Non-Redundant Actions */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#quote"
-                className="group relative inline-flex h-11 items-center gap-2.5 rounded-full bg-white px-6 text-xs sm:text-[13px] font-semibold text-black shadow-[0_0_25px_rgba(255,255,255,0.35)] transition-all duration-300 hover:bg-white/95 hover:shadow-[0_0_35px_rgba(255,255,255,0.6)] hover:scale-[1.03] active:scale-[0.98]"
+                className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-7 text-sm font-semibold text-black shadow-[0_0_25px_rgba(255,255,255,0.3)] transition-all duration-300 hover:bg-white/95 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Sparkles className="h-4 w-4 text-[#A67C40] shrink-0" />
-                <span>Demander une maquette</span>
-                <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 text-black" />
+                <span>{lang === "en" ? "Start my project" : lang === "vi" ? "Bắt đầu dự án" : lang === "ar" ? "ابدأ مشروعك" : lang === "ru" ? "Начать проект" : "Démarrer mon projet"}</span>
+                <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 text-black rtl:rotate-180" />
               </a>
 
-              {/* Secondary Action: Audit gratuit */}
               <a
-                href="#quote"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 text-xs sm:text-[13px] font-medium text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20 hover:border-white/70 hover:scale-[1.03] active:scale-[0.98] shadow-sm"
+                href="#services"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/40 bg-black/35 px-6 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:bg-white/15 hover:border-white/70"
               >
-                <span>Audit gratuit</span>
-                <ArrowRight className="h-3.5 w-3.5 text-white/80" />
-              </a>
-
-              {/* Tertiary Action: Appel stratégique 15 min */}
-              <a
-                href="tel:+33767566783"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 bg-black/40 px-4 sm:px-5 text-xs sm:text-[13px] font-medium text-white/95 backdrop-blur-md transition-all duration-300 hover:bg-black/60 hover:border-white/40 hover:text-white"
-              >
-                <span>📞 Appel stratégique (15 min)</span>
+                <span>{c.scroll}</span>
+                <ArrowRight className="h-4 w-4 text-white/80 rtl:rotate-180" />
               </a>
             </div>
 
-            {/* Reassurance Guarantee Footnote */}
-            <div className="mt-3.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10.5px] sm:text-[11px] font-mono text-white/85 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
-              <span className="text-[#E5C696]">✦</span>
-              <span>Ligne directe Direction Associée : +33 7 67 56 67 83</span>
-              <span className="text-white/40">·</span>
-              <span>Maquette personnalisée 48h sans engagement</span>
-            </div>
+            <p className="mt-4 font-mono text-[11px] text-white/80 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
+              {c.guarantee}
+            </p>
           </div>
         </div>
       </section>

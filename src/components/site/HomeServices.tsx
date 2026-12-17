@@ -2,19 +2,19 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useLang, type Lang } from "@/lib/i18n";
-import { SERVICES } from "@/lib/content";
+import { SERVICES, PERIOD_LABEL, CONTACT } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { useOptionalFunnel } from "@/lib/funnel";
 
 const SERVICE_IMAGES: Record<string, string> = {
-  websites: "/showcase/svc-web-real.jpg",
-  branding: "/showcase/svc-branding-real.jpg",
-  seo: "/showcase/svc-seo-real.jpg",
-  maps: "/showcase/svc-maps-real.jpg",
-  social: "/showcase/svc-social-real.jpg",
-  maintenance: "/showcase/svc-webcare-real.jpg",
-  crm: "/showcase/svc-crm-real.jpg",
-  robotics: "/showcase/robotics_futuristic_sleek.jpg",
+  websites: "/photos/websites.jpg?v=3",
+  branding: "/photos/branding.jpg?v=3",
+  seo: "/photos/seo.jpg?v=3",
+  maps: "/photos/maps.jpg?v=3",
+  social: "/photos/social.jpg?v=3",
+  maintenance: "/photos/webcare.jpg?v=3",
+  crm: "/photos/crm.jpg?v=3",
+  robotics: "/photos/robotics.jpg?v=3",
 };
 
 export const ORDERED_SERVICES = [
@@ -80,11 +80,11 @@ export const ORDERED_SERVICES = [
     num: "05",
     priceTag: "Dès 399 € / mois",
     tag: {
-      fr: "05 · SOCIAL MEDIA & PRODUCTION VIDÉO 4K",
-      en: "05 · SOCIAL MEDIA & 4K VIDEO STUDIO",
-      vi: "05 · MẠNG XÃ HỘI & SẢN XUẤT VIDEO 4K",
-      ar: "05 · إدارة التواصل والإنتاج السينمائي 4K",
-      ru: "05 · СОЦСЕТИ И 4K-ВИДЕОПРОДАКШН",
+      fr: "05 · SOCIAL MEDIA & GESTION DES RÉSEAUX",
+      en: "05 · SOCIAL MEDIA & COMMUNITY MANAGEMENT",
+      vi: "05 · MẠNG XÃ HỘI & QUẢN LÝ CỘNG ĐỒNG",
+      ar: "05 · إدارة التواصل الاجتماعي والمحتوى",
+      ru: "05 · СОЦСЕТИ И УПРАВЛЕНИЕ КОНТЕНТОМ",
     },
     href: "/services/social",
   },
@@ -176,11 +176,83 @@ function ServiceLink({
   );
 }
 
+const HOME_SERVICES_COPY: Record<
+  Lang,
+  {
+    eyebrow: string;
+    heading: string;
+    sub: string;
+    from: string;
+    customQuote: string;
+    discover: string;
+    call15: string;
+    selected: string;
+    addProject: string;
+  }
+> = {
+  fr: {
+    eyebrow: "NOS 8 PÔLES D'EXCELLENCE & TARIFS",
+    heading: "Chaque service, pensé pour faire grandir votre activité.",
+    sub: "Explorez nos pôles digitaux en scrollant librement : design sur-mesure, acquisition locale garantie, automatisation et accompagnement continu.",
+    from: "Dès",
+    customQuote: "Sur devis",
+    discover: "Découvrir l'offre",
+    call15: "Échanger (15 min)",
+    selected: "✓ Dans votre sélection",
+    addProject: "+ Ajouter au projet",
+  },
+  en: {
+    eyebrow: "OUR 8 CORE SERVICES & PRICING",
+    heading: "Every service engineered to grow your business.",
+    sub: "Explore our digital pillars as you scroll: bespoke web design, guaranteed local acquisition, automation and ongoing support.",
+    from: "From",
+    customQuote: "Custom quote",
+    discover: "Explore offer",
+    call15: "15-min call",
+    selected: "✓ In your project",
+    addProject: "+ Add to project",
+  },
+  vi: {
+    eyebrow: "8 DỊCH VỤ CỐT LÕI & BẢNG GIÁ",
+    heading: "Mỗi dịch vụ được thiết kế để tăng trưởng doanh thu.",
+    sub: "Khám phá trọn bộ giải pháp số: thiết kế web riêng, tăng trưởng Google Maps, tự động hóa và đồng hành lâu dài.",
+    from: "Từ",
+    customQuote: "Báo giá riêng",
+    discover: "Xem chi tiết",
+    call15: "Trao đổi (15 phút)",
+    selected: "✓ Đã chọn",
+    addProject: "+ Thêm vào dự án",
+  },
+  ar: {
+    eyebrow: "خدماتنا الـ 8 الأساسية والأسعار",
+    heading: "كل خدمة مصممة لنمو أعمالك بشكل ملموس.",
+    sub: "استكشف حلولنا الرقمية: تصميم مواقع مخصصة، تصدر خرائط Google، الأتمتة والدعم المستمر.",
+    from: "ابتداءً من",
+    customQuote: "عرض مخصص",
+    discover: "استكشف العرض",
+    call15: "استشارة 15 دقيقة",
+    selected: "✓ ضمن اختيارك",
+    addProject: "+ أضف للمشروع",
+  },
+  ru: {
+    eyebrow: "8 НАПРАВЛЕНИЙ И ТАРИФЫ",
+    heading: "Каждая услуга создана для роста вашего бизнеса.",
+    sub: "Изучите наши направления: сайты под ключ, локальное продвижение, автоматизация и постоянная поддержка.",
+    from: "От",
+    customQuote: "По запросу",
+    discover: "Смотреть тарифы",
+    call15: "Созвон (15 мин)",
+    selected: "✓ В вашем проекте",
+    addProject: "+ Добавить в проект",
+  },
+};
+
 export function HomeServices() {
-  const { t, lang } = useLang();
+  const { t, lang, price } = useLang();
   const funnel = useOptionalFunnel();
   const [active, setActive] = useState(0);
   const locale = (lang || "fr") as Lang;
+  const copy = HOME_SERVICES_COPY[locale] ?? HOME_SERVICES_COPY.fr;
 
   useEffect(() => {
     const nodes = ORDERED_SERVICES.map((item) =>
@@ -218,14 +290,14 @@ export function HomeServices() {
             <div className="mb-2.5 inline-flex items-center gap-2.5">
               <span className="h-px w-8 bg-[#A67C40]" />
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-[#A67C40]">
-                NOS 8 PÔLES D'EXCELLENCE & TARIFS
+                {copy.eyebrow}
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl lg:text-[3.6rem] font-medium leading-[1.05] tracking-[-0.03em] text-[#1A1815]">
-              Chaque service, pensé pour faire grandir votre activité.
+              {copy.heading}
             </h2>
             <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-[#5C554B] sm:text-base">
-              Explorez nos pôles digitaux en scrollant librement : design sur-mesure, acquisition locale garantie, automatisation et accompagnement continu.
+              {copy.sub}
             </p>
           </div>
           <div className="hidden lg:block font-mono text-right text-xs uppercase tracking-[0.2em] text-[#A67C40] font-semibold">
@@ -281,34 +353,36 @@ export function HomeServices() {
                 >
                   <article
                     id={`home-service-${item.id}`}
-                    className="group relative overflow-hidden rounded-[2rem] border border-[#D8B788]/25 bg-[#12100D] text-white shadow-[0_-10px_35px_rgba(0,0,0,0.5),0_25px_60px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-[#A67C40]/60"
+                    className="group relative overflow-hidden rounded-[2rem] border border-[#E5DED2] bg-white text-[#171613] shadow-[0_18px_50px_-20px_rgba(23,22,19,0.14)] transition-all duration-300 hover:border-[#C5A880] hover:shadow-[0_28px_65px_-20px_rgba(23,22,19,0.2)]"
                   >
-                    <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[460px] lg:min-h-[500px]">
-                      {/* Content Column */}
-                      <div className="relative z-10 lg:col-span-7 flex flex-col justify-between p-6 sm:p-8 lg:p-10 bg-gradient-to-t lg:bg-gradient-to-r from-[#12100D] via-[#12100D]/95 to-[#12100D]/80">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[430px] lg:min-h-[460px]">
+                      {/* Content Column — Luminous Warm Ivory/White Editorial */}
+                      <div className="relative z-10 lg:col-span-7 flex flex-col justify-between p-6 sm:p-8 lg:p-10 bg-white">
                         {/* Top Bar inside card */}
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-                          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-3.5 py-1 backdrop-blur-md">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#E5C696] animate-pulse" />
-                            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5C696]">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEAE1] pb-4">
+                          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5DED2] bg-[#FAF8F5] px-3.5 py-1">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#A67C40]" />
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#8F6E3C]">
                               {item.tag[locale] ?? item.tag.fr}
                             </span>
                           </div>
 
-                          <span className="font-mono rounded-full border border-[#E5C696]/40 bg-[#E5C696]/15 px-3 py-1 text-xs font-semibold text-[#E5C696] whitespace-nowrap">
-                            {item.priceTag}
+                          <span className="font-mono rounded-full border border-[#C5A880]/40 bg-[#FAF6F0] px-3.5 py-1 text-xs font-semibold text-[#171613] whitespace-nowrap">
+                            {service.fromEur > 0
+                              ? `${copy.from} ${price(service.fromEur)} ${service.fromPeriod === "once" ? "" : t(PERIOD_LABEL[service.fromPeriod])}`.trim()
+                              : copy.customQuote}
                           </span>
                         </div>
 
                         {/* Main Information */}
-                        <div className="py-4 sm:py-5">
-                          <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#E5C696]/80">
+                        <div className="py-5">
+                          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#A67C40]">
                             {t(service.short)}
                           </p>
-                          <h3 className="mt-2 font-serif text-2xl sm:text-4xl lg:text-[2.75rem] font-medium leading-[1.08] tracking-[-0.02em] text-white">
+                          <h3 className="mt-2 font-serif text-2xl sm:text-4xl lg:text-[2.6rem] font-medium leading-[1.08] tracking-[-0.02em] text-[#171613]">
                             {t(service.title)}
                           </h3>
-                          <p className="mt-3 max-w-2xl text-xs sm:text-sm leading-relaxed text-white/80">
+                          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5C554B]">
                             {t(service.description)}
                           </p>
 
@@ -317,66 +391,56 @@ export function HomeServices() {
                             {(service.deliverables ?? []).slice(0, 3).map((deliv) => (
                               <div
                                 key={deliv.title.fr}
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 backdrop-blur-xs text-[11px] text-white/90"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DED2] bg-[#FAF8F5] px-3.5 py-1.5 text-xs text-[#3A352F]"
                               >
-                                <span className="h-1.5 w-1.5 rounded-full bg-[#E5C696]" />
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#A67C40]" />
                                 <span className="font-medium">{t(deliv.title)}</span>
                               </div>
                             ))}
                           </div>
 
-                          {/* Conversion CTAs */}
-                          <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                          {/* 2 Crisp, Non-Redundant CTAs */}
+                          <div className="mt-6 flex flex-wrap items-center gap-3">
                             <ServiceLink
                               id={item.id}
-                              className="inline-flex items-center gap-2 rounded-full bg-[#E5C696] px-5 py-2.5 text-xs font-bold text-[#14110E] shadow-sm transition hover:bg-[#F2D7B0] active:scale-[0.98]"
+                              className="inline-flex items-center gap-2 rounded-full bg-[#171613] px-6 py-3 text-xs font-semibold text-white shadow-sm transition hover:bg-black/85 active:scale-[0.98]"
                             >
-                              <span>Découvrir l'offre</span>
-                              <ArrowUpRight className="h-4 w-4" />
+                              <span>{copy.discover}</span>
+                              <ArrowUpRight className="h-4 w-4 text-[#E5C696]" />
                             </ServiceLink>
-
-                            <a
-                              href={`https://wa.me/33649219808?text=Bonjour%20XRAGENCY%2C%20je%20souhaite%20des%20renseignements%20sur%20l'offre%20${encodeURIComponent(t(service.title))}.`}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/15"
-                            >
-                              <span>📞 Échanger (15 min)</span>
-                            </a>
 
                             <button
                               type="button"
                               onClick={() => funnel?.toggleService(item.funnelId)}
                               className={cn(
-                                "inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 font-mono text-[11px] font-semibold transition",
+                                "inline-flex items-center gap-1.5 rounded-full border px-5 py-3 font-mono text-[11px] font-semibold transition",
                                 isSelected
-                                  ? "border-[#E5C696] bg-[#E5C696]/20 text-[#F2D7B0]"
-                                  : "border-white/20 bg-white/5 text-white/90 hover:border-white/40",
+                                  ? "border-[#A67C40] bg-[#FAF6F0] text-[#8F6E3C]"
+                                  : "border-[#D5CEC2] bg-white text-[#171613] hover:border-[#171613]",
                               )}
                             >
-                              {isSelected ? "✓ Dans votre sélection" : "+ Ajouter au projet"}
+                              {isSelected ? copy.selected : copy.addProject}
                             </button>
                           </div>
                         </div>
 
                         {/* Bottom Indicator */}
-                        <div className="flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[10px] text-white/50 uppercase tracking-widest">
+                        <div className="flex items-center justify-between border-t border-[#EFEAE1] pt-3 font-mono text-[11px] text-[#8C8274] uppercase tracking-widest">
                           <span>
-                            0{index + 1} / 0{ORDERED_SERVICES.length} · {item.id.toUpperCase()}
+                            0{index + 1} / 0{ORDERED_SERVICES.length}
                           </span>
-                          <span className="text-white/40">XRAGENCY HAUTE COUTURE</span>
+                          <span>XR AGENCY</span>
                         </div>
                       </div>
 
-                      {/* Image Column: 16:9 Aspect Ratio Container */}
-                      <div className="relative min-h-[240px] lg:min-h-full lg:col-span-5 overflow-hidden">
+                      {/* Image Column: Crisp Unobstructed Real Photograph */}
+                      <div className="relative min-h-[260px] lg:min-h-full lg:col-span-5 overflow-hidden bg-[#EFEAE1]">
                         <img
                           src={image}
                           alt={t(service.title)}
                           loading="lazy"
                           className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-l from-transparent via-transparent to-[#12100D]/80" />
                       </div>
                     </div>
                   </article>

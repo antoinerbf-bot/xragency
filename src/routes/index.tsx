@@ -3,6 +3,8 @@ import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { HomeServices } from "@/components/site/HomeServices";
 import { QuoteConfiguratorCompact } from "@/components/site/QuoteConfiguratorCompact";
+import { GoogleMapsShowcase } from "@/components/site/GoogleMapsShowcase";
+import { HomeAuditBar } from "@/components/site/HomeAuditBar";
 import { Faq } from "@/components/site/Faq";
 import { Contact } from "@/components/site/Contact";
 import { FunnelProvider } from "@/lib/funnel";
@@ -11,7 +13,7 @@ import { FunnelRail } from "@/components/site/FunnelRail";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "XR Agency — Studio Digital Haute Couture | Sites web, IA, SEO & Production Internationale" },
+      { title: "XR Agency — Studio Digital Haute Couture | Sites web, Branding, SEO, Google Maps & CRM" },
       {
         name: "description",
         content:
@@ -47,10 +49,16 @@ function Index() {
           {/* 03 — Nos 8 Pôles d'Excellence & Tarifs : Scroll fluide sans superposition */}
           <HomeServices />
 
-          {/* 04 — FAQ transparente */}
+          {/* 04 — Simulateur Google Maps Top 3 & ROI local */}
+          <GoogleMapsShowcase />
+
+          {/* 05 — Audit gratuit en 1 clic (/100) */}
+          <HomeAuditBar />
+
+          {/* 06 — FAQ transparente */}
           <Faq />
 
-          {/* 05 — Contact & Ligne directe */}
+          {/* 07 — Contact & Ligne directe */}
           <Contact />
         </main>
       </div>

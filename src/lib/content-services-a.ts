@@ -346,7 +346,7 @@ export const SERVICES_PART1 = [
         ],
       },
       {
-        name: { fr: "Brand Identity Kit", en: "Brand Identity Kit", vi: "Brand Identity Kit" },
+        name: { fr: "Pack Identité Complète", en: "Brand Identity Kit", vi: "Bộ Nhận Diện Hoàn Chỉnh", ar: "باقة الهوية الكاملة", ru: "Полная айдентика" },
         eur: 299,
         period: "once",
         popular: true,
@@ -379,12 +379,12 @@ export const SERVICES_PART1 = [
         ],
       },
       {
-        name: { fr: "Full Brand Suite", en: "Full Brand Suite", vi: "Full Brand Suite" },
+        name: { fr: "Suite de Marque Prestige", en: "Full Brand Suite", vi: "Bộ Thương Hiệu Toàn Diện", ar: "حزمة العلامة الكاملة", ru: "Полный бренд-пакет" },
         eur: 399,
         period: "once",
         features: [
           {
-            fr: "Tout le Brand Identity Kit inclus",
+            fr: "Tout le Pack Identité Complète inclus",
             en: "Everything in Brand Identity Kit included",
             vi: "Bao gồm trọn bộ Brand Identity Kit",
           },

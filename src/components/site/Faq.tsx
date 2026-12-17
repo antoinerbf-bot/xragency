@@ -67,7 +67,7 @@ const FAQ_HEAD: Record<
   },
 };
 
-const INITIAL_VISIBLE = 6;
+const INITIAL_VISIBLE = 4;
 
 export function Faq() {
   const { t, lang } = useLang();

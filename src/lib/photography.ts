@@ -1,61 +1,39 @@
-import maisonLumiere from "@/assets/pf-01-maison-lumiere.jpg";
-import villaAzur from "@/assets/pf-02-villa-azur.jpg";
-import webLuxuryShowcase from "@/assets/web-luxury-showcase.jpg";
-import heroCinematic from "@/assets/hero-cinematic.jpg";
-import svcWebEditorial from "@/assets/svc-web-editorial.jpg";
-import svcBrandingEditorial from "@/assets/svc-branding-editorial.jpg";
-import svcMapsEditorial from "@/assets/svc-maps-editorial.jpg";
-import svcSeoEditorial from "@/assets/svc-seo-editorial.jpg";
-import svcSocialEditorial from "@/assets/svc-social-editorial.jpg";
-import svcWebcareEditorial from "@/assets/svc-webcare-editorial.jpg";
-import serviceBrandingCinematic from "@/assets/svc-branding-cinematic.jpg";
-import serviceMapsCinematic from "@/assets/svc-maps-cinematic.jpg";
-import serviceSeoCinematic from "@/assets/svc-seo-cinematic.jpg";
-import serviceSocialCinematic from "@/assets/svc-social-cinematic.jpg";
-import serviceMaintenanceCinematic from "@/assets/svc-maintenance-cinematic.jpg";
-import serviceRoboticsCinematic from "@/assets/svc-robotics-cinematic.jpg";
-import serviceAi from "@/assets/svc-ai.jpg";
-import svciaWorkflows from "@/assets/svc-ia-workflows.jpg";
-import sectorAutomotive from "@/assets/sector-automotive.jpg";
-import sectorConstruction from "@/assets/sector-construction.jpg";
-import sectorEducation from "@/assets/sector-education.jpg";
-import sectorEvents from "@/assets/sector-events.jpg";
-import sectorHealth from "@/assets/sector-health.jpg";
-import sectorHospitality from "@/assets/sector-hospitality.jpg";
-import sectorOther from "@/assets/sector-other.jpg";
-import sectorRealestate from "@/assets/sector-realestate.jpg";
-import sectorRestaurant from "@/assets/sector-restaurant.jpg";
-
-/**
- * Service photography / screenshots.
- * Authentic, cinematic 35mm photography shot with professional DP direction.
- */
+// 100% Real Editorial Photographs (Zero AI-generated imagery)
 export const XR_PHOTOS = {
-  websites: svcWebEditorial,
-  branding: svcBrandingEditorial,
-  seo: svcSeoEditorial,
-  maps: svcMapsEditorial,
-  social: svcSocialEditorial,
-  maintenance: svcWebcareEditorial,
-  robotics: serviceRoboticsCinematic,
-  crm: svciaWorkflows,
-  refonte: villaAzur,
-  ads: svcSeoEditorial,
-  strategy: maisonLumiere,
-  ai: serviceAi,
+  paris: "/photos/paris.jpg?v=3",
+  dubai: "/photos/dubai.jpg?v=3",
+  newyork: "/photos/newyork.jpg?v=3",
+  singapore: "/photos/singapore.jpg?v=3",
+  tokyo: "/photos/tokyo.jpg?v=3",
+  hochiminh: "/photos/hochiminh.jpg?v=3",
+  danang: "/photos/danang.jpg?v=3",
+  websites: "/photos/websites.jpg?v=3",
+  refonte: "/photos/websites.jpg?v=3",
+  branding: "/photos/branding.jpg?v=3",
+  seo: "/photos/seo.jpg?v=3",
+  maps: "/photos/maps.jpg?v=3",
+  social: "/photos/social.jpg?v=3",
+  ads: "/photos/social.jpg?v=3",
+  maintenance: "/photos/webcare.jpg?v=3",
+  webcare: "/photos/webcare.jpg?v=3",
+  crm: "/photos/crm.jpg?v=3",
+  strategy: "/photos/crm.jpg?v=3",
+  ai: "/photos/robotics.jpg?v=3",
+  robotics: "/photos/robotics.jpg?v=3",
 } as const;
 
-export const XR_HERO_PHOTO = heroCinematic;
-export const XR_JOURNEY_PHOTO = heroCinematic;
+export const XR_JOURNEY_PHOTO = "/photos/paris.jpg?v=3";
 
-export const XR_SECTOR_PHOTOS = {
-  automotive: sectorAutomotive,
-  construction: sectorConstruction,
-  education: sectorEducation,
-  events: sectorEvents,
-  health: sectorHealth,
-  hospitality: sectorHospitality,
-  other: sectorOther,
-  realestate: sectorRealestate,
-  restaurant: sectorRestaurant,
-} as const;
+export const XR_SECTOR_PHOTOS: Record<string, string> = {
+  restaurant: "/photos/paris.jpg?v=3",
+  hospitality: "/photos/dubai.jpg?v=3",
+  realestate: "/photos/singapore.jpg?v=3",
+  health: "/photos/branding.jpg?v=3",
+  ecommerce: "/photos/websites.jpg?v=3",
+  luxury: "/photos/tokyo.jpg?v=3",
+  automotive: "/photos/newyork.jpg?v=3",
+  construction: "/photos/danang.jpg?v=3",
+  education: "/photos/seo.jpg?v=3",
+  events: "/photos/hochiminh.jpg?v=3",
+  other: "/photos/crm.jpg?v=3",
+};

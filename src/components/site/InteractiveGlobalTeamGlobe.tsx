@@ -222,9 +222,9 @@ const GLOBAL_HUBS: GlobalHub[] = [
       vi: "Mở rộng Bắc Mỹ, Social Media & Hospitality",
     },
     specialty: {
-      fr: "Social Media 4K, Acquisition Locale US & Expériences Web Immersives",
-      en: "4K Social Media, US Local Acquisition & Immersive Web Experiences",
-      vi: "Social Media 4K, Thu hút Khách hàng Mỹ & Web Nhập vai",
+      fr: "Social Media, Acquisition Locale US & Expériences Web Immersives",
+      en: "Social Media Management, US Local Acquisition & Immersive Web Experiences",
+      vi: "Quản lý Social Media, Thu hút Khách hàng Mỹ & Web Nhập vai",
     },
     bio: {
       fr: "Accompagnement des groupes de restauration, cliniques, commerces et entrepreneurs francophones et internationaux implantés sur la côte Est américaine.",

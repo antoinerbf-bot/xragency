@@ -219,38 +219,19 @@ export function Contact({ showFooter = true }: { showFooter?: boolean }) {
               </p>
             </div>
 
-            {/* 4 Concrete Commitments */}
-            <div className="space-y-3 pt-1">
-              <div className="flex items-start gap-3 rounded-2xl border border-[#E5E5E0] bg-white p-3.5 shadow-sm">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#A67C40]" />
-                <div>
-                  <h4 className="text-xs font-semibold text-[#171613]">Cession de Propriété 100%</h4>
-                  <p className="mt-0.5 text-[11px] text-[#5C574F]">Code source, nom de domaine et design vous appartiennent intégralement. Zéro dépendance captive.</p>
-                </div>
+            {/* 3 Concise Luxury Guarantees (Zero Clutter) */}
+            <div className="space-y-2.5 border-y border-[#12110E]/10 py-5 text-sm text-[#171613]">
+              <div className="flex items-center gap-3">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#A67C40]" />
+                <span>{t(l("100 % propriétaire du code, du design et du domaine", "100% ownership of code, design & domain", "Sở hữu 100% mã nguồn, thiết kế & tên miền", "ملكية كاملة 100% للكود والتصميم والنطاق", "100% права на код, дизайн и домен"))}</span>
               </div>
-
-              <div className="flex items-start gap-3 rounded-2xl border border-[#E5E5E0] bg-white p-3.5 shadow-sm">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#1A73E8]" />
-                <div>
-                  <h4 className="text-xs font-semibold text-[#171613]">Engagements de Délais Fermes</h4>
-                  <p className="mt-0.5 text-[11px] text-[#5C574F]">Calendrier de livraison garanti par contrat (7 à 30 jours ouvrés selon la formule retenue).</p>
-                </div>
+              <div className="flex items-center gap-3">
+                <Clock className="h-4 w-4 shrink-0 text-[#A67C40]" />
+                <span>{t(l("Réponse & proposition chiffrée sous 24h ouvrées", "Clear proposal within 24 working hours", "Đề xuất chi tiết trong vòng 24 giờ làm việc", "عرض واضح خلال 24 ساعة عمل", "Чёткое предложение в течение 24 часов"))}</span>
               </div>
-
-              <div className="flex items-start gap-3 rounded-2xl border border-[#E5E5E0] bg-white p-3.5 shadow-sm">
-                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" />
-                <div>
-                  <h4 className="text-xs font-semibold text-[#171613]">Confidentialité & Sécurité RGPD</h4>
-                  <p className="mt-0.5 text-[11px] text-[#5C574F]">Accords de confidentialité (NDA) signés sur demande. Conformité européenne stricte.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 rounded-2xl border border-[#E5E5E0] bg-white p-3.5 shadow-sm">
-                <Globe2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4F46E5]" />
-                <div>
-                  <h4 className="text-xs font-semibold text-[#171613]">4 Hubs Internationaux Réactifs</h4>
-                  <p className="mt-0.5 text-[11px] text-[#5C574F]">Équipes actives et synchronisées à Paris, Dubaï, Da Nang et Genève avec support 6j/7.</p>
-                </div>
+              <div className="flex items-center gap-3">
+                <Globe2 className="h-4 w-4 shrink-0 text-[#A67C40]" />
+                <span>Paris · Dubaï · Singapour · Tokyo</span>
               </div>
             </div>
 
@@ -264,7 +245,7 @@ export function Contact({ showFooter = true }: { showFooter?: boolean }) {
                   <Mail className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
-                  <span className="block font-mono text-[9.5px] uppercase tracking-wider text-[#5C574F]">Email Studio</span>
+                  <span className="block font-mono text-[11px] uppercase tracking-wider text-[#5C574F]">Email</span>
                   <strong className="block truncate text-xs font-semibold text-[#171613]">{CONTACT.email}</strong>
                 </div>
               </a>
@@ -274,7 +255,7 @@ export function Contact({ showFooter = true }: { showFooter?: boolean }) {
                   <MapPin className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
-                  <span className="block font-mono text-[9.5px] uppercase tracking-wider text-[#5C574F]">Siège & Hubs</span>
+                  <span className="block font-mono text-[11px] uppercase tracking-wider text-[#5C574F]">Hubs</span>
                   <strong className="block truncate text-xs font-semibold text-[#171613]">Paris · Dubaï · Da Nang · Genève</strong>
                 </div>
               </div>
@@ -418,218 +399,73 @@ export function Contact({ showFooter = true }: { showFooter?: boolean }) {
         </div>
 
         {/* ════════════════════════════════════════════════════════════════════
-            GLOBAL ELEVATED FOOTER : 4 HUBS, NETWORK PULSE & ECOSYSTEM PILLS
+            LUXURY DARK ESPRESSO EDITORIAL FOOTER — CLEAN, AIRY & ESSENTIAL
            ════════════════════════════════════════════════════════════════════ */}
         {showFooter ? (
-          <footer className="mt-20 border-t border-[#12110E]/12 pt-14 text-[#171613]">
-            {/* Top Brand & Live Pulse Banner */}
-            <div className="flex flex-col gap-6 border-b border-[#12110E]/10 pb-10 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <div className="flex items-center gap-3">
-                  <Logo />
-                  <div className="flex items-center gap-1.5 pl-2 border-l border-[#12110E]/20">
-                    <span className="h-2 w-2 rounded-full bg-[#1A73E8]" />
-                    <span className="h-2 w-2 rounded-full bg-[#EA4335]" />
-                    <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
-                    <span className="h-2 w-2 rounded-full bg-[#A67C40]" />
-                  </div>
-                </div>
-                <p className="mt-3 max-w-xl text-xs text-[#5C574F] leading-relaxed">
+          <footer className="mt-20 overflow-hidden rounded-[2rem] border border-[#D8B788]/20 bg-[#12100D] px-6 py-12 text-white shadow-[0_24px_60px_-20px_rgba(16,17,20,0.45)] sm:px-12 sm:py-14">
+            <div className="grid gap-10 md:grid-cols-12">
+              {/* Brand */}
+              <div className="md:col-span-5">
+                <p className="font-sans text-lg font-black uppercase tracking-[0.22em] text-white">
+                  XRAGENCY<span className="text-[#E5C696]">.</span>
+                </p>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/65">
                   {c.footer}
                 </p>
-              </div>
-
-              {/* Studio Direct Contact & Accreditation */}
-              <div className="rounded-2xl border border-[#12110E]/15 bg-white p-4.5 shadow-sm shrink-0">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#A67C40]" />
-                  <span className="font-mono text-[10.5px] font-bold text-[#171613] tracking-wider">
-                    STUDIO PERMANENCE & RELATIONS CLIENTS
-                  </span>
-                </div>
-                <div className="mt-3 flex flex-col gap-1.5 text-xs">
-                  <div className="flex items-center gap-2 text-[#5C574F]">
-                    <span className="font-semibold text-[#171613]">WhatsApp Direct :</span>
-                    <a href={WA_DIRECT} target="_blank" rel="noreferrer" className="font-mono text-[#A67C40] hover:underline font-bold">
-                      +33 7 67 56 67 83
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-2 text-[#5C574F]">
-                    <span className="font-semibold text-[#171613]">E-mail Studio :</span>
-                    <a href={`mailto:${CONTACT.email}`} className="font-mono text-[#171613] hover:underline">
-                      {CONTACT.email}
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-3 pt-1 text-xs">
-                    <a
-                      href={CONTACT.instagram}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[#5C574F] hover:text-[#171613] transition"
-                    >
-                      <Instagram className="h-3.5 w-3.5" />
-                      <span>@xragency_</span>
-                    </a>
-                    <a
-                      href={CONTACT.linkedin}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[#5C574F] hover:text-[#171613] transition"
-                    >
-                      <Linkedin className="h-3.5 w-3.5" />
-                      <span>LinkedIn</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 4 Worldwide Hubs Grid with Human Warmth & Charm */}
-            <div className="mt-12">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#A67C40]">
-                  {t(l("LES 4 HUBS XR AGENCY EN SYNCHRONISATION PERMANENTE", "THE 4 XR AGENCY HUBS IN CONSTANT SYNC", "4 TRUNG TÂM XR AGENCY TRÊN TOÀN CẦU", "مراكز XR AGENCY الأربعة في مزامنة دائمة", "4 МЕЖДУНАРОДНЫХ ХАБА XR AGENCY"))}
-                </span>
-                <span className="text-xs text-[#5C574F]">
-                  {t(l("Une équipe humaine, réactive et sans sous-traitance opaque.", "A genuine, responsive team with zero opaque outsourcing.", "Đội ngũ chuyên nghiệp, hỗ trợ tận tâm không trung gian.", "فريق عمل حقيقي ومباشر دون وسطاء.", "Реальная команда экспертов без непрозрачного аутсорсинга."))}
-                </span>
-              </div>
-
-              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  {
-                    city: "Paris",
-                    flag: "🇫🇷",
-                    district: "Triangle d'Or · 8e arr.",
-                    role: "Direction artistique & Stratégie",
-                    charm: "Cadrage stratégique, identité visuelle et développement haute couture. Rendez-vous sur Paris ou session visio privée.",
-                    schedule: "Lun – Ven · 9h00 – 19h00 (CET)",
-                  },
-                  {
-                    city: "Dubaï",
-                    flag: "🇦🇪",
-                    district: "DIFC · Downtown",
-                    role: "Expansion & Hospitality",
-                    charm: "Déploiement pour marques d'exception, hôtellerie et projets du Golfe. Support bilingue FR / EN / AR multi-devises.",
-                    schedule: "Dim – Jeu · 10h00 – 19h00 (GST)",
-                  },
-                  {
-                    city: "Da Nang",
-                    flag: "🇻🇳",
-                    district: "An Thuong Coastal Lab",
-                    role: "Ingénierie & Vidéo 24/7",
-                    charm: "Notre pôle d'ingénieurs web et de monteurs vidéo pour une exécution ultra-rapide et un suivi continu sans rupture.",
-                    schedule: "Opérations actives 24h/24 · 7j/7",
-                  },
-                  {
-                    city: "Genève",
-                    flag: "🇨🇭",
-                    district: "Rue du Rhône · Rive Gauche",
-                    role: "Clientèle Privée & Finance",
-                    charm: "Confidentialité absolue et rigueur suisse pour family offices, maisons de luxe et professions réglementées.",
-                    schedule: "Lun – Ven · 8h30 – 18h30 (CET)",
-                  },
-                ].map((hub, i) => (
-                  <div
-                    key={i}
-                    className="rounded-2xl border border-[#E5E5E0] bg-white p-5 transition hover:border-[#A67C40] hover:shadow-md shadow-sm flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-2xl">{hub.flag}</span>
-                        <span className="font-mono text-[9.5px] uppercase tracking-wider text-[#A67C40] font-semibold">{hub.district}</span>
-                      </div>
-                      <h4 className="mt-2.5 font-serif text-lg font-medium text-[#171613]">{hub.city}</h4>
-                      <p className="font-mono text-[10px] font-semibold text-[#8C8274] uppercase tracking-wide mt-0.5">{hub.role}</p>
-                      <p className="mt-2 text-xs text-[#5C574F] leading-relaxed">{hub.charm}</p>
-                    </div>
-                    <div className="mt-4 pt-3 border-t border-[#F0EBE1] flex items-center justify-between text-[10px] font-mono text-[#8C8274]">
-                      <span>{hub.schedule}</span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#A67C40]" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Essential Agency Trust, Legal & Guarantees */}
-            <div className="mt-10 rounded-2xl border border-[#E5E5E0] bg-[#FAF8F5] p-5 sm:p-6">
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                <div>
-                  <h5 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#171613]">
-                    Propriété & Code
-                  </h5>
-                  <p className="mt-1 text-xs text-[#5C574F] leading-relaxed">
-                    100 % propriétaire de votre site, de votre nom de domaine et de vos données. Aucun abonnement caché ni verrou technique.
-                  </p>
-                </div>
-                <div>
-                  <h5 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#171613]">
-                    Engagement SLA 24h
-                  </h5>
-                  <p className="mt-1 text-xs text-[#5C574F] leading-relaxed">
-                    Devis personnalisé et diagnostic technique remis sous 24h ouvrées. Suivi direct avec votre chef de projet dédié.
-                  </p>
-                </div>
-                <div>
-                  <h5 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#171613]">
-                    Conformité RGPD & Sécurité
-                  </h5>
-                  <p className="mt-1 text-xs text-[#5C574F] leading-relaxed">
-                    Architecture respectant strictement le RGPD européen. Certificats SSL/TLS automatiques, sauvegardes quotidiennes.
-                  </p>
-                </div>
-                <div>
-                  <h5 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#171613]">
-                    Hébergement Edge Mondial
-                  </h5>
-                  <p className="mt-1 text-xs text-[#5C574F] leading-relaxed">
-                    Réseau haute disponibilité Vercel & AWS réparti sur 300+ PoPs à travers l'Europe, l'Asie et le Moyen-Orient.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Ecosystem Navigation Pills */}
-            <div className="mt-10 border-t border-[#12110E]/10 pt-8">
-              <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#5C574F]">
-                {t(l("EXPLORER L'ÉCOSYSTÈME XR AGENCY", "EXPLORE XR AGENCY SERVICES", "KHÁM PHÁ DỊCH VỤ XR AGENCY", "استكشف خدمات XR AGENCY الأخرى", "ДРУГИЕ НАПРАВЛЕНИЯ XR AGENCY"))}
-              </span>
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                {[
-                  { name: l("Création de Sites Web & Refonte", "Websites & Redesign", "Thiết kế Website", "تصميم المواقع", "Создание сайтов"), path: "/services/websites" },
-                  { name: l("Branding & Direction Artistique", "Branding & Art Direction", "Bộ nhận diện Thương hiệu", "الهوية البصرية", "Брендинг"), path: "/services/branding" },
-                  { name: l("SEO & Intelligence Artificielle", "SEO & AI Search", "SEO & Trí tuệ Nhân tạo", "السيو والذكاء الاصطناعي", "SEO и ИИ"), path: "/services/seo" },
-                  { name: l("Google Maps & Pack Local", "Google Maps & Local Pack", "Google Maps & Địa phương", "خرائط جوجل والظهور المحلي", "Google Maps и Local Pack"), path: "/services/maps" },
-                  { name: l("Réseaux Sociaux & Vidéo", "Social Media & Video", "Mạng xã hội & Video", "وسائل التواصل والفيديو", "Соцсети и видео"), path: "/services/social" },
-                  { name: l("Webcare & Maintenance 24/7", "Webcare & Maintenance", "Bảo trì & Vận hành", "الصيانة والدعم الفني", "Поддержка сайтов"), path: "/services/webcare" },
-                  { name: l("CRM Sur-Mesure & Logiciels", "Custom CRM & Software", "CRM & Phần mềm", "أنظمة CRM والبرمجيات", "CRM и заказной софт"), path: "/services/crm" },
-                  { name: l("Robotique Autonome Korben", "Autonomous Robotics", "Robot Tự hành", "الروبوتات الذاتية", "Робототехника"), path: "/services/robotique" },
-                  { name: l("Notre Histoire & Méthode", "Our Story & Method", "Về chúng tôi & Phương pháp", "قصتنا والمنهجية", "О нас и методология"), path: "/notre-histoire" },
-                ].map((s, idx) => (
-                  <Link
-                    key={idx}
-                    to={s.path}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D5D5CF] bg-white px-4 py-2 text-xs font-medium text-[#171613] transition hover:border-[#12110E] hover:bg-[#FAF9F5] shadow-sm"
-                  >
-                    <span>{t(s.name)}</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom Legal & Back to Top */}
-            <div className="mt-10 flex flex-col gap-4 border-t border-[#12110E]/10 pt-6 pb-20 sm:pb-12 text-xs text-[#5C574F] sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p>
-                  <strong className="font-sans font-black tracking-wider uppercase text-black">XRAGENCY</strong> · © {new Date().getFullYear()} {c.rights}
+                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5C696]">
+                  Paris · Dubaï · Singapour · Tokyo
                 </p>
-                <p className="mt-1 text-[10px] text-[#5C574F]/70">{c.hosting}</p>
               </div>
 
-              <div className="flex items-center gap-4 sm:pr-24">
-                <Link to="/mentions-legales" className="hover:text-[#171613] transition">
+              {/* Services */}
+              <div className="md:col-span-3">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E5C696]">
+                  {t(l("Services", "Services", "Dịch vụ", "الخدمات", "Услуги"))}
+                </p>
+                <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+                  <li><Link to={"/services/websites" as any} className="hover:text-white transition">{t(l("Sites Web", "Websites", "Thiết kế Web", "المواقع", "Сайты"))}</Link></li>
+                  <li><Link to={"/services/branding" as any} className="hover:text-white transition">{t(l("Branding & Identité", "Branding", "Thương hiệu", "الهوية البصرية", "Брендинг"))}</Link></li>
+                  <li><Link to="/services/seo" className="hover:text-white transition">SEO Google</Link></li>
+                  <li><Link to={"/services/maps" as any} className="hover:text-white transition">Google Maps</Link></li>
+                  <li><Link to={"/services/social" as any} className="hover:text-white transition">Social Media</Link></li>
+                  <li><Link to="/services" className="text-[#E5C696] hover:underline">{t(l("Tous nos services →", "All services →", "Tất cả dịch vụ →", "جميع الخدمات →", "Все услуги →"))}</Link></li>
+                </ul>
+              </div>
+
+              {/* Agence & Direct */}
+              <div className="md:col-span-4 space-y-6">
+                <div>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E5C696]">
+                    {t(l("Agence", "Agency", "Về chúng tôi", "الوكالة", "Агентство"))}
+                  </p>
+                  <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+                    <li><Link to="/realisations" className="hover:text-white transition">{t(l("Nos réalisations", "Our work", "Dự án tiêu biểu", "أعمالنا", "Проекты"))}</Link></li>
+                    <li><Link to="/notre-histoire" className="hover:text-white transition">{t(l("Notre histoire", "Our story", "Câu chuyện", "قصتنا", "О нас"))}</Link></li>
+                    <li><Link to="/crm" className="hover:text-white transition">{t(l("Espace client / CRM", "Client portal / CRM", "Cổng khách hàng / CRM", "بوابة العملاء / CRM", "Кабинет / CRM"))}</Link></li>
+                  </ul>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 border-t border-white/10 pt-4 text-xs text-white/75">
+                  <a href={WA_DIRECT} target="_blank" rel="noreferrer" className="font-mono font-semibold text-[#E5C696] hover:underline">
+                    +33 7 67 56 67 83
+                  </a>
+                  <a href={CONTACT.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-white">
+                    <Instagram className="h-3.5 w-3.5" />
+                    <span>@xragency_</span>
+                  </a>
+                  <a href={CONTACT.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-white">
+                    <Linkedin className="h-3.5 w-3.5" />
+                    <span>LinkedIn</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Bar */}
+            <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+              <p>© {new Date().getFullYear()} XR Agency. {c.rights}</p>
+              <div className="flex items-center gap-5">
+                <Link to="/mentions-legales" className="hover:text-white transition">
                   {c.legal}
                 </Link>
                 <a
@@ -638,9 +474,11 @@ export function Contact({ showFooter = true }: { showFooter?: boolean }) {
                     e.preventDefault();
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D5D5CF] bg-white px-3 py-1 text-[11px] font-mono text-[#171613] hover:border-[#12110E] shadow-sm transition"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] text-white/85 hover:border-[#E5C696] hover:text-white transition"
                 >
-                  <span className="font-mono text-[9px]">RETOUR HAUT</span>
+                  <span>
+                    {lang === "en" ? "TOP" : lang === "vi" ? "ĐẦU TRANG" : lang === "ar" ? "الأعلى" : lang === "ru" ? "НАВЕРХ" : "RETOUR HAUT"}
+                  </span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>

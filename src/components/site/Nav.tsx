@@ -23,7 +23,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { LANGS, useLang, type Lang } from "@/lib/i18n";
 import { UI } from "@/lib/copy";
-import { SERVICES } from "@/lib/content";
+import { SERVICES, CONTACT } from "@/lib/content";
 import { CANONICAL_SERVICE_URLS, getPeriodShortLabel } from "@/lib/catalog";
 import { Logo } from "./primitives";
 import { CartFloatingButton } from "./Cart";
@@ -695,14 +695,14 @@ export function Nav() {
             {/* High-Converting Action Dual Buttons */}
             <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 border-t border-[#F0EBE3] pt-4">
               <a
-                href="https://wa.me/33649219808?text=Bonjour%20XRAGENCY%2C%20je%20souhaite%20r%C3%A9server%20un%20appel%20strat%C3%A9gique%20au%20sujet%20de%20mon%20projet."
+                href={`${CONTACT.whatsapp}?text=${encodeURIComponent("XR Agency — Appel stratégique")}`}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => setOpen(false)}
                 className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#1A1815] bg-white px-4 text-xs font-bold text-[#1A1815] shadow-xs hover:bg-[#FAF8F5] transition"
               >
                 <Phone className="h-3.5 w-3.5 text-[#A67C40]" />
-                <span>Réserver un appel</span>
+                <span>{c.contact}</span>
               </a>
 
               <a

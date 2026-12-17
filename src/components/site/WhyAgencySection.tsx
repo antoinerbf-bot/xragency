@@ -29,7 +29,7 @@ const COPY: Record<
       },
       {
         title: "🚀 Domination Google & Réseaux",
-        detail: "Technologies ultra-rapides, SEO local agressif et montage vidéo cinéma 4K pour capter les clients de votre secteur.",
+        detail: "Technologies ultra-rapides, SEO local ciblé et gestion des réseaux sociaux pour capter les clients de votre secteur.",
       },
       {
         title: "🤝 Interlocuteur VIP dédié",
@@ -54,7 +54,7 @@ const COPY: Record<
       },
       {
         title: "🚀 Google & Social Dominance",
-        detail: "Next-gen tech stack, aggressive local SEO and cinematic 4K video editing to capture high-value clients.",
+        detail: "Next-gen tech stack, targeted local SEO and social media management to capture high-value clients.",
       },
       {
         title: "🤝 Dedicated VIP Contact",

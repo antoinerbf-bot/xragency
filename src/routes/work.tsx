@@ -5,7 +5,7 @@ import { Nav } from "@/components/site/Nav";
 import { Reveal } from "@/components/site/primitives";
 import { Contact } from "@/components/site/Contact";
 import { PORTFOLIO_REFERENCES, PORTFOLIO_SECTORS } from "@/lib/portfolioReferences";
-import { SERVICES } from "@/lib/content";
+import { SERVICES, CONTACT } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/work")({
@@ -22,27 +22,27 @@ const copy = {
   fr: {
     kicker:"XR AGENCY · RÉFÉRENCES VISUELLES", title:"Des univers digitaux", accent:"pour nourrir la création.", intro:"Une sélection de sites externes qui servent de références visuelles et d’inspiration. Ils ne sont pas présentés comme des réalisations ou des clients XR Agency.", search:"Rechercher…", all:"Toutes les prestations", industries:"Tous les secteurs", open:"Ouvrir le site", close:"Fermer", reset:"Réinitialiser", catalogue:"Références visuelles", index:"sites sélectionnés", reel:"REEL HOMEPAGES", showcase:"Voir les univers en situation", reference:"Référence", agency:"XR Agency", homepage:"HOMEPAGE", visit:"VISITER",
     catHeading:"Chaque inspiration,", catAccent:"en contexte.", catDesc:"Ces sites externes sont présentés pour leur structure, leur rythme, leur direction artistique et leur expérience. Ils ne constituent pas des références clients XR Agency.",
-    moreBtn:"AFFICHER 18 RÉFÉRENCES DE PLUS", remaining:"RESTANTES", empty:"Aucune référence ne correspond à ces filtres.", modalNote:"Capture visuelle de la homepage publique. Le bouton ouvre le site réel dans un nouvel onglet."
+    moreBtn:"AFFICHER 18 RÉFÉRENCES DE PLUS", remaining:"RESTANTES", empty:"Aucune référence ne correspond à ces filtres.", modalNote:"Capture visuelle de la homepage publique. Le bouton ouvre le site réel dans un nouvel onglet.", similarCta:"Je veux un site dans cet esprit"
   },
   en: {
     kicker:"XR AGENCY · VISUAL REFERENCES", title:"Digital worlds", accent:"to inspire the craft.", intro:"A selection of external websites used as visual references and inspiration. They are not presented as XR Agency work or clients.", search:"Search…", all:"All services", industries:"All industries", open:"Open website", close:"Close", reset:"Reset", catalogue:"Visual references", index:"selected websites", reel:"HOMEPAGE REEL", showcase:"See the work in context", reference:"Reference", agency:"XR Agency", homepage:"HOMEPAGE", visit:"VISIT",
     catHeading:"Every inspiration,", catAccent:"in context.", catDesc:"These external websites are shown for their structure, rhythm, art direction and experience. They are not XR Agency client work.",
-    moreBtn:"SHOW 18 MORE REFERENCES", remaining:"REMAINING", empty:"No references match these filters.", modalNote:"Visual capture of the public homepage. The button opens the live website in a new tab."
+    moreBtn:"SHOW 18 MORE REFERENCES", remaining:"REMAINING", empty:"No references match these filters.", modalNote:"Visual capture of the public homepage. The button opens the live website in a new tab.", similarCta:"Request a similar project"
   },
   vi: {
     kicker:"XR AGENCY · THAM KHẢO HÌNH ẢNH", title:"Những thế giới số", accent:"khơi nguồn sáng tạo.", intro:"Tuyển chọn website bên ngoài dùng làm tư liệu tham khảo và cảm hứng thiết kế. Đây không phải dự án hay khách hàng của XR Agency.", search:"Tìm kiếm…", all:"Tất cả dịch vụ", industries:"Tất cả lĩnh vực", open:"Mở website", close:"Đóng", reset:"Đặt lại", catalogue:"Tư liệu tham khảo", index:"website được chọn", reel:"REEL HOMEPAGE", showcase:"Xem các universes thực tế", reference:"Tham khảo", agency:"XR Agency", homepage:"HOMEPAGE", visit:"MỞ",
     catHeading:"Từng nguồn cảm hứng,", catAccent:"trong bối cảnh.", catDesc:"Các website bên ngoài được giới thiệu để tham khảo cấu trúc, nhịp điệu, định hướng nghệ thuật và trải nghiệm. Đây không phải dự án khách hàng của XR Agency.",
-    moreBtn:"HIỂN THỊ THÊM 18 DỰ ÁN", remaining:"CÒN LẠI", empty:"Không có dự án nào phù hợp với bộ lọc này.", modalNote:"Bản chụp giao diện homepage thực tế. Nút bấm sẽ mở website trực tiếp trong tab mới."
+    moreBtn:"HIỂN THỊ THÊM 18 DỰ ÁN", remaining:"CÒN LẠI", empty:"Không có dự án nào phù hợp với bộ lọc này.", modalNote:"Bản chụp giao diện homepage thực tế. Nút bấm sẽ mở website trực tiếp trong tab mới.", similarCta:"Đặt thiết kế theo phong cách này"
   },
   ar: {
     kicker:"XR AGENCY · مراجع بصرية", title:"عوالم رقمية", accent:"تلهم الإبداع.", intro:"مجموعة مختارة من مواقع خارجية تُستخدم كمراجع وإلهام بصري. لا تمثل هذه المواقع أعمالاً أو عملاء لـ XR Agency.", search:"بحث…", all:"جميع الخدمات", industries:"جميع القطاعات", open:"فتح الموقع", close:"إغلاق", reset:"إعادة ضبط", catalogue:"مراجع بصرية", index:"مواقع مختارة", reel:"REEL HOMEPAGES", showcase:"شاهد العمل في سياقه", reference:"مرجع", agency:"XR Agency", homepage:"HOMEPAGE", visit:"زيارة",
     catHeading:"كل مرجع،", catAccent:"في صور.", catDesc:"يتم عرض المراجع مع صفحتها الرئيسية كأول مادة بصرية: الهيكل، الإيقاع، التوجيه الفني والتجربة.",
-    moreBtn:"عرض 18 مرجعاً إضافياً", remaining:"متبقية", empty:"لا توجد مراجع تطابق هذه الفلاتر.", modalNote:"لقطة بصرية للصفحة الرئيسية العامة. الزر يفتح الموقع الفعلي في نافذة جديدة."
+    moreBtn:"عرض 18 مرجعاً إضافياً", remaining:"متبقية", empty:"لا توجد مراجع تطابق هذه الفلاتر.", modalNote:"لقطة بصرية للصفحة الرئيسية العامة. الزر يفتح الموقع الفعلي في نافذة جديدة.", similarCta:"أريد مشروعًا بهذا الأسلوب"
   },
   ru: {
     kicker:"XR AGENCY · ВИЗУАЛЬНЫЕ РЕФЕРЕНСЫ", title:"Цифровые миры", accent:"для творческого вдохновения.", intro:"Подборка внешних сайтов для визуальных референсов и вдохновения. Они не представлены как проекты или клиенты XR Agency.", search:"Поиск…", all:"Все услуги", industries:"Все отрасли", open:"Открыть сайт", close:"Закрыть", reset:"Сбросить", catalogue:"Визуальные референсы", index:"выбранных сайтов", reel:"REEL HOMEPAGES", showcase:"Смотреть проекты в контексте", reference:"Референс", agency:"XR Agency", homepage:"HOMEPAGE", visit:"ОТКРЫТЬ",
     catHeading:"Каждый источник вдохновения,", catAccent:"в контексте.", catDesc:"Эти внешние сайты представлены как ориентиры по структуре, ритму, арт-дирекшну и опыту. Это не проекты клиентов XR Agency.",
-    moreBtn:"ПОКАЗАТЬ ЕЩЁ 18 ПРОЕКТОВ", remaining:"ОСТАЛОСЬ", empty:"Нет проектов, соответствующих этим фильтрам.", modalNote:"Визуальный снимок публичной главной страницы. Кнопка открывает реальный сайт в новой вкладке."
+    moreBtn:"ПОКАЗАТЬ ЕЩЁ 18 ПРОЕКТОВ", remaining:"ОСТАЛОСЬ", empty:"Нет проектов, соответствующих этим фильтрам.", modalNote:"Визуальный снимок публичной главной страницы. Кнопка открывает реальный сайт в новой вкладке.", similarCta:"Хочу проект в этом стиле"
   },
 } as const;
 
@@ -425,13 +425,13 @@ export function WorkPage() {
               <div className="aspect-[16/9] overflow-hidden bg-[#0d1116]">
                 <ReferencePreview item={reelItem} alt={reelItem?.name+" homepage"} loading="eager" className="transition duration-[1600ms] group-hover:scale-[1.025]"/>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-transparent to-black/3"/>
-                <div className="absolute left-5 right-5 top-5 flex items-center justify-between"><span className="rounded-full border border-white/15 bg-black/45 px-3 py-1.5 label-mono text-[7px] tracking-[.16em] text-white/55 backdrop-blur-xl">{tx.homepage} / {String(reelIndex+1).padStart(2,"0")}</span><span className="rounded-full border border-white/15 bg-black/45 px-3 py-1.5 label-mono text-[7px] text-white/55 backdrop-blur-xl">{reelItem?.origin === "XR Agency" ? tx.agency : tx.reference}</span></div>
-                <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8"><p className="label-mono text-[8px] tracking-[.18em] text-white/38">{sectorLabels[reelItem?.sector ?? ""]?.[lang] ?? reelItem?.sector} · {reelItem?.type}</p><div className="mt-2 flex items-end justify-between gap-4"><h3 className="display-serif text-5xl leading-[.86] sm:text-7xl">{reelItem?.name}</h3><span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 backdrop-blur-xl transition group-hover:bg-white group-hover:text-black"><ArrowUpRight className="h-4 w-4"/></span></div></div>
+                <div className="absolute left-5 right-5 top-5 flex items-center justify-between"><span className="rounded-full border border-white/15 bg-black/55 px-3 py-1.5 label-mono text-[11px] tracking-[.14em] text-white/80 backdrop-blur-xl">{tx.homepage} / {String(reelIndex+1).padStart(2,"0")}</span><span className="rounded-full border border-white/15 bg-black/55 px-3 py-1.5 label-mono text-[11px] text-white/80 backdrop-blur-xl">{reelItem?.origin === "XR Agency" ? tx.agency : tx.reference}</span></div>
+                <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8"><p className="label-mono text-[11px] tracking-[.16em] text-white/70">{sectorLabels[reelItem?.sector ?? ""]?.[lang] ?? reelItem?.sector} · {reelItem?.type}</p><div className="mt-2 flex items-end justify-between gap-4"><h3 className="display-serif text-5xl leading-[.86] sm:text-7xl">{reelItem?.name}</h3><span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 backdrop-blur-xl transition group-hover:bg-white group-hover:text-black"><ArrowUpRight className="h-4 w-4"/></span></div></div>
               </div>
             </button>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               {featured.slice(1,4).map((item,i)=><button key={item.url} type="button" onClick={()=>{setReelIndex(i+1);setActive(item)}} className="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[.025] text-left">
-                <div className="aspect-[16/9] overflow-hidden bg-[#0d1116] sm:aspect-[16/7] lg:aspect-[16/7]"><ReferencePreview item={item} alt={item.name+" homepage"} loading="lazy" className="opacity-75 transition duration-[1200ms] group-hover:scale-[1.04] group-hover:opacity-100"/><div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/25 to-transparent"/><div className="absolute inset-y-0 left-4 flex items-center"><div><p className="label-mono text-[7px] tracking-[.18em] text-white/35">{item.origin === "XR Agency" ? tx.agency : tx.reference} · {tx.homepage}</p><h3 className="display-serif mt-1 text-2xl">{item.name}</h3></div></div></div>
+                <div className="aspect-[16/9] overflow-hidden bg-[#0d1116] sm:aspect-[16/7] lg:aspect-[16/7]"><ReferencePreview item={item} alt={item.name+" homepage"} loading="lazy" className="opacity-75 transition duration-[1200ms] group-hover:scale-[1.04] group-hover:opacity-100"/><div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/25 to-transparent"/><div className="absolute inset-y-0 left-4 flex items-center"><div><p className="label-mono text-[11px] tracking-[.14em] text-white/70">{item.origin === "XR Agency" ? tx.agency : tx.reference} · {tx.homepage}</p><h3 className="display-serif mt-1 text-2xl">{item.name}</h3></div></div></div>
               </button>)}
             </div>
           </div>
@@ -442,13 +442,13 @@ export function WorkPage() {
         <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
           <div className="mb-10 flex flex-col gap-6 border-b border-border pb-8 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="label-mono text-[9px] tracking-[.28em] text-primary">01 / {tx.catalogue}</p>
+              <p className="label-mono text-xs tracking-[.22em] text-primary">01 / {tx.catalogue}</p>
               <h2 className="display-serif mt-3 max-w-5xl text-4xl leading-[.86] sm:text-6xl">{tx.catHeading} <em className="not-italic text-muted-foreground">{tx.catAccent}</em></h2>
               <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">{tx.catDesc}</p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <span className="rounded-full border border-border px-3 py-2 label-mono text-[8px] text-muted-foreground">{filtered.length} {tx.index}</span>
-              <button type="button" onClick={()=>{setQuery("");setSector("all");setService("all")}} className="rounded-full border border-border px-4 py-2 label-mono text-[8px] text-muted-foreground transition hover:border-primary/40 hover:text-foreground">{tx.reset}</button>
+              <span className="rounded-full border border-border px-3.5 py-2 label-mono text-[11px] text-muted-foreground">{filtered.length} {tx.index}</span>
+              <button type="button" onClick={()=>{setQuery("");setSector("all");setService("all")}} className="rounded-full border border-border px-4 py-2 label-mono text-[11px] text-muted-foreground transition hover:border-primary/40 hover:text-foreground">{tx.reset}</button>
             </div>
           </div>
 
@@ -469,11 +469,11 @@ export function WorkPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/5 to-transparent" />
                     <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-                      <span className="rounded-full border border-white/15 bg-black/50 px-3 py-1.5 label-mono text-[7px] tracking-[.16em] text-white/60 backdrop-blur-xl">{tx.homepage} / {String(index+1).padStart(2,"0")}</span>
-                      <span className="rounded-full border border-white/15 bg-black/50 px-3 py-1.5 label-mono text-[7px] tracking-[.12em] text-white/55 backdrop-blur-xl">{item.origin === "XR Agency" ? tx.agency : tx.reference}</span>
+                      <span className="rounded-full border border-white/15 bg-black/55 px-3 py-1 label-mono text-[11px] tracking-[.14em] text-white/80 backdrop-blur-xl">{tx.homepage} / {String(index+1).padStart(2,"0")}</span>
+                      <span className="rounded-full border border-white/15 bg-black/55 px-3 py-1 label-mono text-[11px] tracking-[.1em] text-white/80 backdrop-blur-xl">{item.origin === "XR Agency" ? tx.agency : tx.reference}</span>
                     </div>
                     <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
-                      <p className="label-mono text-[7px] tracking-[.18em] text-white/42">{sectorLabels[item.sector]?.[lang] ?? item.sector} · {item.type}</p>
+                      <p className="label-mono text-[11px] tracking-[.15em] text-white/75">{sectorLabels[item.sector]?.[lang] ?? item.sector} · {item.type}</p>
                       <div className="mt-2 flex items-end justify-between gap-4 text-white">
                         <h3 className="display-serif text-4xl leading-[.86] sm:text-5xl">{item.name}</h3>
                         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 backdrop-blur transition duration-500 group-hover:bg-white group-hover:text-black">
@@ -482,12 +482,12 @@ export function WorkPage() {
                       </div>
                     </div>
                   </div>
-                  <div className="flex min-h-[62px] items-center justify-between gap-4 px-5 py-4">
+                  <div className="flex min-h-[64px] items-center justify-between gap-4 px-5 py-4">
                     <div className="min-w-0">
-                      <p className="truncate text-xs text-muted-foreground">{item.services.map(s=>s==="ecommerce"?"E-commerce":s).join(" · ")}</p>
-                      <p className="mt-1 label-mono text-[7px] tracking-[.15em] text-muted-foreground/50">{item.url.replace(/^https?:\/\//,"").replace(/\/$/,"")}</p>
+                      <p className="truncate text-xs font-medium text-muted-foreground">{item.services.map(s=>s==="ecommerce"?"E-commerce":s).join(" · ")}</p>
+                      <p className="mt-1 label-mono text-[11px] tracking-[.08em] text-muted-foreground/75">{item.url.replace(/^https?:\/\//,"").replace(/\/$/,"")}</p>
                     </div>
-                    <span className="shrink-0 label-mono text-[8px] text-primary opacity-70 transition group-hover:opacity-100">{tx.visit} →</span>
+                    <span className="shrink-0 label-mono text-xs font-semibold text-primary opacity-85 transition group-hover:opacity-100">{tx.visit} →</span>
                   </div>
                 </button>
               </Reveal>
@@ -499,7 +499,7 @@ export function WorkPage() {
               <button
                 type="button"
                 onClick={()=>setVisibleCount(count=>Math.min(count+18,filtered.length))}
-                className="rounded-full border border-border bg-card px-6 py-3 label-mono text-[8px] tracking-[.16em] text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+                className="rounded-full border border-border bg-card px-6 py-3 label-mono text-xs tracking-[.14em] text-foreground transition hover:border-primary/40 hover:bg-primary hover:text-primary-foreground"
               >
                 {tx.moreBtn} · {filtered.length-visibleCount} {tx.remaining}
               </button>
@@ -509,7 +509,7 @@ export function WorkPage() {
           {!filtered.length && (
             <div className="rounded-[1.8rem] border border-dashed border-border px-6 py-16 text-center">
               <p className="display-serif text-3xl">{tx.empty}</p>
-              <button type="button" onClick={()=>{setQuery("");setSector("all");setService("all")}} className="mt-5 rounded-full border border-border px-4 py-2 label-mono text-[8px] text-muted-foreground hover:border-primary/40">{tx.reset}</button>
+              <button type="button" onClick={()=>{setQuery("");setSector("all");setService("all")}} className="mt-5 rounded-full border border-border px-4 py-2 label-mono text-xs text-muted-foreground hover:border-primary/40">{tx.reset}</button>
             </div>
           )}
         </div>
@@ -518,7 +518,7 @@ export function WorkPage() {
     {active && <div className="fixed inset-0 z-[100] grid place-items-center bg-black/80 p-4 backdrop-blur-md" role="dialog" aria-modal="true">
       <div className="relative max-h-[92vh] w-full max-w-6xl overflow-auto rounded-[2rem] border border-white/15 bg-background shadow-2xl">
         <button type="button" onClick={()=>setActive(null)} aria-label={tx.close} className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/65 text-white"><X className="h-4 w-4"/></button>
-        <div className="grid lg:grid-cols-[1.4fr_.6fr]"><div className="min-h-[420px] bg-[#080b0f]"><div className="relative h-full min-h-[420px] overflow-hidden"><ReferencePreview item={active} alt={active.name+" homepage"} loading="eager" className="min-h-[420px] object-top"/><div className="absolute left-5 top-5 rounded-full border border-white/15 bg-black/50 px-3 py-1.5 label-mono text-[7px] tracking-[.16em] text-white/55 backdrop-blur-xl">{tx.homepage}</div></div></div><div className="p-7 sm:p-10"><span className="label-mono text-[8px] tracking-[.24em] text-primary">{sectorLabels[active.sector]?.[lang] ?? active.sector} · {active.type}</span><h2 className="display-serif mt-4 text-5xl leading-[.86]">{active.name}</h2><p className="mt-4 text-sm leading-6 text-muted-foreground">{tx.modalNote}</p><div className="mt-6 flex flex-wrap gap-2">{active.services.map(s=><span key={s} className="rounded-full border border-border px-3 py-1.5 text-[9px] text-muted-foreground">{s==="ecommerce"?"E-commerce":s}</span>)}</div><a href={active.url} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-xs font-semibold text-background">{tx.open}<ExternalLink className="h-3.5 w-3.5"/></a></div></div>
+        <div className="grid lg:grid-cols-[1.4fr_.6fr]"><div className="min-h-[420px] bg-[#080b0f]"><div className="relative h-full min-h-[420px] overflow-hidden"><ReferencePreview item={active} alt={active.name+" homepage"} loading="eager" className="min-h-[420px] object-top"/><div className="absolute left-5 top-5 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 label-mono text-[11px] tracking-[.14em] text-white/80 backdrop-blur-xl">{tx.homepage}</div></div></div><div className="p-7 sm:p-10"><span className="label-mono text-xs tracking-[.2em] text-primary">{sectorLabels[active.sector]?.[lang] ?? active.sector} · {active.type}</span><h2 className="display-serif mt-4 text-5xl leading-[.86]">{active.name}</h2><p className="mt-4 text-sm leading-6 text-muted-foreground">{tx.modalNote}</p><div className="mt-6 flex flex-wrap gap-2">{active.services.map(s=><span key={s} className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">{s==="ecommerce"?"E-commerce":s}</span>)}</div><div className="mt-8 flex flex-wrap items-center gap-3"><a href={`${CONTACT.whatsapp}?text=${encodeURIComponent(`XR Agency — ${tx.similarCta}: ${active.name} (${active.url})`)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-xs font-semibold text-background transition hover:opacity-90">{tx.similarCta}<ArrowUpRight className="h-3.5 w-3.5"/></a><a href={active.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-xs font-semibold text-foreground transition hover:border-foreground/40">{tx.open}<ExternalLink className="h-3.5 w-3.5"/></a></div></div></div>
       </div>
     </div>}
     <Contact/>

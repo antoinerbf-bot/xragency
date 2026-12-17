@@ -355,7 +355,7 @@ const CATALOG_GROUPS: ServiceCatalogGroup[] = [
       {
         id: "branding_suite",
         label: l(
-          "Full Brand Suite",
+          "Suite de Marque Prestige",
           "Full Brand Suite",
           "Bộ nhận diện toàn diện",
           "هوية بصرية شاملة",
@@ -903,7 +903,7 @@ const DIAGNOSTIC_QUESTIONS = {
       icon: Gem,
       badge: "Actif · Scalabilité",
       title: "Active, communauté établie",
-      desc: "Recherche de production photo/vidéo d'élite, Reels & acquisition payante.",
+      desc: "Besoin d'une stratégie éditoriale structurée, gestion complète des publications & croissance.",
       services: ["social"] as ServiceKey[],
     },
   ],

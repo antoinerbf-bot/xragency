@@ -67,8 +67,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = resolveLanguage(window.localStorage.getItem("xr-lang"));
-    const browser = resolveLanguage(window.navigator.language);
-    const initial = stored ?? browser ?? "fr";
+    const initial = stored ?? "fr";
     setLangState(initial);
     applyDocumentLanguage(initial);
   }, []);

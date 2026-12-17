@@ -1,25 +1,14 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, MessageCircle, Plus, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Clock, MessageCircle, Minus, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { useLang } from "@/lib/i18n";
-import { UI } from "@/lib/copy";
+import { useLang, type Lang } from "@/lib/i18n";
 import { SERVICES, PERIOD_LABEL, CONTACT, FAQ } from "@/lib/content";
+import { XR_PHOTOS } from "@/lib/photography";
+import { SERVICE_COMPARISON } from "@/lib/serviceComparison";
 import { Nav } from "@/components/site/Nav";
 import { Contact } from "@/components/site/Contact";
-import { EmberButton, Parallax, Reveal } from "@/components/site/primitives";
-import { MapsSimulator } from "@/components/site/MapsSimulator";
-import { SocialSimulator } from "@/components/site/SocialSimulator";
 import { AddToCartBtn } from "@/components/site/Cart";
-import { ServiceIllustration } from "@/components/site/ServiceIllustration";
-import { SocialSalesPage } from "@/components/site/SocialSalesPage";
-import {
-  WebsitesStudioPage,
-  MapsDominationStudioPage,
-  BrandingStudioPage,
-  AiAndCustomSoftwareStudioPage,
-} from "@/components/site/ImmersiveServicePages";
-import { CustomCrmShowcase } from "@/components/site/CustomCrmShowcase";
-import { RoboticsShowcase } from "@/components/site/RoboticsShowcase";
+import { ORDERED_SERVICES } from "@/components/site/HomeServices";
 import { cn } from "@/lib/utils";
 
 const SERVICE_ALIASES: Record<string, string> = {
@@ -51,6 +40,7 @@ const SERVICE_ALIASES: Record<string, string> = {
   "maintenance-cloud": "maintenance",
   robotique: "robotics",
   robots: "robotics",
+  robotics: "robotics",
   refonte: "refonte",
   "refonte-site": "refonte",
   "refonte-de-site-web": "refonte",
@@ -66,6 +56,155 @@ const SERVICE_ALIASES: Record<string, string> = {
   pos: "crm",
 };
 
+const COPY: Record<
+  Lang,
+  {
+    back: string;
+    from: string;
+    viewPlans: string;
+    talkExpert: string;
+    plansEyebrow: string;
+    plansTitle: string;
+    starter: string;
+    popular: string;
+    complete: string;
+    onceToggle: string;
+    monthlyToggle: string;
+    orderWa: string;
+    stepsEyebrow: string;
+    stepsTitle: string;
+    faqTitle: string;
+    otherTitle: string;
+    discover: string;
+    guarantees: [string, string, string];
+    liveExample: string;
+    compareTitle: string;
+    deliverablesEyebrow: string;
+    deliverablesTitle: string;
+  }
+> = {
+  fr: {
+    back: "Tous nos services",
+    from: "À partir de",
+    viewPlans: "Voir les formules",
+    talkExpert: "Parler à un expert",
+    plansEyebrow: "Formules & tarifs",
+    plansTitle: "Choisissez la formule adaptée.",
+    starter: "Essentiel",
+    popular: "Le plus choisi",
+    complete: "Complet",
+    onceToggle: "Comptant",
+    monthlyToggle: "12 mensualités",
+    orderWa: "Commander sur WhatsApp",
+    stepsEyebrow: "Méthode",
+    stepsTitle: "Comment nous travaillons.",
+    faqTitle: "Questions fréquentes",
+    otherTitle: "Autres services",
+    discover: "Découvrir",
+    guarantees: ["Maquette sur mesure en 48h", "100 % propriétaire du code & fichiers", "Support direct 7j/7 sur WhatsApp"],
+    liveExample: "Exemple en ligne : pokenbowl.be",
+    compareTitle: "Comparer les formules en détail",
+    deliverablesEyebrow: "Livrables concrets",
+    deliverablesTitle: "Ce que vous recevez concrètement.",
+  },
+  en: {
+    back: "All services",
+    from: "From",
+    viewPlans: "View plans",
+    talkExpert: "Talk to an expert",
+    plansEyebrow: "Plans & pricing",
+    plansTitle: "Choose the right plan.",
+    starter: "Essential",
+    popular: "Most popular",
+    complete: "Complete",
+    onceToggle: "One-time",
+    monthlyToggle: "12 monthly",
+    orderWa: "Order on WhatsApp",
+    stepsEyebrow: "Process",
+    stepsTitle: "How we work.",
+    faqTitle: "Frequently asked questions",
+    otherTitle: "Other services",
+    discover: "Explore",
+    guarantees: ["48h custom mockup", "100% full code & asset ownership", "Direct 7/7 WhatsApp support"],
+    liveExample: "Live client example: pokenbowl.be",
+    compareTitle: "Compare plans side by side",
+    deliverablesEyebrow: "Concrete deliverables",
+    deliverablesTitle: "What you actually receive.",
+  },
+  vi: {
+    back: "Tất cả dịch vụ",
+    from: "Từ",
+    viewPlans: "Xem các gói",
+    talkExpert: "Trao đổi với chuyên gia",
+    plansEyebrow: "Các gói & bảng giá",
+    plansTitle: "Chọn gói phù hợp.",
+    starter: "Cơ bản",
+    popular: "Phổ biến nhất",
+    complete: "Toàn diện",
+    onceToggle: "Trả 1 lần",
+    monthlyToggle: "12 tháng",
+    orderWa: "Đặt qua WhatsApp",
+    stepsEyebrow: "Quy trình",
+    stepsTitle: "Cách chúng tôi làm việc.",
+    faqTitle: "Câu hỏi thường gặp",
+    otherTitle: "Dịch vụ khác",
+    discover: "Xem chi tiết",
+    guarantees: ["Bản mẫu trong 48h", "Sở hữu 100% mã nguồn & tệp gốc", "Hỗ trợ trực tiếp 7/7 qua WhatsApp"],
+    liveExample: "Ví dụ thực tế: pokenbowl.be",
+    compareTitle: "So sánh chi tiết các gói",
+    deliverablesEyebrow: "Hạng mục bàn giao",
+    deliverablesTitle: "Những gì bạn thực sự nhận được.",
+  },
+  ar: {
+    back: "جميع الخدمات",
+    from: "ابتداءً من",
+    viewPlans: "عرض الباقات",
+    talkExpert: "تحدث مع خبير",
+    plansEyebrow: "الباقات والأسعار",
+    plansTitle: "اختر الباقة المناسبة.",
+    starter: "أساسي",
+    popular: "الأكثر اختيارًا",
+    complete: "متكامل",
+    onceToggle: "دفعة واحدة",
+    monthlyToggle: "12 دفعة",
+    orderWa: "اطلب عبر واتساب",
+    stepsEyebrow: "المنهجية",
+    stepsTitle: "كيف نعمل معًا.",
+    faqTitle: "الأسئلة الشائعة",
+    otherTitle: "خدمات أخرى",
+    discover: "استكشف",
+    guarantees: ["نموذج مخصص خلال 48 ساعة", "ملكية كاملة 100% للكود والملفات", "دعم مباشر 7/7 عبر واتساب"],
+    liveExample: "مثال مباشر: pokenbowl.be",
+    compareTitle: "قارن الباقات بالتفصيل",
+    deliverablesEyebrow: "المخرجات الملموسة",
+    deliverablesTitle: "ما الذي ستحصل عليه فعليًا.",
+  },
+  ru: {
+    back: "Все услуги",
+    from: "От",
+    viewPlans: "Смотреть тарифы",
+    talkExpert: "Связаться с экспертом",
+    plansEyebrow: "Тарифы и пакеты",
+    plansTitle: "Выберите подходящий тариф.",
+    starter: "Базовый",
+    popular: "Популярный",
+    complete: "Максимум",
+    onceToggle: "Разово",
+    monthlyToggle: "12 платежей",
+    orderWa: "Заказать в WhatsApp",
+    stepsEyebrow: "Процесс",
+    stepsTitle: "Как мы работаем.",
+    faqTitle: "Частые вопросы",
+    otherTitle: "Другие услуги",
+    discover: "Подробнее",
+    guarantees: ["Макет за 48 часов", "100% права на код и файлы", "Прямая связь 7/7 в WhatsApp"],
+    liveExample: "Живой пример: pokenbowl.be",
+    compareTitle: "Подробное сравнение тарифов",
+    deliverablesEyebrow: "Что входит",
+    deliverablesTitle: "Что именно вы получаете.",
+  },
+};
+
 export const Route = createFileRoute("/services/$serviceId")({
   loader: ({ params }) => {
     const raw = params.serviceId.toLowerCase();
@@ -77,18 +216,10 @@ export const Route = createFileRoute("/services/$serviceId")({
   head: ({ loaderData }) => {
     const s = loaderData?.service;
     if (!s) return { meta: [{ title: "Service — XR Agency" }] };
-    const isSocial = s.id === "social";
-    const title = isSocial ? "Gestion des réseaux sociaux — XR Agency" : `${s.title.fr} — XR Agency`;
-    const description = isSocial
-      ? "Stratégie, création de contenus et animation des réseaux sociaux. Trois formules claires dès 349 €/mois."
-      : `${s.short.fr} — Tarifs, livrables et méthode XR Agency.`;
     return {
       meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
+        { title: `${s.title.fr} — XR Agency` },
+        { name: "description", content: s.short.fr },
       ],
       links: [{ rel: "canonical", href: "https://xragencyai.com/services/" + loaderData.canonicalId }],
     };
@@ -96,494 +227,440 @@ export const Route = createFileRoute("/services/$serviceId")({
   component: ServiceDetailPage,
 });
 
-function MobileServiceStickyBar({ serviceTitle, plansHref }: { serviceTitle: string; plansHref: string }) {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 360);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  if (!visible) return null;
-  const waHref = `${CONTACT.whatsapp}?text=${encodeURIComponent(
-    `Bonjour XR Agency, je suis intéressé par votre offre ${serviceTitle}. Pouvons-nous en discuter ?`,
-  )}`;
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5DDD0] bg-[#FAF8F5]/95 px-3 py-2.5 shadow-[0_-8px_24px_rgba(18,17,14,0.1)] backdrop-blur-xl md:hidden">
-      <div className="mx-auto flex max-w-md items-center gap-2">
-        <a
-          href={plansHref}
-          className="flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-[#12110E] bg-white px-3 text-[11px] font-bold uppercase tracking-wider text-[#12110E]"
-        >
-          Voir les formules
-        </a>
-        <a
-          href={waHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#12110E] px-3 text-[11px] font-bold uppercase tracking-wider text-white"
-        >
-          <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
-          WhatsApp direct
-        </a>
-      </div>
-    </div>
-  );
-}
-
 function ServiceDetailPage() {
   const { service } = Route.useLoaderData();
-  if (service.id === "social")
-    return (
-      <>
-        <SocialSalesPage />
-        <MobileServiceStickyBar serviceTitle={service.title.fr} plansHref="#offres-directes" />
-      </>
-    );
-  if (service.id === "websites")
-    return (
-      <>
-        <WebsitesStudioPage />
-        <MobileServiceStickyBar serviceTitle={service.title.fr} plansHref="#offres" />
-      </>
-    );
-  if (service.id === "maps")
-    return (
-      <>
-        <MapsDominationStudioPage />
-        <MobileServiceStickyBar serviceTitle={service.title.fr} plansHref="#offres" />
-      </>
-    );
-  if (service.id === "branding") return <BrandingStudioPage />;
-  if (service.id === "crm") return <CustomCrmShowcase />;
-  if (service.id === "ai" || service.id === "strategy") return <AiAndCustomSoftwareStudioPage />;
-  if (service.id === "robotics")
-    return (
-      <div className="min-h-screen overflow-x-hidden bg-[#FAF8F5] text-[#1A1815]">
-        <Nav />
-        <main>
-          <RoboticsShowcase />
-          <Contact />
-        </main>
-      </div>
-    );
-  return <GenericServiceDetailPage />;
+  return <AppleServiceView service={service} />;
 }
 
-function GenericServiceDetailPage() {
-  const { service } = Route.useLoaderData();
-  const { t, price, lang } = useLang();
-  const [selectedPlanIndex, setSelectedPlanIndex] = useState(
-    Math.max(0, service.plans.findIndex((p) => p.popular)),
-  );
-  const [installmentSelections, setInstallmentSelections] = useState<Record<number, boolean>>({});
+export function AppleServiceView({ service }: { service: (typeof SERVICES)[number] }) {
+  const { lang, t, price } = useLang();
+  const c = COPY[lang] ?? COPY.fr;
+  const [installmentMap, setInstallmentMap] = useState<Record<number, boolean>>({});
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [showSticky, setShowSticky] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowSticky(window.scrollY > 420);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [service.id]);
 
   useEffect(() => {
-    const onScroll = () => setShowSticky(window.scrollY > 620);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    document.title = `${t(service.title)} — XR Agency`;
+  }, [lang, service.title, t]);
 
+  const photo = (XR_PHOTOS as Record<string, string>)[service.id] ?? "/photos/websites.jpg";
   const isCustomMaps = service.id === "maps";
-  const planForWa = service.plans[selectedPlanIndex];
-  const planIsInstallmentWa =
-    service.id === "websites" &&
-    installmentSelections[selectedPlanIndex] === true &&
-    planForWa?.period === "once";
-
-  const waText = ({
-    fr: (title: string, plan: string, installment: boolean) => `Bonjour XR Agency, je suis intéressé par votre service "${title}" (forfait : "${plan}"${installment ? " en mensualités sur 12 mois" : ""}). Pouvons-nous échanger ?`,
-    en: (title: string, plan: string, installment: boolean) => `Hello XR Agency, I'm interested in your "${title}" service (plan: "${plan}"${installment ? ", payable monthly over 12 months" : ""}). Could we discuss it?`,
-    vi: (title: string, plan: string, installment: boolean) => `Xin chào XR Agency, tôi quan tâm đến dịch vụ "${title}" (gói: "${plan}"${installment ? ", thanh toán hàng tháng trong 12 tháng" : ""}). Chúng ta có thể trao đổi thêm không?`,
-    ar: (title: string, plan: string, installment: boolean) => `مرحبًا XR Agency، أنا مهتم بخدمة "${title}" (الباقة: "${plan}"${installment ? "، مع الدفع الشهري على مدى 12 شهرًا" : ""}). هل يمكننا مناقشة التفاصيل؟`,
-    ru: (title: string, plan: string, installment: boolean) => `Здравствуйте, XR Agency! Меня интересует услуга "${title}" (пакет: "${plan}"${installment ? ", с ежемесячной оплатой в течение 12 месяцев" : ""}). Можем обсудить детали?`,
-  } as const)[lang](t(service.title), planForWa ? t(planForWa.name) : "", planIsInstallmentWa);
-  const waPrefilled = encodeURIComponent(waText);
-  const waUrl = `${CONTACT.whatsapp}?text=${waPrefilled}`;
-  const faqItems = service.serviceFaqs?.length ? service.serviceFaqs : FAQ.slice(0, 4);
-  const steps = service.steps ?? [];
-
-  const copy = {
-    overview: {
-      fr: "Une page. Une expertise. Tout ce qu’il faut pour comprendre et agir.",
-      en: "One page. One expertise. Everything needed to understand and act.",
-      vi: "Một trang. Một chuyên môn. Mọi thứ cần để hiểu và hành động.",
-      ar: "صفحة واحدة. خبرة واحدة. كل ما يلزم للفهم واتخاذ الخطوة التالية.",
-      ru: "Одна страница. Одна экспертиза. Всё необходимое для решения.",
-    },
-    included: {
-      fr: "Ce que vous obtenez",
-      en: "What you get",
-      vi: "Bạn nhận được gì",
-      ar: "ما تحصل عليه",
-      ru: "Что вы получаете",
-    },
-    process: {
-      fr: "Comment on le fait",
-      en: "How we do it",
-      vi: "Cách chúng tôi thực hiện",
-      ar: "كيف ننفذ",
-      ru: "Как мы работаем",
-    },
-    pricing: {
-      fr: "Choisir la bonne formule",
-      en: "Choose the right plan",
-      vi: "Chọn gói phù hợp",
-      ar: "اختر الباقة المناسبة",
-      ru: "Выберите подходящий пакет",
-    },
-    pricingLead: {
-      fr: "Les prix et le périmètre restent exactement ceux de votre offre officielle. Choisissez une formule pour la commander ou nous écrire directement.",
-      en: "Pricing and scope stay exactly as in the official offer. Select a plan to order or contact us directly.",
-      vi: "Giá và phạm vi giữ nguyên theo gói chính thức. Chọn gói để đặt hoặc liên hệ trực tiếp.",
-      ar: "تبقى الأسعار والنطاق كما هو في العرض الرسمي. اختر باقة للطلب أو تواصل معنا مباشرة.",
-      ru: "Цены и состав полностью соответствуют официальному предложению. Выберите пакет для заказа или связи.",
-    },
-    faq: {
-      fr: "Questions essentielles",
-      en: "Essential questions",
-      vi: "Câu hỏi quan trọng",
-      ar: "الأسئلة الأساسية",
-      ru: "Главные вопросы",
-    },
-  };
+  const waUrl = `${CONTACT.whatsapp}?text=${encodeURIComponent(`XR Agency — ${t(service.title)}`)}`;
+  const faqItems = service.serviceFaqs?.length ? service.serviceFaqs.slice(0, 4) : FAQ.slice(0, 4);
+  const steps = service.steps?.length
+    ? service.steps.slice(0, 3)
+    : [
+        {
+          num: "01",
+          title: { fr: "Échange 15 min", en: "15-min Scoping", vi: "Trao đổi 15 phút", ar: "جلسة 15 دقيقة", ru: "Созвон 15 мин" },
+          desc: { fr: "Nous écoutons votre besoin et validons la formule la plus adaptée.", en: "We review your goals and confirm the best-fit plan.", vi: "Lắng nghe nhu cầu và chọn gói tối ưu nhất.", ar: "نراجع أهدافك ونحدد الباقة الأنسب.", ru: "Изучаем задачу и подбираем тариф." },
+        },
+        {
+          num: "02",
+          title: { fr: "Création & validation", en: "Design & Review", vi: "Thiết kế & Duyệt", ar: "التصميم والمراجعة", ru: "Разработка и макет" },
+          desc: { fr: "Maquette claire soumise à votre validation avant mise en ligne.", en: "Clear mockup presented for your approval before launch.", vi: "Gửi bản mẫu duyệt rõ ràng trước khi triển khai.", ar: "تقديم نموذج واضح للموافقة قبل الإطلاق.", ru: "Согласуем макет до запуска." },
+        },
+        {
+          num: "03",
+          title: { fr: "Livraison clé en main", en: "Turnkey Launch", vi: "Bàn giao trọn gói", ar: "إطلاق متكامل", ru: "Запуск под ключ" },
+          desc: { fr: "Mise en production, transmission complète des accès et suivi.", en: "Production launch, full ownership handover and ongoing support.", vi: "Đưa vào vận hành, bàn giao toàn quyền và hỗ trợ.", ar: "الإطلاق وتسليم كامل الصلاحيات والمتابعة.", ru: "Запуск, передача всех прав и поддержка." },
+        },
+      ];
+  const others = ORDERED_SERVICES.filter((o) => o.id !== service.id).slice(0, 4);
 
   return (
-    <div dir={lang === "ar" ? "rtl" : "ltr"} className="min-h-screen overflow-x-hidden bg-[#F7F4EE] text-[#171613]">
+    <div dir={lang === "ar" ? "rtl" : "ltr"} className="min-h-screen overflow-x-hidden bg-[#f8f6f0] text-[#101114]">
       <Nav />
 
-      <main className="pt-28">
-        <div className="mx-auto max-w-[1540px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b xr-line py-4">
-            <Link to="/services" className="label-mono inline-flex items-center gap-2 xr-muted hover:xr-accent">
-              <ArrowLeft className="h-3.5 w-3.5" />
-              {t({ fr: "Tous les services", en: "All services", vi: "Tất cả dịch vụ", ar: "كل الخدمات", ru: "Все услуги" })}
+      <main className="pt-24 sm:pt-28">
+        {/* ── 1. EDITORIAL HERO HARMONIZED WITH LIVE XR AGENCY AESTHETIC ── */}
+        <section className="border-b border-black/[0.08] bg-[#f8f6f0] py-12 sm:py-20">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 text-xs font-medium text-[#666670] transition hover:text-[#101114]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
+              <span>{c.back}</span>
             </Link>
-            <div className="label-mono flex items-center gap-2 text-[7px] xr-muted-2">
-              <Link to="/" className="hover:xr-accent">{t({ fr: "Accueil", en: "Home", vi: "Trang chủ", ar: "الرئيسية", ru: "Главная" })}</Link>
-              <span>/</span>
-              <span>{t(service.title)}</span>
-            </div>
-          </div>
-        </div>
 
-        <section className="xr-section relative overflow-hidden border-b xr-line py-12 sm:py-16 lg:py-24">
-          <div className="mx-auto max-w-[1540px] px-5 sm:px-8 lg:px-12">
-            <div className="grid items-center gap-10 lg:grid-cols-[.83fr_1.17fr] lg:gap-16">
-              <div>
-                <Reveal>
-                  <div className="flex items-center gap-3">
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--xr-ink)] text-[var(--xr-bg)]">
-                      <span className="label-mono text-[7px]">{service.num}</span>
-                    </span>
-                    <span className="label-mono text-[7px] tracking-[.24em] xr-muted-2">XR AGENCY / SERVICE</span>
-                  </div>
-                </Reveal>
-                <Reveal delay={80}>
-                  <h1 className="display-serif mt-7 max-w-4xl text-[clamp(3.2rem,7vw,7.4rem)] leading-[.78] tracking-[-.07em]">
-                    {t(service.title)}
-                  </h1>
-                </Reveal>
-                <Reveal delay={140}>
-                  <p className="mt-7 max-w-2xl text-base leading-7 xr-muted sm:text-lg">{t(service.description)}</p>
-                </Reveal>
-                <Reveal delay={200}>
-                  <div className="mt-7 flex flex-wrap gap-2">
-                    {service.highlights.slice(0, 4).map((h, i) => (
-                      <span key={i} className="rounded-full border xr-line bg-[var(--xr-surface)] px-3 py-2 label-mono text-[7px] xr-muted">
-                        {t(h)}
-                      </span>
-                    ))}
-                  </div>
-                </Reveal>
-                <Reveal delay={260}>
-                  <div className="mt-9 flex flex-wrap gap-3">
-                    <EmberButton href="#plans">{t(UI.explorePacks)}</EmberButton>
-                    <EmberButton href={`/?service=${service.id}#quote`} variant="outline">
-                      {t({ fr: "Composer mon projet", en: "Build my project", vi: "Tạo dự án", ar: "تكوين مشروعي", ru: "Собрать проект" })}
-                    </EmberButton>
-                  </div>
-                </Reveal>
-                <Reveal delay={320}>
-                  <div className="mt-9 flex items-end gap-6 border-t xr-line pt-5">
-                    <div>
-                      <span className="label-mono text-[6px] xr-muted-2">{t({ fr: "À PARTIR DE", en: "FROM", vi: "TỪ", ar: "ابتداءً من", ru: "ОТ" })}</span>
-                      <p className="display-serif mt-1 text-4xl sm:text-5xl">{isCustomMaps ? "999 €" : price(service.fromEur)}</p>
-                    </div>
-                    <span className="label-mono pb-1 text-[7px] xr-muted-2">
-                      {isCustomMaps ? t({ fr: "/ AN", en: "/ YEAR", vi: "/ NĂM", ar: "/ سنة", ru: "/ ГОД" }) : t(PERIOD_LABEL[service.fromPeriod])}
-                    </span>
-                  </div>
-                </Reveal>
-              </div>
-
-              <Reveal delay={100}>
-                <Parallax speed={-0.035}>
-                  <ServiceIllustration service={service.id} title={t(service.title)} />
-                </Parallax>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-b border-white/[0.06] py-14 sm:py-20">
-          <div className="mx-auto max-w-[1540px] px-5 sm:px-8 lg:px-12">
-            <div className="grid gap-10 lg:grid-cols-[.72fr_1.28fr] lg:items-start">
-              <Reveal>
-                <p className="label-mono text-[7px] tracking-[.24em] xr-accent">01 / ESSENTIAL</p>
-                <h2 className="display-serif mt-4 max-w-xl text-4xl leading-[.9] sm:text-6xl">
-                  {t({ fr: "Ce que ce service change concrètement.", en: "What this service changes.", vi: "Dịch vụ này thay đổi điều gì.", ar: "ما الذي يغيّره هذا الخِيار.", ru: "Что меняет эта услуга." })}
-                </h2>
-                <p className="mt-5 max-w-md text-sm leading-6 xr-muted">
-                  {t({ fr: "Pas de répétition : trois points essentiels pour comprendre la valeur de la prestation.", en: "No repetition: three essential points to understand the value of the service.", vi: "Không lặp lại: ba điểm chính để hiểu giá trị dịch vụ.", ar: "بدون تكرار: ثلاث نقاط أساسية لفهم قيمة الخدمة.", ru: "Без повторов: три ключевых пункта, чтобы понять ценность услуги." })}
+            <div className="mt-8 grid items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-8 bg-[#b6925c]" />
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8f6e3c]">
+                    XR Agency
+                  </span>
+                </div>
+                <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-[#101114] sm:text-5xl lg:text-[3.4rem]">
+                  {t(service.title)}
+                </h1>
+                <p className="mt-4 text-base leading-relaxed text-[#55555d] sm:text-lg">
+                  {t(service.description) || t(service.short)}
                 </p>
-              </Reveal>
 
-              <div className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
-                {service.highlights.slice(0, 3).map((item, i) => (
-                  <Reveal key={i} delay={i * 80}>
-                    <article className="group grid gap-5 py-7 sm:grid-cols-[72px_1fr] sm:items-start sm:py-8">
-                      <span className="label-mono text-[8px] xr-muted-2">0{i + 1}</span>
-                      <div className="flex items-start justify-between gap-6">
-                        <h3 className="display-serif max-w-2xl text-2xl leading-tight sm:text-3xl">{t(item)}</h3>
-                        <ArrowRight className="mt-1 h-4 w-4 shrink-0 opacity-35 transition-transform duration-300 group-hover:translate-x-1" />
+                <div className="mt-7 flex flex-wrap items-baseline gap-2.5">
+                  <span className="text-sm text-[#666670]">{c.from}</span>
+                  <span className="font-display text-4xl font-semibold tracking-tight text-[#101114]">
+                    {price(service.fromEur)}
+                  </span>
+                  <span className="text-sm font-medium text-[#666670]">
+                    {t(PERIOD_LABEL[service.fromPeriod])}
+                  </span>
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <a
+                    href="#formules"
+                    className="inline-flex h-12 items-center gap-2 rounded-full bg-[#101114] px-7 text-sm font-medium text-white shadow-md transition hover:-translate-y-0.5 hover:bg-black/85"
+                  >
+                    <span>{c.viewPlans}</span>
+                    <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                  </a>
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center gap-2 rounded-full border border-black/15 bg-white px-6 text-sm font-medium text-[#101114] transition hover:border-[#b6925c] hover:bg-white/80"
+                  >
+                    <MessageCircle className="h-4 w-4 text-[#8f6e3c]" />
+                    <span>{c.talkExpert}</span>
+                  </a>
+                </div>
+
+                {service.id === "websites" && (
+                  <a
+                    href="https://pokenbowl.be"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#666670] underline underline-offset-4 hover:text-[#101114]"
+                  >
+                    <span>{c.liveExample}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+
+                <div className="mt-7 grid gap-2.5 border-t border-black/[0.08] pt-5 sm:grid-cols-3">
+                  {c.guarantees.map((g, gi) => {
+                    const Icon = gi === 0 ? Clock : gi === 1 ? ShieldCheck : Sparkles;
+                    return (
+                      <div key={g} className="flex items-center gap-2 text-xs font-medium text-[#55555d]">
+                        <Icon className="h-3.5 w-3.5 shrink-0 text-[#8f6e3c]" />
+                        <span>{g}</span>
                       </div>
-                    </article>
-                  </Reveal>
-                ))}
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 100% Unobstructed Real Photograph */}
+              <div className="lg:col-span-6">
+                <div className="aspect-[16/11] w-full overflow-hidden rounded-[24px] border border-black/[0.08] bg-[#eeebe3] shadow-[0_24px_60px_-24px_rgba(16,17,20,0.22)]">
+                  <img
+                    src={photo}
+                    alt={t(service.title)}
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {service.id === "maps" ? (
-          <section className="border-b xr-line py-12 sm:py-16 lg:py-20">
-            <div className="mx-auto max-w-[1540px] px-5 sm:px-8 lg:px-12">
-              <Reveal>
-                <div className="mb-6 flex items-center gap-3">
-                  <ShieldCheck className="h-4 w-4" />
-                  <span className="label-mono text-[7px] tracking-[.2em]">GOOGLE MAPS / REAL SEARCH</span>
-                </div>
-              </Reveal>
-              <MapsSimulator />
-            </div>
-          </section>
-        ) : null}
-
-        {service.id === "social" ? (
-          <SocialSimulator />
-        ) : null}
-
-        {steps.length > 0 ? (
-          <section className="border-b xr-line py-14 sm:py-18 lg:py-24">
-            <div className="mx-auto max-w-[1540px] px-5 sm:px-8 lg:px-12">
-              <Reveal>
-                <p className="label-mono text-[7px] tracking-[.24em] xr-accent">02 / PROCESS</p>
-                <h2 className="display-serif mt-3 text-4xl sm:text-6xl">{t(copy.process)}</h2>
-              </Reveal>
-              <div className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-                {steps.slice(0, 4).map((step, i) => (
-                  <Reveal key={step.num} delay={i * 70}>
-                    <article className="relative h-full rounded-[1.6rem] border xr-line bg-[var(--xr-surface)] p-5 sm:p-6">
-                      <div className="flex items-center justify-between">
-                        <span className="label-mono grid h-8 w-8 place-items-center rounded-full border xr-line">{step.num}</span>
-                        {i < steps.length - 1 ? <ArrowRight className="hidden h-4 w-4 xr-muted-2 lg:block" /> : <Sparkles className="h-4 w-4" />}
-                      </div>
-                      <h3 className="display-serif mt-8 text-2xl">{t(step.title)}</h3>
-                      <p className="mt-3 text-sm leading-6 xr-muted">{t(step.desc)}</p>
-                    </article>
-                  </Reveal>
+        {/* ── 1B. CONCRETE DELIVERABLES BENTO ── */}
+        {service.deliverables && service.deliverables.length > 0 && (
+          <section className="border-b border-black/[0.08] bg-white py-14 sm:py-20">
+            <div className="mx-auto max-w-6xl px-5 sm:px-8">
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-[#b6925c]" />
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8f6e3c]">
+                  {c.deliverablesEyebrow}
+                </p>
+              </div>
+              <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.02em] text-[#101114] sm:text-4xl">
+                {c.deliverablesTitle}
+              </h2>
+              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {service.deliverables.slice(0, 6).map((deliv, di) => (
+                  <div
+                    key={di}
+                    className="rounded-2xl border border-black/[0.08] bg-[#f8f6f0] p-6 transition hover:border-[#c5a880]/60 hover:bg-white hover:shadow-sm"
+                  >
+                    <span className="font-mono text-xs font-semibold text-[#8f6e3c]">
+                      0{di + 1}
+                    </span>
+                    <h3 className="mt-2.5 font-display text-lg font-semibold text-[#101114]">
+                      {t(deliv.title)}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#55555d]">
+                      {t(deliv.desc)}
+                    </p>
+                  </div>
                 ))}
               </div>
             </div>
           </section>
-        ) : null}
+        )}
 
-        <section id="plans" className="border-b xr-line py-14 sm:py-18 lg:py-24">
-          <div className="mx-auto max-w-[1540px] px-5 sm:px-8 lg:px-12">
-            <Reveal>
-              <div className="grid gap-5 lg:grid-cols-[.72fr_1.28fr] lg:items-end">
-                <div>
-                  <p className="label-mono text-[7px] tracking-[.24em] xr-accent">03 / PRICING</p>
-                  <h2 className="display-serif mt-3 text-4xl leading-[.85] sm:text-6xl">{t(copy.pricing)}</h2>
-                </div>
-                <p className="max-w-2xl text-sm leading-6 xr-muted lg:justify-self-end">{t(copy.pricingLead)}</p>
-              </div>
-            </Reveal>
+        {/* ── 2. CLEAN 3-PLAN PRICING GRID ── */}
+        <section id="formules" className="border-b border-black/[0.08] bg-[#eeebe3]/65 py-16 sm:py-24 scroll-mt-20">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-8 bg-[#b6925c]" />
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8f6e3c]">
+                {c.plansEyebrow}
+              </p>
+            </div>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.02em] text-[#101114] sm:text-5xl">
+              {c.plansTitle}
+            </h2>
 
-            <div className="mt-10 grid gap-4 lg:grid-cols-3">
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
               {service.plans.map((p, i) => {
-                const isSelected = selectedPlanIndex === i;
-                const isInst = installmentSelections[i] ?? false;
-                const planIsInstallment = service.id === "websites" && isInst && p.period === "once";
-                const displayPrice = planIsInstallment ? Math.round((p.eur * 1.4) / 12) : p.eur;
-                const displayPeriod = (planIsInstallment ? "month" : p.period) as "once" | "month" | "year";
-                const planWaText: Record<string, string> = {
-                  fr: `Bonjour XR Agency, je souhaite commander la formule "${t(p.name)}" du service "${t(service.title)}" (${isCustomMaps ? "Sur mesure" : price(displayPrice)}${planIsInstallment ? " / mois sur 12 mois" : ""}). Comment démarrer ?`,
-                  en: `Hello XR Agency, I would like to order the "${t(p.name)}" plan for "${t(service.title)}" (${isCustomMaps ? "Custom" : price(displayPrice)}${planIsInstallment ? " / month over 12 months" : ""}). How do we start?`,
-                  vi: `Xin chào XR Agency, tôi muốn đặt gói "${t(p.name)}" của dịch vụ "${t(service.title)}" (${isCustomMaps ? "Theo yêu cầu" : price(displayPrice)}${planIsInstallment ? " / tháng trong 12 tháng" : ""}). Bắt đầu như thế nào?`,
-                  ar: `مرحبا XR Agency، أود طلب باقة "${t(p.name)}" لخدمة "${t(service.title)}" (${isCustomMaps ? "مخصصة" : price(displayPrice)}${planIsInstallment ? " / شهرياً على 12 شهراً" : ""}). كيف نبدأ؟`,
-                  ru: `Здравствуйте XR Agency, я хочу заказать тариф "${t(p.name)}" для услуги "${t(service.title)}" (${isCustomMaps ? "Индивидуально" : price(displayPrice)}${planIsInstallment ? " / мес на 12 месяцев" : ""}). С чего начать?`,
-                };
-                const planWaMessage = encodeURIComponent(planWaText[lang] ?? planWaText.fr);
-                const planWaUrl = CONTACT.whatsapp + "?text=" + planWaMessage;
+                const isInst = installmentMap[i] ?? false;
+                const useInstallment = service.id === "websites" && isInst && p.period === "once";
+                const displayPrice = useInstallment ? Math.round((p.eur * 1.4) / 12) : p.eur;
+                const displayPeriod = (useInstallment ? "month" : p.period) as "once" | "month" | "year";
+                const planWa = `${CONTACT.whatsapp}?text=${encodeURIComponent(
+                  `${t(service.title)} — ${t(p.name)} (${price(displayPrice)} ${t(PERIOD_LABEL[displayPeriod])})`,
+                )}`;
 
                 return (
-                  <Reveal key={i} delay={i * 70}>
-                    <article
-                      onClick={() => setSelectedPlanIndex(i)}
-                      className={cn(
-                        "group flex h-full cursor-pointer flex-col rounded-[1.8rem] border p-6 transition-all duration-300 sm:p-7",
-                        isSelected
-                          ? "border-2 border-[#12110E] bg-white text-[#12110E] shadow-xl ring-1 ring-black/5"
-                          : "border border-[#E5E5E0] bg-[#FAF9F5] text-[#12110E] hover:-translate-y-1 hover:border-[#12110E]",
+                  <article
+                    key={i}
+                    className={cn(
+                      "flex flex-col justify-between rounded-[24px] border p-7 transition duration-300",
+                      p.popular
+                        ? "border-[#c5a880]/60 bg-[#111215] text-white shadow-[0_24px_60px_-20px_rgba(16,17,20,0.38)]"
+                        : "border-black/[0.08] bg-white text-[#101114] shadow-[0_10px_30px_-20px_rgba(16,17,20,0.14)] hover:border-[#c5a880]/50",
+                    )}
+                  >
+                    <div>
+                      <span
+                        className={cn(
+                          "inline-block rounded-full px-3 py-1 text-xs font-medium",
+                          p.popular ? "bg-[#c5a880]/20 text-[#e5cba4]" : "bg-[#f8f6f0] text-[#666670]",
+                        )}
+                      >
+                        {p.popular ? c.popular : i === 0 ? c.starter : c.complete}
+                      </span>
+
+                      <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight">{t(p.name)}</h3>
+                      {p.audience && (
+                        <p className={cn("mt-2 text-sm leading-relaxed", p.popular ? "text-white/75" : "text-[#55555d]")}>
+                          {t(p.audience)}
+                        </p>
                       )}
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#52504A]">
-                          {String(i + 1).padStart(2, "0")} / {String(service.plans.length).padStart(2, "0")}
-                        </span>
-                        {p.popular ? (
-                          <span className="rounded-full bg-[#12110E] px-3 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-white">
-                            {t(UI.popular)}
-                          </span>
-                        ) : null}
-                      </div>
 
-                      <h3 className="display-serif mt-7 text-3xl leading-none sm:text-4xl text-[#12110E]">{t(p.name)}</h3>
-                      <p className="mt-3 text-xs leading-5 text-[#52504A]">
-                        {p.audience ? t(p.audience) : t({ fr: "Formule définie par les éléments inclus.", en: "Plan defined by the items included.", vi: "Gói được xác định bởi các hạng mục.", ar: "باقة محددة بالعناصر المشمولة.", ru: "Состав пакета определён включёнными элементами." })}
-                      </p>
-
-                      <div className="mt-7 border-y border-[#EBEBE6] py-5">
-                        {service.id === "websites" && p.period === "once" ? (
-                          <div className="mb-4 flex rounded-xl border border-[#D5D5CF] bg-[#F5F5F0] p-1 shadow-inner">
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setInstallmentSelections((prev) => ({ ...prev, [i]: false }));
-                              }}
-                              className={cn("flex-1 rounded-lg py-2 text-[9px] font-semibold uppercase tracking-[.12em]", !isInst ? "bg-[#12110E] text-white shadow-sm" : "text-[#52504A]")}
-                            >
-                              {t({ fr: "Comptant", en: "One-off", vi: "Một lần", ar: "دفعة واحدة", ru: "Разово" })}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setInstallmentSelections((prev) => ({ ...prev, [i]: true }));
-                              }}
-                              className={cn("flex-1 rounded-lg py-2 text-[9px] font-semibold uppercase tracking-[.12em]", isInst ? "bg-[#12110E] text-white shadow-sm" : "text-[#52504A]")}
-                            >
-                              {t({ fr: "Mensualités", en: "Monthly", vi: "Hàng tháng", ar: "أقساط شهرية", ru: "В рассрочку" })}
-                            </button>
-                          </div>
-                        ) : null}
-
-                        <div className="flex items-end gap-2">
-                          <span className="display-serif text-5xl text-[#12110E]">{price(displayPrice)}</span>
-                          <span className="label-mono pb-1 text-[8px] text-[#52504A]">
-                            {isCustomMaps
-                              ? t({ fr: "à partir de 999 € / an", en: "from €999 / year", vi: "từ 999 € / năm", ar: "ابتداءً من 999 € / سنة", ru: "от 999 € / год" })
-                              : t(PERIOD_LABEL[displayPeriod])}
-                          </span>
+                      {service.id === "websites" && p.period === "once" && (
+                        <div
+                          className={cn(
+                            "mt-5 flex rounded-full border p-1",
+                            p.popular ? "border-white/20 bg-white/10" : "border-black/10 bg-[#f8f6f0]",
+                          )}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setInstallmentMap((m) => ({ ...m, [i]: false }))}
+                            className={cn(
+                              "flex-1 cursor-pointer rounded-full py-1.5 text-xs font-medium transition",
+                              !isInst
+                                ? p.popular
+                                  ? "bg-[#c5a880] text-[#111215]"
+                                  : "bg-[#111215] text-white"
+                                : p.popular
+                                  ? "text-white/70"
+                                  : "text-[#666670]",
+                            )}
+                          >
+                            {c.onceToggle}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setInstallmentMap((m) => ({ ...m, [i]: true }))}
+                            className={cn(
+                              "flex-1 cursor-pointer rounded-full py-1.5 text-xs font-medium transition",
+                              isInst
+                                ? p.popular
+                                  ? "bg-[#c5a880] text-[#111215]"
+                                  : "bg-[#111215] text-white"
+                                : p.popular
+                                  ? "text-white/70"
+                                  : "text-[#666670]",
+                            )}
+                          >
+                            {c.monthlyToggle}
+                          </button>
                         </div>
-                        {planIsInstallment ? (
-                          <p className="mt-2 text-[11px] leading-4 text-[#52504A]">
-                            {t({ fr: "Mensualités calculées sur 12 mois.", en: "Monthly instalments calculated over 12 months.", vi: "Thanh toán hàng tháng tính trên 12 tháng.", ar: "أقساط شهرية على 12 شهراً.", ru: "Ежемесячный платёж рассчитан на 12 месяцев." })}
-                          </p>
-                        ) : null}
+                      )}
+
+                      <div
+                        className={cn(
+                          "my-6 border-y py-4",
+                          p.popular ? "border-white/15" : "border-black/[0.08]",
+                        )}
+                      >
+                        <span className="font-display text-4xl font-semibold tracking-tight">
+                          {price(displayPrice)}
+                        </span>
+                        <span className={cn("ml-2 text-sm", p.popular ? "text-white/70" : "text-[#666670]")}>
+                          {t(PERIOD_LABEL[displayPeriod])}
+                        </span>
                       </div>
 
-                      <ul className="mt-5 space-y-3">
-                        {(p.features ?? []).map((feature, k) => (
-                          <li key={k} className="flex items-start gap-3 text-sm leading-5 text-[#2B2925]">
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#A67C40]" />
-                            <span>{t(feature)}</span>
+                      <ul className="space-y-3 text-sm">
+                        {p.features.slice(0, 6).map((feat, fi) => (
+                          <li key={fi} className="flex items-start gap-2.5">
+                            <Check className={cn("mt-0.5 h-4 w-4 shrink-0", p.popular ? "text-[#c5a880]" : "text-[#8f6e3c]")} />
+                            <span className={p.popular ? "text-white/90" : "text-[#3A3A3C]"}>
+                              {t(feat)}
+                            </span>
                           </li>
                         ))}
                       </ul>
+                    </div>
 
-                      <div className="mt-8">
-                        {p.isQuoteOnly ? (
-                          <a
-                            href={planWaUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#12110E] px-5 py-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#2B2925]"
-                          >
-                            <MessageCircle className="h-4 w-4 text-[#A67C40]" />
-                            {t({ fr: "Cadrer mon projet sur devis", en: "Scope my project on quote", vi: "Tư vấn báo giá dự án", ar: "تحديد نطاق المشروع بعرض سعر", ru: "Обсудить проект по смете" })}
-                          </a>
-                        ) : !isCustomMaps ? (
-                          <AddToCartBtn
-                            item={{
-                              serviceId: service.id,
-                              serviceName: t(service.title),
-                              planName: t(p.name) + (planIsInstallment ? " (12 mois)" : ""),
-                              priceEur: displayPrice,
-                              period: displayPeriod,
-                              periodLabel: t(PERIOD_LABEL[displayPeriod]),
-                            }}
-                            popular={p.popular}
-                          />
-                        ) : null}
-                        {!p.isQuoteOnly && (
-                          <a
-                            href={planWaUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-[#D5D5CF] bg-white py-3 text-xs font-semibold text-[#12110E] transition hover:border-[#12110E] hover:bg-[#F5F5F0]"
-                          >
-                            <MessageCircle className="h-3.5 w-3.5 text-[#A67C40]" />
-                            {t({ fr: "Parler de cette formule", en: "Discuss this plan", vi: "Trao đổi về gói này", ar: "ناقش هذه الباقة", ru: "Обсудить пакет" })}
-                          </a>
+                    <div className="mt-8 space-y-2.5">
+                      {!isCustomMaps && !p.isQuoteOnly && (
+                        <AddToCartBtn
+                          item={{
+                            id: `${service.id}-${i}${useInstallment ? "-monthly" : ""}`,
+                            serviceId: service.id,
+                            serviceName: t(service.title),
+                            planName: t(p.name),
+                            priceEur: displayPrice,
+                            period: displayPeriod,
+                            periodLabel: t(PERIOD_LABEL[displayPeriod]),
+                          }}
+                          className={cn(
+                            "w-full justify-center rounded-full py-3.5 text-sm font-medium",
+                            p.popular
+                              ? "bg-[#c5a880] text-[#111215] hover:bg-[#d8be98]"
+                              : "bg-[#111215] text-white hover:bg-black/85",
+                          )}
+                        />
+                      )}
+                      <a
+                        href={planWa}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          "inline-flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-medium transition",
+                          isCustomMaps || p.isQuoteOnly
+                            ? p.popular
+                              ? "bg-[#c5a880] text-[#111215] hover:bg-[#d8be98]"
+                              : "bg-[#111215] text-white hover:bg-black/85"
+                            : p.popular
+                              ? "border border-white/25 text-white hover:bg-white/10"
+                              : "border border-black/15 text-[#101114] hover:border-[#b6925c]",
                         )}
-                      </div>
-                    </article>
-                  </Reveal>
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        <span>{c.orderWa}</span>
+                      </a>
+                    </div>
+                  </article>
                 );
               })}
+            </div>
+
+            {SERVICE_COMPARISON[service.id] && (
+              <div className="mt-12 overflow-x-auto rounded-[24px] border border-black/[0.08] bg-white p-6 shadow-[0_12px_36px_-22px_rgba(16,17,20,0.14)] sm:p-8">
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-[#101114]">
+                  {c.compareTitle}
+                </h3>
+                <table className="mt-6 w-full min-w-[540px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-black/[0.08] text-xs font-semibold uppercase tracking-wider text-[#666670]">
+                      <th className="py-3 pr-4"></th>
+                      {service.plans.map((pl, pi) => (
+                        <th key={pi} className="px-3 py-3 text-center text-[#101114]">
+                          {t(pl.name)} ({price(pl.eur)})
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-black/[0.06]">
+                    {SERVICE_COMPARISON[service.id].map((row, rowIdx) => (
+                      <tr key={rowIdx}>
+                        <td className="py-3.5 pr-4 text-xs font-medium text-[#101114] sm:text-sm">
+                          {t(row.label)}
+                        </td>
+                        {[row.p1, row.p2, row.p3].map((included, ci) => (
+                          <td key={ci} className="px-3 py-3.5 text-center">
+                            {included ? (
+                              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#111215] text-[#e5cba4]">
+                                <Check className="h-3.5 w-3.5" />
+                              </span>
+                            ) : (
+                              <span className="inline-flex h-6 w-6 items-center justify-center text-black/20">
+                                <Minus className="h-4 w-4" />
+                              </span>
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* ── 3. 3 CLEAN STEPS ── */}
+        <section className="border-b border-black/[0.08] bg-[#f8f6f0] py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-8 bg-[#b6925c]" />
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8f6e3c]">
+                {c.stepsEyebrow}
+              </p>
+            </div>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.02em] text-[#101114] sm:text-4xl">
+              {c.stepsTitle}
+            </h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {steps.map((st, idx) => (
+                <div key={idx} className="rounded-2xl border border-black/[0.08] bg-white p-6 shadow-[0_8px_24px_-18px_rgba(16,17,20,0.12)]">
+                  <span className="font-mono text-xs font-semibold text-[#8f6e3c]">0{idx + 1}</span>
+                  <h3 className="mt-3 font-display text-xl font-semibold text-[#101114]">{t(st.title)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#55555d]">{t(st.desc)}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="border-b xr-line py-14 sm:py-18 lg:py-24">
-          <div className="mx-auto max-w-[1120px] px-5 sm:px-8 lg:px-12">
-            <Reveal>
-              <div className="flex items-end justify-between gap-6">
-                <div>
-                  <p className="label-mono text-[7px] tracking-[.24em] xr-accent">04 / FAQ</p>
-                  <h2 className="display-serif mt-3 text-4xl sm:text-6xl">{t(copy.faq)}</h2>
-                </div>
-                <span className="hidden label-mono text-[7px] xr-muted-2 sm:block">{String(faqItems.length).padStart(2, "0")} {t({ fr: "QUESTIONS", en: "QUESTIONS", vi: "CÂU HỎI", ar: "أسئلة", ru: "ВОПРОСОВ" })}</span>
-              </div>
-            </Reveal>
-
-            <div className="mt-8 border-t xr-line">
-              {faqItems.map((item, i) => {
-                const active = openFaq === i;
+        {/* ── 4. FAQ ── */}
+        <section className="border-b border-black/[0.08] bg-[#eeebe3]/65 py-16">
+          <div className="mx-auto max-w-4xl px-5 sm:px-8">
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.02em] text-[#101114]">{c.faqTitle}</h2>
+            <div className="mt-6 divide-y divide-black/[0.08] border-y border-black/[0.08]">
+              {faqItems.map((item, idx) => {
+                const open = openFaq === idx;
                 return (
-                  <div key={i} className="border-b xr-line">
-                    <button type="button" onClick={() => setOpenFaq(active ? null : i)} className="flex w-full items-start justify-between gap-5 py-6 text-left">
-                      <div className="flex items-start gap-4">
-                        <span className="label-mono mt-1 text-[7px] xr-muted-2">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="display-serif text-xl sm:text-2xl">{t(item.q)}</span>
-                      </div>
-                      <Plus className={cn("mt-1 h-5 w-5 shrink-0 transition-transform duration-300", active && "rotate-45")} />
+                  <div key={idx} className="py-4">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(open ? null : idx)}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
+                    >
+                      <span className="text-base font-medium text-[#101114]">{t(item.q)}</span>
+                      <ChevronDown className={cn("h-5 w-5 shrink-0 text-[#8f6e3c] transition-transform", open && "rotate-180")} />
                     </button>
-                    <div className="grid transition-all duration-500" style={{ gridTemplateRows: active ? "1fr" : "0fr" }}>
-                      <div className="overflow-hidden">
-                        <p className="max-w-3xl pb-7 pl-9 text-sm leading-6 xr-muted">{t(item.a)}</p>
-                      </div>
-                    </div>
+                    {open && <p className="mt-2.5 text-sm leading-relaxed text-[#55555d]">{t(item.a)}</p>}
                   </div>
                 );
               })}
@@ -591,22 +668,76 @@ function GenericServiceDetailPage() {
           </div>
         </section>
 
-        <Contact />
-
-        {showSticky ? (
-          <div className="fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border xr-line bg-[var(--xr-surface-strong)] px-3 py-2 shadow-[var(--xr-shadow)] backdrop-blur-xl sm:bottom-7 sm:gap-3 sm:px-4">
-            <span className="hidden label-mono text-[7px] xr-muted-2 sm:block">
-              {t(service.title)} · {price(service.fromEur)}
-            </span>
-            <a href="#plans" className="rounded-full bg-[var(--xr-ink)] px-4 py-2 label-mono text-[7px] font-semibold text-[var(--xr-bg)]">
-              {t({ fr: "Voir les formules", en: "View plans", vi: "Xem các gói", ar: "عرض الباقات", ru: "Смотреть пакеты" })}
-            </a>
-            <a href={waUrl} target="_blank" rel="noreferrer" className="rounded-full border xr-line px-4 py-2 label-mono text-[7px] xr-muted">
-              WhatsApp
-            </a>
+        {/* ── 5. OTHER SERVICES ── */}
+        <section className="bg-[#f8f6f0] py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-[#101114] sm:text-3xl">
+              {c.otherTitle}
+            </h2>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {others.map((o) => {
+                const s = SERVICES.find((x) => x.id === o.id);
+                if (!s) return null;
+                const thumb = (XR_PHOTOS as Record<string, string>)[o.id] ?? "/photos/websites.jpg";
+                return (
+                  <Link
+                    key={o.id}
+                    to={o.href as any}
+                    className="group overflow-hidden rounded-2xl border border-black/[0.08] bg-white transition hover:-translate-y-1 hover:border-[#c5a880]/60 hover:shadow-md"
+                  >
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#eeebe3]">
+                      <img src={thumb} alt={t(s.title)} loading="lazy" className="h-full w-full object-cover" />
+                    </div>
+                    <div className="p-4">
+                      <p className="text-xs font-medium text-[#8f6e3c]">
+                        {c.from} {price(s.fromEur)} {s.fromPeriod === "once" ? "" : t(PERIOD_LABEL[s.fromPeriod])}
+                      </p>
+                      <h3 className="mt-1 font-display text-lg font-semibold text-[#101114]">{t(s.title)}</h3>
+                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#101114] group-hover:text-[#8f6e3c]">
+                        {c.discover} <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-        ) : null}
+        </section>
       </main>
+
+      <Contact />
+
+      {/* Editorial Sticky Bottom Conversion Bar */}
+      {showSticky && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/[0.08] bg-[#f8f6f0]/95 backdrop-blur-xl">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
+            <div className="min-w-0">
+              <p className="truncate font-display text-sm font-semibold text-[#101114]">{t(service.title)}</p>
+              <p className="text-xs text-[#666670]">
+                {c.from} {price(service.fromEur)}{" "}
+                {service.fromPeriod === "once" ? "" : t(PERIOD_LABEL[service.fromPeriod])}
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <a
+                href="#formules"
+                className="inline-flex h-10 items-center rounded-full bg-[#111215] px-5 text-xs font-medium text-white transition hover:bg-black/85"
+              >
+                {c.viewPlans}
+              </a>
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden h-10 items-center gap-1.5 rounded-full border border-black/15 bg-white px-4 text-xs font-medium text-[#101114] transition hover:border-[#b6925c] sm:inline-flex"
+              >
+                <MessageCircle className="h-3.5 w-3.5 text-[#8f6e3c]" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

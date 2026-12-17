@@ -515,11 +515,11 @@ export const SERVICES_PART2 = [
             ru: "30 премиальных публикаций в месяц (ежедневный ритм)",
           },
           {
-            fr: "Création, scriptwriting & montage Reels cinéma 4K",
-            en: "Creation, scriptwriting & 4K cinematic Reels editing",
-            vi: "Biên kịch, sáng tạo & dựng Reels chuẩn điện ảnh 4K",
-            ar: "إنشاء وكتابة السيناريو ومونتاج Reels بجودة سينمائية 4K",
-            ru: "Создание, сценарии и кинематографичный монтаж Reels в 4K",
+            fr: "Création, calendrier éditorial & formats courts dynamiques",
+            en: "Creation, editorial calendar & dynamic short-form content",
+            vi: "Sáng tạo nội dung, lịch biên tập & định dạng ngắn thu hút",
+            ar: "إنشاء المحتوى والتقويم التحريري والمقاطع القصيرة الجذابة",
+            ru: "Создание контента, контент-план и динамичные короткие форматы",
           },
           {
             fr: "Stories quotidiennes & temps forts événementiels",
