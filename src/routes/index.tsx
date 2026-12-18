@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { HomeServices } from "@/components/site/HomeServices";
+import { Work } from "@/components/site/Work";
 import { QuoteConfiguratorCompact } from "@/components/site/QuoteConfiguratorCompact";
 import { GoogleMapsShowcase } from "@/components/site/GoogleMapsShowcase";
 import { HomeAuditBar } from "@/components/site/HomeAuditBar";
@@ -40,25 +41,28 @@ function Index() {
         <Nav />
         <FunnelRail />
         <main className="relative z-10">
-          {/* 01 — Hero épuré, sobre & haute couture */}
+          {/* 01 — Hero épuré, sobre & haute couture (8 destinations 4K WebP) */}
           <Hero />
 
-          {/* 02 — "Votre projet, notre solution" : Diagnostic interactif orienté secteur & besoins réels */}
-          <QuoteConfiguratorCompact />
-
-          {/* 03 — Nos 8 Pôles d'Excellence & Tarifs : Scroll fluide sans superposition */}
+          {/* 02 — Nos 8 Pôles d'Excellence & Tarifs clairs (vraies photos WebP) */}
           <HomeServices />
 
-          {/* 04 — Simulateur Google Maps Top 3 & ROI local */}
+          {/* 03 — Nos réalisations & preuves concrètes */}
+          <Work />
+
+          {/* 04 — "Votre projet, notre solution" : Configurateur de devis interactif */}
+          <QuoteConfiguratorCompact />
+
+          {/* 05 — Simulateur Google Maps Top 3 & ROI local */}
           <GoogleMapsShowcase />
 
-          {/* 05 — Audit gratuit en 1 clic (/100) */}
+          {/* 06 — Audit gratuit en 1 clic (/100) */}
           <HomeAuditBar />
 
-          {/* 06 — FAQ transparente */}
+          {/* 07 — FAQ transparente */}
           <Faq />
 
-          {/* 07 — Contact & Ligne directe */}
+          {/* 08 — Contact & Ligne directe */}
           <Contact />
         </main>
       </div>

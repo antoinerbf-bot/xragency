@@ -7,14 +7,14 @@ import { cn } from "@/lib/utils";
 import { useOptionalFunnel } from "@/lib/funnel";
 
 const SERVICE_IMAGES: Record<string, string> = {
-  websites: "/photos/websites.jpg?v=3",
-  branding: "/photos/branding.jpg?v=3",
-  seo: "/photos/seo.jpg?v=3",
-  maps: "/photos/maps.jpg?v=3",
-  social: "/photos/social.jpg?v=3",
-  maintenance: "/photos/webcare.jpg?v=3",
-  crm: "/photos/crm.jpg?v=3",
-  robotics: "/photos/robotics.jpg?v=3",
+  websites: "/photos/websites.webp?v=4",
+  branding: "/photos/branding.webp?v=4",
+  seo: "/photos/seo.webp?v=4",
+  maps: "/photos/maps.webp?v=4",
+  social: "/photos/social.webp?v=4",
+  maintenance: "/photos/webcare.webp?v=4",
+  crm: "/photos/crm.webp?v=4",
+  robotics: "/photos/robotics.webp?v=4",
 };
 
 export const ORDERED_SERVICES = [

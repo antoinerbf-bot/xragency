@@ -10,6 +10,8 @@ interface StudioScene {
   country: Record<Lang, string>;
   timezone: string;
   image: string;
+  mobileImage: string;
+  focalClass: string;
   role: Record<Lang, string>;
   description: Record<Lang, string>;
 }
@@ -18,10 +20,12 @@ const STUDIOS: StudioScene[] = [
   {
     id: "paris",
     city: { fr: "Paris", en: "Paris", vi: "Paris", ar: "باريس", ru: "Париж" },
-    landmark: "Tour Eiffel · France",
+    landmark: "Tour Eiffel & Trocadéro · Paris",
     country: { fr: "France", en: "France", vi: "Pháp", ar: "فرنسا", ru: "Франция" },
     timezone: "Europe/Paris",
-    image: "/photos/paris.jpg?v=3",
+    image: "/photos/paris.webp?v=24",
+    mobileImage: "/photos/paris-mobile.webp?v=24",
+    focalClass: "object-[center_35%] sm:object-[center_42%]",
     role: {
       fr: "Direction Artistique & Architecture Web",
       en: "Art Direction & Web Architecture",
@@ -40,10 +44,12 @@ const STUDIOS: StudioScene[] = [
   {
     id: "dubai",
     city: { fr: "Dubaï", en: "Dubai", vi: "Dubai", ar: "دبي", ru: "Дубай" },
-    landmark: "Downtown · Burj Khalifa",
+    landmark: "Burj Al Arab & Burj Khalifa · Dubaï",
     country: { fr: "Émirats arabes unis", en: "UAE", vi: "UAE", ar: "الإمارات", ru: "ОАЭ" },
     timezone: "Asia/Dubai",
-    image: "/photos/dubai.jpg?v=3",
+    image: "/photos/dubai.webp?v=24",
+    mobileImage: "/photos/dubai-mobile.webp?v=24",
+    focalClass: "object-[center_42%] sm:object-[48%_52%]",
     role: {
       fr: "Croissance & E-commerce International",
       en: "Global Growth & E-Commerce",
@@ -62,10 +68,12 @@ const STUDIOS: StudioScene[] = [
   {
     id: "newyork",
     city: { fr: "New York", en: "New York", vi: "New York", ar: "نيويورك", ru: "Нью-Йорк" },
-    landmark: "Manhattan · États-Unis",
+    landmark: "5th Avenue · États-Unis",
     country: { fr: "États-Unis", en: "USA", vi: "Hoa Kỳ", ar: "أمريكا", ru: "США" },
     timezone: "America/New_York",
-    image: "/photos/newyork.jpg?v=3",
+    image: "/photos/newyork.webp?v=24",
+    mobileImage: "/photos/newyork-mobile.webp?v=24",
+    focalClass: "object-[center_50%] sm:object-[center_48%]",
     role: {
       fr: "Acquisition & Plateformes Nord-Américaines",
       en: "North American Growth & Platforms",
@@ -82,18 +90,20 @@ const STUDIOS: StudioScene[] = [
     },
   },
   {
-    id: "singapore",
-    city: { fr: "Singapour", en: "Singapore", vi: "Singapore", ar: "سنغافورة", ru: "Сингапур" },
-    landmark: "Marina Bay · Asie-Pacifique",
-    country: { fr: "Singapour", en: "Singapore", vi: "Singapore", ar: "سنغافورة", ru: "Сингапур" },
-    timezone: "Asia/Singapore",
-    image: "/photos/singapore.jpg?v=3",
+    id: "london",
+    city: { fr: "Londres", en: "London", vi: "London", ar: "لندن", ru: "Лондон" },
+    landmark: "Tower Bridge & Tamise · Londres",
+    country: { fr: "Royaume-Uni", en: "United Kingdom", vi: "Vương quốc Anh", ar: "المملكة المتحدة", ru: "Великобритания" },
+    timezone: "Europe/London",
+    image: "/photos/london.webp?v=24",
+    mobileImage: "/photos/london-mobile.webp?v=24",
+    focalClass: "object-[36%_65%] sm:object-[center_62%]",
     role: {
-      fr: "Systèmes CRM & Ingénierie Digitale",
-      en: "CRM Systems & Digital Engineering",
-      vi: "Hệ thống CRM & Kỹ thuật số",
-      ar: "أنظمة CRM والهندسة الرقمية",
-      ru: "CRM-системы и цифровая инженерия",
+      fr: "Stratégie & Architecture Web Europe",
+      en: "European Strategy & Web Architecture",
+      vi: "Chiến lược & Kiến trúc Web Châu Âu",
+      ar: "الاستراتيجية وهندسة الويب في أوروبا",
+      ru: "Европейская стратегия и веб-архитектура",
     },
     description: {
       fr: "Performance web, SEO international et logiciels métier sur mesure.",
@@ -104,12 +114,62 @@ const STUDIOS: StudioScene[] = [
     },
   },
   {
+    id: "switzerland",
+    city: { fr: "Lucerne", en: "Lucerne", vi: "Lucerne", ar: "لوسيرن", ru: "Люцерн" },
+    landmark: "Lac & Alpes · Suisse",
+    country: { fr: "Suisse", en: "Switzerland", vi: "Thụy Sĩ", ar: "سويسرا", ru: "Швейцария" },
+    timezone: "Europe/Zurich",
+    image: "/photos/switzerland.webp?v=24",
+    mobileImage: "/photos/switzerland-mobile.webp?v=24",
+    focalClass: "object-[32%_42%] sm:object-[center_45%]",
+    role: {
+      fr: "Excellence & Précision Suisse",
+      en: "Swiss Precision & Luxury Digital",
+      vi: "Chuẩn mực & Độ chính xác Thụy Sĩ",
+      ar: "الدقة والتميز السويسري",
+      ru: "Швейцарская точность и премиум-диджитал",
+    },
+    description: {
+      fr: "Sites haute couture, branding et acquisition qualifiée pour Genève, Zurich et la Romandie.",
+      en: "Haute couture websites, branding and qualified acquisition for Geneva and Zurich.",
+      vi: "Website cao cấp và nhận diện thương hiệu cho thị trường Thụy Sĩ.",
+      ar: "مواقع فاخرة وهوية تجارية لسوق سويسرا.",
+      ru: "Премиальные сайты и брендинг для Швейцарии.",
+    },
+  },
+  {
+    id: "sydney",
+    city: { fr: "Sydney", en: "Sydney", vi: "Sydney", ar: "سيدني", ru: "Сидней" },
+    landmark: "Opéra de Sydney · Australie",
+    country: { fr: "Australie", en: "Australia", vi: "Úc", ar: "أستراليا", ru: "Австралия" },
+    timezone: "Australia/Sydney",
+    image: "/photos/sydney.webp?v=24",
+    mobileImage: "/photos/sydney-mobile.webp?v=24",
+    focalClass: "object-[center_48%] sm:object-[center_45%]",
+    role: {
+      fr: "Hub Digital Asie-Pacifique",
+      en: "Asia-Pacific Digital Hub",
+      vi: "Trung tâm số Châu Á - Thái Bình Dương",
+      ar: "المركز الرقمي لآسيا والمحيط الهادئ",
+      ru: "Цифровой хаб Азиатско-Тихоокеанского региона",
+    },
+    description: {
+      fr: "Plateformes digitales haute couture, branding et expansion en Asie-Pacifique.",
+      en: "Haute couture digital platforms, branding and Asia-Pacific expansion.",
+      vi: "Nền tảng số cao cấp, thương hiệu và mở rộng Châu Á - Thái Bình Dương.",
+      ar: "منصات رقمية فاخرة وتوسع في آسيا والمحيط الهادئ.",
+      ru: "Премиальные платформы и масштабирование в АТР.",
+    },
+  },
+  {
     id: "tokyo",
-    city: { fr: "Tokyo", en: "Tokyo", vi: "Tokyo", ar: "طوكيو", ru: "Токио" },
-    landmark: "Shibuya · Japon",
+    city: { fr: "Mont Fuji", en: "Mount Fuji", vi: "Núi Phú Sĩ", ar: "جبل فوجي", ru: "Фудзи" },
+    landmark: "Mont Fuji & Cerisiers · Japon",
     country: { fr: "Japon", en: "Japan", vi: "Nhật Bản", ar: "اليابان", ru: "Япония" },
     timezone: "Asia/Tokyo",
-    image: "/photos/tokyo.jpg?v=3",
+    image: "/photos/tokyo.webp?v=24",
+    mobileImage: "/photos/tokyo-mobile.webp?v=24",
+    focalClass: "object-[center_80%] sm:object-[center_78%]",
     role: {
       fr: "Design Minimaliste & Expérience Utilisateur",
       en: "Minimalist Design & UX Precision",
@@ -127,11 +187,13 @@ const STUDIOS: StudioScene[] = [
   },
   {
     id: "hochiminh",
-    city: { fr: "Saïgon", en: "Ho Chi Minh", vi: "TP. HCM", ar: "هوشي منه", ru: "Хошимин" },
-    landmark: "Landmark 81 · Vietnam",
+    city: { fr: "Hanoï", en: "Hanoi", vi: "Hà Nội", ar: "هانوي", ru: "Ханой" },
+    landmark: "Hanoï · Vietnam",
     country: { fr: "Vietnam", en: "Vietnam", vi: "Việt Nam", ar: "فيتنام", ru: "Вьетнам" },
     timezone: "Asia/Ho_Chi_Minh",
-    image: "/photos/hochiminh.jpg?v=3",
+    image: "/photos/hochiminh.webp?v=24",
+    mobileImage: "/photos/hochiminh-mobile.webp?v=24",
+    focalClass: "object-[46%_45%] sm:object-[center_45%]",
     role: {
       fr: "Expansion Asie du Sud-Est & Ingénierie",
       en: "Southeast Asia Expansion & Engineering",
@@ -145,28 +207,6 @@ const STUDIOS: StudioScene[] = [
       vi: "Hiện diện số địa phương, chi phí tối ưu và triển khai nhanh tại Việt Nam.",
       ar: "حضور رقمي محلي وتنفيذ سريع في آسيا.",
       ru: "Локальный запуск и быстрая разработка в Азии.",
-    },
-  },
-  {
-    id: "danang",
-    city: { fr: "Da Nang", en: "Da Nang", vi: "Đà Nẵng", ar: "دا نانغ", ru: "Дананг" },
-    landmark: "Dragon Bridge · Vietnam",
-    country: { fr: "Vietnam", en: "Vietnam", vi: "Việt Nam", ar: "فيتنام", ru: "Вьетнам" },
-    timezone: "Asia/Ho_Chi_Minh",
-    image: "/photos/danang.jpg?v=3",
-    role: {
-      fr: "Studio Ingénierie & Innovation 24/7",
-      en: "24/7 Engineering & Innovation Studio",
-      vi: "Studio Kỹ thuật & Đổi mới 24/7",
-      ar: "استوديو الهندسة والابتكار 24/7",
-      ru: "Студия разработки и инноваций 24/7",
-    },
-    description: {
-      fr: "Notre pôle technique au cœur du Vietnam pour une réactivité permanente Europe–Asie.",
-      en: "Our engineering hub in coastal Vietnam powering seamless Europe–Asia delivery.",
-      vi: "Trung tâm kỹ thuật tại Đà Nẵng đảm bảo tiến độ nhanh chóng và hỗ trợ liên tục.",
-      ar: "مركزنا التقني في فيتنام لدعم متواصل بين أوروبا وآسيا.",
-      ru: "Наш технический центр во Вьетнаме для бесперебойной работы.",
     },
   },
 ];
@@ -324,13 +364,15 @@ export function Hero() {
   const { lang } = useLang();
   const c = COPY[lang] ?? COPY.fr;
   const [activeStudioIndex, setActiveStudioIndex] = useState<number>(0);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
 
   useEffect(() => {
+    if (isPaused) return;
     const timer = setInterval(() => {
       setActiveStudioIndex((prev) => (prev + 1) % STUDIOS.length);
-    }, 3200);
+    }, 4500);
     return () => clearInterval(timer);
-  }, []);
+  }, [isPaused]);
 
   const activeStudio = STUDIOS[activeStudioIndex];
   const activeTime = useCityTime(activeStudio.timezone);
@@ -340,9 +382,11 @@ export function Hero() {
       <section
         id="hero"
         aria-label="XR Agency Hero"
-        className="xr-hero-refined relative isolate min-h-[100svh] w-full overflow-hidden bg-[#100E0C] pt-20 text-[#FAF7F2]"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        className="xr-hero-refined relative isolate flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#100E0C] px-4 pt-20 pb-6 text-[#FAF7F2] sm:px-8 sm:pt-24 sm:pb-8 lg:px-10"
       >
-        {/* ── Background: Luminous, Charming International Studios & Real Creative Teams ── */}
+        {/* ── Background: 100% Real Natural Daylight Landmark Photographs (Optimized WebP) ── */}
         <div className="absolute inset-0 -z-10 overflow-hidden bg-[#100E0C]">
           {STUDIOS.map((studio, idx) => {
             const isActive = idx === activeStudioIndex;
@@ -354,89 +398,115 @@ export function Hero() {
                   isActive ? "opacity-100 z-0" : "opacity-0 -z-10 pointer-events-none",
                 )}
               >
-                <img
-                  src={studio.image}
-                  alt={`${studio.city.fr} - ${studio.landmark}`}
-                  className={cn(
-                    "h-full w-full object-cover object-center transform transition-transform duration-[4000ms] ease-out will-change-transform",
-                    isActive ? "scale-[1.04]" : "scale-100",
-                  )}
-                />
+                <picture className="block h-full w-full">
+                  <source media="(max-width: 767px)" srcSet={studio.mobileImage} type="image/webp" />
+                  <img
+                    src={studio.image}
+                    alt={`${studio.city.fr} - ${studio.landmark}`}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    decoding={idx === 0 ? "sync" : "async"}
+                    className={cn(
+                      "h-full w-full object-cover transform transition-transform duration-[4500ms] ease-out will-change-transform",
+                      studio.focalClass,
+                      isActive ? "scale-[1.03]" : "scale-100",
+                    )}
+                  />
+                </picture>
               </div>
             );
           })}
 
-          {/* Haute Couture Soft Light Scrim: Preserves broad daylight, genuine facial warmth and iconic skylines */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#100E0C]/85 via-black/10 to-black/35 pointer-events-none" />
+          {/* Clean top & bottom scrim + soft top-left readability halo so headline stays 100% legible on bright skies (e.g. Mount Fuji) */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/62 pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_44%_at_18%_14%,rgba(0,0,0,0.58)_0%,rgba(0,0,0,0.22)_55%,transparent_80%)] pointer-events-none" />
         </div>
 
-        {/* ── Top-Left: Architectural Branding & Headline ── */}
-        <div className="absolute top-20 sm:top-24 left-4 sm:left-8 lg:left-12 z-30 pointer-events-auto max-w-[320px] sm:max-w-xl">
-          <div className="inline-flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-mono text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] sm:tracking-[0.24em] text-white/95">
-              {c.eyebrow}
-            </span>
-          </div>
-          <h1 className="mt-2 font-serif text-2xl sm:text-4xl lg:text-[3.2rem] font-light leading-[1.08] tracking-[-0.03em] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)]">
-            <span>{c.titlePart1}</span>
-            <span className="font-serif italic font-normal text-white underline decoration-[#E5C696]/60 decoration-1 underline-offset-4">
-              {c.titleItalic}
-            </span>{" "}
-            <span>{c.titlePart2}</span>
-          </h1>
-        </div>
-
-        {/* ── Top-Right: Interactive Real City Switcher ── */}
-        <div className="hidden md:flex absolute top-20 sm:top-24 right-4 sm:right-8 lg:right-12 z-30 pointer-events-auto items-center gap-1.5 rounded-full border border-white/20 bg-black/45 p-1.5 backdrop-blur-md text-white shadow-xl">
-          {STUDIOS.map((st, idx) => (
-            <button
-              key={st.id}
-              type="button"
-              onClick={() => setActiveStudioIndex(idx)}
-              className={cn(
-                "cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider transition",
-                idx === activeStudioIndex
-                  ? "bg-white text-black shadow-sm"
-                  : "text-white/75 hover:text-white",
-              )}
-            >
-              {st.city[lang] ?? st.city.fr}
-            </button>
-          ))}
-          <span className="px-2 font-mono text-[10px] text-[#E5C696]">{activeTime}</span>
-        </div>
-
-        {/* ── Bottom Center Dock: Subtitle & 2 Clean Complementary CTAs ── */}
-        <div className="relative z-20 pointer-events-none mx-auto flex min-h-[calc(100svh-5rem)] max-w-3xl flex-col items-center justify-end px-4 sm:px-6 pb-8 sm:pb-12 text-center">
-          <div className="pointer-events-auto w-full max-w-xl flex flex-col items-center">
-            <p className="text-sm sm:text-base leading-relaxed text-white/95 font-light drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-              {c.sub}
-            </p>
-
-            {/* 2 Clean, Non-Redundant Actions */}
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="#quote"
-                className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-7 text-sm font-semibold text-black shadow-[0_0_25px_rgba(255,255,255,0.3)] transition-all duration-300 hover:bg-white/95 hover:scale-[1.02] active:scale-[0.98]"
-              >
-                <Sparkles className="h-4 w-4 text-[#A67C40] shrink-0" />
-                <span>{lang === "en" ? "Start my project" : lang === "vi" ? "Bắt đầu dự án" : lang === "ar" ? "ابدأ مشروعك" : lang === "ru" ? "Начать проект" : "Démarrer mon projet"}</span>
-                <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 text-black rtl:rotate-180" />
-              </a>
-
-              <a
-                href="#services"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/40 bg-black/35 px-6 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:bg-white/15 hover:border-white/70"
-              >
-                <span>{c.scroll}</span>
-                <ArrowRight className="h-4 w-4 text-white/80 rtl:rotate-180" />
-              </a>
+        {/* ── Top Row: Sleek Compact Header (Unobstructed 85%+ Photo View) ── */}
+        <div className="relative z-20 mx-auto flex w-full max-w-[1540px] flex-col-reverse gap-2.5 sm:flex-row sm:items-start sm:justify-between">
+          <div className="max-w-md">
+            <div className="inline-flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+                {c.eyebrow}
+              </span>
             </div>
+            <h1 className="mt-1.5 font-serif text-2xl sm:text-3xl lg:text-[2.45rem] font-light leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+              <span>{c.titlePart1}</span>
+              <span className="font-serif italic font-normal text-white underline decoration-[#E5C696]/70 decoration-1 underline-offset-4">
+                {c.titleItalic}
+              </span>{" "}
+              <span>{c.titlePart2}</span>
+            </h1>
+          </div>
 
-            <p className="mt-4 font-mono text-[11px] text-white/80 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
-              {c.guarantee}
-            </p>
+          <button
+            type="button"
+            onClick={() => setActiveStudioIndex((prev) => (prev + 1) % STUDIOS.length)}
+            className="inline-flex w-fit shrink-0 cursor-pointer items-center gap-2.5 self-start rounded-full border border-white/25 bg-black/45 px-4 py-2 backdrop-blur-md text-white shadow-lg transition hover:border-white/50 hover:bg-black/60"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-white">
+              {activeStudio.city[lang] ?? activeStudio.city.fr}
+            </span>
+            <span className="hidden sm:inline font-mono text-[11px] text-white/70">
+              · {activeStudio.country[lang] ?? activeStudio.country.fr}
+            </span>
+            <span className="font-mono text-[11px] font-medium text-[#E5C696]">{activeTime}</span>
+          </button>
+        </div>
+
+        {/* ── Bottom Center Dock: Ultra-Clean 1-Line Subtitle & 2 Balanced CTAs ── */}
+        <div className="relative z-20 mx-auto mt-auto flex w-full max-w-lg flex-col items-center pt-16 text-center">
+          <p className="text-sm sm:text-base font-medium text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+            {lang === "en"
+              ? "Bespoke websites, branding & acquisition built to convert."
+              : lang === "vi"
+                ? "Thiết kế web, thương hiệu và tăng trưởng khách hàng."
+                : lang === "ar"
+                  ? "مواقع مخصصة وهوية تجارية مصممة لزيادة مبيعاتك."
+                  : lang === "ru"
+                    ? "Сайты под ключ, брендинг и привлечение клиентов."
+                    : "Sites web sur mesure, branding et acquisition conçus pour vendre."}
+          </p>
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#quote"
+              className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-7 text-sm font-semibold text-black shadow-[0_8px_30px_rgba(0,0,0,0.3)] transition-all duration-300 hover:bg-white/95 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <Sparkles className="h-4 w-4 text-[#A67C40] shrink-0" />
+              <span>{lang === "en" ? "Start my project" : lang === "vi" ? "Bắt đầu dự án" : lang === "ar" ? "ابدأ مشروعك" : lang === "ru" ? "Начать проект" : "Démarrer mon projet"}</span>
+              <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 text-black rtl:rotate-180" />
+            </a>
+
+            <a
+              href="#services"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-white/45 bg-black/35 px-6 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:bg-white/15 hover:border-white/75"
+            >
+              <span>{c.scroll}</span>
+              <ArrowRight className="h-4 w-4 text-white/85 rtl:rotate-180" />
+            </a>
+          </div>
+
+          {/* Discreet clickable destination dots */}
+          <div className="mt-5 flex items-center justify-center gap-1.5" role="tablist" aria-label="Destinations">
+            {STUDIOS.map((studio, idx) => {
+              const active = idx === activeStudioIndex;
+              return (
+                <button
+                  key={studio.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={studio.city[lang] ?? studio.city.fr}
+                  onClick={() => setActiveStudioIndex(idx)}
+                  className={cn(
+                    "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
+                    active ? "w-7 bg-[#E5C696]" : "w-1.5 bg-white/45 hover:bg-white/80",
+                  )}
+                />
+              );
+            })}
           </div>
         </div>
       </section>
