@@ -148,10 +148,10 @@ export function Work() {
           </div>
         </header>
 
-        <div className="mt-12 space-y-4 border-y border-border/60 py-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="label-mono mr-1 text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
-              {lang === "fr" ? "Secteur" : lang === "en" ? "Industry" : "Ngành"}
+        <div className="mt-10 space-y-3 border-y border-border/60 py-5">
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <span className="label-mono mr-1 shrink-0 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              {lang === "fr" ? "Secteur" : lang === "en" ? "Industry" : lang === "vi" ? "Ngành" : lang === "ar" ? "القطاع" : "Сфера"}
             </span>
             {SECTOR_KEYS.map((key) => {
               const count = sectorCount(key);
@@ -162,7 +162,7 @@ export function Work() {
                   type="button"
                   onClick={() => setSector(key)}
                   className={cn(
-                    "label-mono rounded-full border px-3.5 py-2 text-[10px] uppercase tracking-[0.12em] transition-all duration-300",
+                    "label-mono shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-[11px] uppercase tracking-[0.1em] transition-all duration-300 cursor-pointer",
                     sector === key
                       ? "border-primary bg-primary font-semibold text-primary-foreground shadow-md"
                       : "border-border bg-card/50 text-muted-foreground hover:border-primary/40 hover:text-foreground",
@@ -174,9 +174,9 @@ export function Work() {
               );
             })}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="label-mono mr-1 text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
-              {lang === "fr" ? "Service" : lang === "en" ? "Service" : "Dịch vụ"}
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <span className="label-mono mr-1 shrink-0 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              {lang === "fr" ? "Service" : lang === "en" ? "Service" : lang === "vi" ? "Dịch vụ" : lang === "ar" ? "الخدمة" : "Услуга"}
             </span>
             {SERVICE_KEYS.map((key) => {
               const count = serviceCount(key);
@@ -187,7 +187,7 @@ export function Work() {
                   type="button"
                   onClick={() => setService(key)}
                   className={cn(
-                    "label-mono rounded-full border px-3.5 py-2 text-[10px] uppercase tracking-[0.12em] transition-all duration-300",
+                    "label-mono shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-[11px] uppercase tracking-[0.1em] transition-all duration-300 cursor-pointer",
                     service === key
                       ? "border-primary bg-primary font-semibold text-primary-foreground shadow-md"
                       : "border-border bg-card/50 text-muted-foreground hover:border-primary/40 hover:text-foreground",

@@ -32,10 +32,10 @@ const l = (fr: string, en: string, vi: string, ar: string, ru: string): L => ({
 
 const CONTACT_COPY = {
   fr: {
-    eyebrow: "CONTACT & ÉTUDE DE PROJET",
-    title: "Concrétisons votre vision avec rigueur.",
+    eyebrow: "CONTACT & LIGNE DIRECTE",
+    title: "Parlons de votre projet — réponse garantie sous 24h.",
     whatsappDescription:
-      "Chaque collaboration débute par un cadrage technique précis. Remplissez le formulaire ci-dessous pour recevoir un retour détaillé de nos stratèges sous 24h ouvrées.",
+      "Un site qui vend, le Top 3 Google Maps ou une refonte complète ? Écrivez-nous en 30 secondes pour recevoir une estimation claire et une maquette gratuite.",
     book: "Échanger avec un expert",
     noCommitment: "Sans engagement",
     success: "Demande transmise avec succès",

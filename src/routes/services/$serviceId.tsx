@@ -9,6 +9,7 @@ import { Nav } from "@/components/site/Nav";
 import { Contact } from "@/components/site/Contact";
 import { AddToCartBtn } from "@/components/site/Cart";
 import { ORDERED_SERVICES } from "@/components/site/HomeServices";
+import { ServiceLivePreview } from "@/components/site/ServiceLivePreview";
 import { cn } from "@/lib/utils";
 
 const SERVICE_ALIASES: Record<string, string> = {
@@ -238,6 +239,12 @@ export function AppleServiceView({ service }: { service: (typeof SERVICES)[numbe
   const [installmentMap, setInstallmentMap] = useState<Record<number, boolean>>({});
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [showSticky, setShowSticky] = useState(false);
+  const defaultPopularIdx = Math.max(0, service.plans.findIndex((p) => p.popular));
+  const [mobilePlanIdx, setMobilePlanIdx] = useState<number>(defaultPopularIdx);
+
+  useEffect(() => {
+    setMobilePlanIdx(Math.max(0, service.plans.findIndex((p) => p.popular)));
+  }, [service.id, service.plans]);
 
   useEffect(() => {
     const onScroll = () => setShowSticky(window.scrollY > 420);
@@ -254,7 +261,6 @@ export function AppleServiceView({ service }: { service: (typeof SERVICES)[numbe
     document.title = `${t(service.title)} — XR Agency`;
   }, [lang, service.title, t]);
 
-  const photo = (XR_PHOTOS as Record<string, string>)[service.id] ?? "/photos/websites.jpg";
   const isCustomMaps = service.id === "maps";
   const waUrl = `${CONTACT.whatsapp}?text=${encodeURIComponent(`XR Agency — ${t(service.title)}`)}`;
   const faqItems = service.serviceFaqs?.length ? service.serviceFaqs.slice(0, 4) : FAQ.slice(0, 4);
@@ -364,14 +370,10 @@ export function AppleServiceView({ service }: { service: (typeof SERVICES)[numbe
                 </div>
               </div>
 
-              {/* 100% Unobstructed Real Photograph */}
+              {/* Bespoke Interactive Live UI Product Demo */}
               <div className="lg:col-span-6">
-                <div className="aspect-[16/11] w-full overflow-hidden rounded-[24px] border border-black/[0.08] bg-[#eeebe3] shadow-[0_24px_60px_-24px_rgba(16,17,20,0.22)]">
-                  <img
-                    src={photo}
-                    alt={t(service.title)}
-                    className="h-full w-full object-cover object-center"
-                  />
+                <div className="min-h-[360px] w-full overflow-hidden rounded-[24px] border border-black/[0.08] bg-[#eeebe3] shadow-[0_24px_60px_-24px_rgba(16,17,20,0.22)]">
+                  <ServiceLivePreview serviceId={service.id} />
                 </div>
               </div>
             </div>
@@ -426,7 +428,33 @@ export function AppleServiceView({ service }: { service: (typeof SERVICES)[numbe
               {c.plansTitle}
             </h2>
 
-            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {/* Mobile-First 1-Tap Plan Switcher (avoids 4-screen scroll on smartphone) */}
+            {service.plans.length > 1 && (
+              <div className="mt-7 grid grid-cols-3 gap-1.5 rounded-2xl border border-black/10 bg-white/90 p-1.5 shadow-sm lg:hidden">
+                {service.plans.map((p, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setMobilePlanIdx(i)}
+                    className={cn(
+                      "rounded-xl px-2 py-2.5 text-center text-xs font-semibold transition cursor-pointer",
+                      mobilePlanIdx === i
+                        ? "bg-[#101114] text-white shadow-sm"
+                        : "text-[#55555d] hover:bg-black/5",
+                    )}
+                  >
+                    <span className="block truncate">{t(p.name)}</span>
+                    {p.popular && (
+                      <span className={cn("mt-0.5 block font-mono text-[9px] uppercase", mobilePlanIdx === i ? "text-[#E5C696]" : "text-[#8f6e3c]")}>
+                        ★ Top
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="mt-6 lg:mt-10 grid gap-6 lg:grid-cols-3">
               {service.plans.map((p, i) => {
                 const isInst = installmentMap[i] ?? false;
                 const useInstallment = service.id === "websites" && isInst && p.period === "once";
@@ -435,12 +463,15 @@ export function AppleServiceView({ service }: { service: (typeof SERVICES)[numbe
                 const planWa = `${CONTACT.whatsapp}?text=${encodeURIComponent(
                   `${t(service.title)} — ${t(p.name)} (${price(displayPrice)} ${t(PERIOD_LABEL[displayPeriod])})`,
                 )}`;
+                const hiddenOnMobile = service.plans.length > 1 && i !== mobilePlanIdx;
 
                 return (
                   <article
+                    data-mobile-hidden={hiddenOnMobile ? "true" : "false"}
                     key={i}
                     className={cn(
-                      "flex flex-col justify-between rounded-[24px] border p-7 transition duration-300",
+                      hiddenOnMobile ? "hidden lg:flex" : "flex",
+                      "flex-col justify-between rounded-[24px] border p-7 transition duration-300",
                       p.popular
                         ? "border-[#c5a880]/60 bg-[#111215] text-white shadow-[0_24px_60px_-20px_rgba(16,17,20,0.38)]"
                         : "border-black/[0.08] bg-white text-[#101114] shadow-[0_10px_30px_-20px_rgba(16,17,20,0.14)] hover:border-[#c5a880]/50",
