@@ -3,14 +3,13 @@ import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { HomeServices } from "@/components/site/HomeServices";
 import { Work } from "@/components/site/Work";
-import { QuoteWizard } from "@/components/site/QuoteWizard";
+import { QuoteConfiguratorCompact } from "@/components/site/QuoteConfiguratorCompact";
 import { GoogleMapsShowcase } from "@/components/site/GoogleMapsShowcase";
 import { HomeAuditBar } from "@/components/site/HomeAuditBar";
 import { Faq } from "@/components/site/Faq";
 import { Contact } from "@/components/site/Contact";
 import { FunnelProvider } from "@/lib/funnel";
 import { FunnelRail } from "@/components/site/FunnelRail";
-import { StickyFunnelCTA } from "@/components/site/StickyFunnelCTA";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,7 +40,6 @@ function Index() {
       <div className="relative min-h-screen overflow-x-clip bg-[#FAF8F5] text-[#1A1815]">
         <Nav />
         <FunnelRail />
-        <StickyFunnelCTA />
         <main className="relative z-10">
           {/* 01 — Hero épuré, sobre & haute couture (8 destinations 4K WebP) */}
           <Hero />
@@ -52,8 +50,8 @@ function Index() {
           {/* 03 — Nos réalisations & preuves concrètes */}
           <Work />
 
-          {/* 04 — Configurateur de devis ludique en 4 étapes */}
-          <QuoteWizard />
+          {/* 04 — "Votre projet, notre solution" : Configurateur de devis interactif */}
+          <QuoteConfiguratorCompact />
 
           {/* 05 — Simulateur Google Maps Top 3 & ROI local */}
           <GoogleMapsShowcase />

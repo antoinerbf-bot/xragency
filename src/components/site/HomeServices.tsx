@@ -5,7 +5,6 @@ import { useLang, type Lang } from "@/lib/i18n";
 import { SERVICES, PERIOD_LABEL, CONTACT } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { useOptionalFunnel } from "@/lib/funnel";
-import { ServiceLivePreview } from "./ServiceLivePreview";
 
 const SERVICE_IMAGES: Record<string, string> = {
   websites: "/photos/websites.webp?v=4",
@@ -338,17 +337,18 @@ export function HomeServices() {
           <div className="relative pb-16">
             {ORDERED_SERVICES.map((item, index) => {
               const service = SERVICES.find((s) => s.id === item.id) ?? SERVICES[0];
+              const image = SERVICE_IMAGES[item.id] || "/showcase/web-luxury-showcase.jpg";
               const isSelected = funnel?.selectedServices.includes(item.funnelId) ?? false;
               const isLast = index === ORDERED_SERVICES.length - 1;
 
               return (
                 <div
                   key={item.id}
-                  className="lg:sticky"
+                  className="sticky"
                   style={{
                     top: `clamp(68px, calc(64px + ${index * 14}px), 180px)`,
                     zIndex: index + 10,
-                    marginBottom: isLast ? "0px" : "clamp(2rem, 6vh, 5.5rem)",
+                    marginBottom: isLast ? "0px" : "clamp(3.5rem, 8vh, 6rem)",
                   }}
                 >
                   <article
@@ -433,9 +433,14 @@ export function HomeServices() {
                         </div>
                       </div>
 
-                      {/* Interactive Live UI Demo Column — Playful, Mobile-First & 100% Bespoke */}
-                      <div className="relative min-h-[300px] lg:min-h-full lg:col-span-5 overflow-hidden border-t lg:border-t-0 lg:border-l border-[#EFEAE1] bg-[#F5F1EA]">
-                        <ServiceLivePreview serviceId={item.id} />
+                      {/* Image Column: Crisp Unobstructed Real Photograph */}
+                      <div className="relative min-h-[260px] lg:min-h-full lg:col-span-5 overflow-hidden bg-[#EFEAE1]">
+                        <img
+                          src={image}
+                          alt={t(service.title)}
+                          loading="lazy"
+                          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
                       </div>
                     </div>
                   </article>
