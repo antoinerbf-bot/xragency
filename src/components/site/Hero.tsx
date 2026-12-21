@@ -471,11 +471,11 @@ export function Hero() {
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <a
-              href="#quote"
+              href="#commerce"
               className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-7 text-sm font-semibold text-black shadow-[0_8px_30px_rgba(0,0,0,0.3)] transition-all duration-300 hover:bg-white/95 hover:scale-[1.02] active:scale-[0.98]"
             >
               <Sparkles className="h-4 w-4 text-[#A67C40] shrink-0" />
-              <span>{lang === "en" ? "Start my project" : lang === "vi" ? "Bắt đầu dự án" : lang === "ar" ? "ابدأ مشروعك" : lang === "ru" ? "Начать проект" : "Démarrer mon projet"}</span>
+              <span>{lang === "en" ? "Explore plans & pricing" : lang === "vi" ? "Xem gói và giá" : lang === "ar" ? "استعرض الخطط والأسعار" : lang === "ru" ? "Тарифы и цены" : "Voir les offres et tarifs"}</span>
               <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 text-black rtl:rotate-180" />
             </a>
 
