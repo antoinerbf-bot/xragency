@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
+import { CommerceExperience } from "@/components/site/CommerceExperience";
 import { HomeServices } from "@/components/site/HomeServices";
 import { Work } from "@/components/site/Work";
 import { QuoteConfiguratorCompact } from "@/components/site/QuoteConfiguratorCompact";
@@ -43,6 +44,7 @@ function Index() {
         <main className="relative z-10">
           {/* 01 — Hero épuré, sobre & haute couture (8 destinations 4K WebP) */}
           <Hero />
+          <CommerceExperience />
 
           {/* 02 — Nos 8 Pôles d'Excellence & Tarifs clairs (vraies photos WebP) */}
           <HomeServices />
