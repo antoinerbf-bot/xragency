@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { commercialPolicy2027 } from "@/lib/commercial-2027";
 import { Resend } from "resend";
 import { CHECKOUT_PRODUCTS } from "@/lib/checkout-catalog";
 import { recordQuoteFromWebsite } from "@/lib/crm-store";
@@ -38,6 +39,11 @@ export const Route = createFileRoute("/api/create-checkout")({
       POST: async ({ request }) => {
         try {
           const body = (await request.json()) as CheckoutBody;
+
+          // Fail closed until the commercial policy is approved.
+          if (!commercialPolicy2027.publicationApproved || !commercialPolicy2027.contractualTermsApproved) {
+            return Response.json({ error: "Préproduction : devis, virements et paiements suspendus jusqu’à validation commerciale." }, { status: 503 });
+          }
 
           // ── A. ACTION : VIREMENT BANCAIRE PROFESSIONNEL ──
           if (body.action === "bank_transfer") {
@@ -104,6 +110,7 @@ export const Route = createFileRoute("/api/create-checkout")({
               },
             });
 
+            let sent = false;
             // Envoi par email si Resend configuré
             if (process.env.RESEND_API_KEY && pdfBase64) {
               try {
@@ -114,7 +121,7 @@ export const Route = createFileRoute("/api/create-checkout")({
                       `<li><strong>${service.label}</strong> — ${service.price.toLocaleString("fr-FR")} €${service.period === "month" ? " / mois" : service.period === "year" ? " / an" : ""}<br><span style="color:#666">${service.detail}</span></li>`,
                   )
                   .join("");
-                await resend.emails.send({
+                const mailResult = await resend.emails.send({
                   from: process.env.RESEND_FROM_EMAIL || "XR Agency <onboarding@resend.dev>",
                   to: [email],
                   replyTo: "contact.xragency@gmail.com",
@@ -122,12 +129,13 @@ export const Route = createFileRoute("/api/create-checkout")({
                   html: `<div style="font-family:Arial,sans-serif;max-width:700px;margin:auto;color:#171717"><h1>Votre devis officiel ${quoteRes.quoteId}</h1><p>Bonjour ${body.client?.name || ""},</p><p>Merci d'avoir terminé votre cadrage digital XR Agency. Votre devis formel est joint à ce courriel.</p><h2>Prestations retenues</h2><ul>${services}</ul><p><strong>Total ponctuel :</strong> ${(summary.once || 0).toLocaleString("fr-FR")} €<br><strong>Total mensuel :</strong> ${(summary.monthly || 0).toLocaleString("fr-FR")} € / mois<br><strong>Total annuel :</strong> ${(summary.annual || 0).toLocaleString("fr-FR")} € / an</p></div>`,
                   attachments: [{ filename: `devis-${quoteRes.quoteId}.pdf`, content: pdfBase64 }],
                 });
+                sent = !mailResult.error && Boolean(mailResult.data?.id);
               } catch (mailErr) {
                 console.warn("Échec Resend (devis tout de même sauvegardé dans le CRM) :", mailErr);
               }
             }
 
-            return Response.json({ sent: true, quoteId: quoteRes.quoteId });
+            return Response.json({ sent, quoteId: quoteRes.quoteId });
           }
           const stripeTaxBehavior = process.env.XR_STRIPE_TAX_BEHAVIOR;
           if (
