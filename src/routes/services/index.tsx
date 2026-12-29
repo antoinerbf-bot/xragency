@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { CommercialPreview2027 } from "@/components/site/CommercialPreview2027";
 import { ArrowRight } from "lucide-react";
 import { SERVICES, PERIOD_LABEL } from "@/lib/content";
 import { XR_PHOTOS } from "@/lib/photography";
@@ -80,6 +81,8 @@ function ServicesCatalogPage() {
             </h1>
             <p className="mt-4 text-base leading-relaxed text-[#55555d] sm:text-lg">{c.sub}</p>
           </div>
+
+          {import.meta.env.MODE === "development" && lang === "fr" && <CommercialPreview2027 />}
 
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {ORDERED_SERVICES.map((item) => {
